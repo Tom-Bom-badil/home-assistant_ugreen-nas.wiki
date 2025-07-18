@@ -1,4 +1,4 @@
-## The main components
+## 📚 The main components
 
 This integration has two parts:
 
@@ -9,7 +9,7 @@ Both parts are needed. Without the Token Server, the integration cannot retrieve
 
 <img src="https://github.com/user-attachments/assets/9722ed0d-28e4-4a4d-ae67-f596b7e14396" />
 
-## What? T-o-k-e-n?
+## 📝 What? T-o-k-e-n?
 
 A token is a commonly used _digital key_ for accessing a web service. It tells the NAS that you're authorized to access it, so you don’t need to log in from scratch each time. The token is generated after the initial login and typically appears as a long string of letters and numbers.
 
@@ -19,7 +19,7 @@ The Token Server manages the token for you. It simulates a browser-based user in
 
 Before the integration can poll data, it contacts the Token Server via a dedicated port (default: 4115), passing your username and password. The Token Server logs in to UGOS using these credentials, extracts the token from the NAS response, and returns it to the integration.
 
-## Ok, got it. And then?
+## 🚀 Ok, got it. And then?
 
 After the integration has received a valid token from the Token Server, it can read data from the NAS by using a set of dedicated 'commands' (see [here](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/Device-API)).
 
