@@ -41,4 +41,4 @@ For example:
 http://192.168.178.9:9999/ugreen/v1/sysinfo/machine/common?token=ABCDEF1234567890FEDCBA
 ```
 
-The integration sends all known 'commands' towards the NAS every 60 seconds. It then reads the response and updates your Home-Assistant entities.
+The integration sends all known 'commands' towards the NAS every 60 seconds. It then reads the JSON response, extracts the data from it and updates your Home-Assistant entities.
