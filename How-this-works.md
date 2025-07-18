@@ -1,3 +1,5 @@
+## The main components
+
 This integration has two parts:
 
 - A Token Server running as a Docker container. It retrieves and renews tokens.
