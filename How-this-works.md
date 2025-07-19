@@ -7,7 +7,7 @@ This integration has two parts:
 
 Both parts are needed. Without the Token Server, the integration cannot retrieve any data, as every readout of the API requires a valid token.
 
-<img src="https://github.com/user-attachments/assets/9722ed0d-28e4-4a4d-ae67-f596b7e14396" />
+<img src="https://github.com/user-attachments/assets/36c2607a-c148-4df0-94cf-1ed5328c862e" />
 
 ## 📝 What? T-o-k-e-n?
 
