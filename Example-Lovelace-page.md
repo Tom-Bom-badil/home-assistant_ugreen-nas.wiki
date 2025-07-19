@@ -570,7 +570,7 @@ _Example screens of page creation (unfortunately available in German language on
 
 ## 📌 Roadmap / Future improvements
 
-- **💯 Feature:** Page is not yet fully responsive on mobile phones (Status: Planned for implementation. The top areas are fine, but the big card area needs some adjustment of formatting based on detected viewport (2 columns on mobile devices, 5 on PC HD screens)).
+- **💯 Feature:** Page is not yet fully responsive on mobile phones (Status: Planned for implementation. The top areas are fine, but the big card area needs some adjustment of formatting based on detected viewport (2 columns on mobile devices, 5 on PC HD screens)).<br/>
 <img width="30%" alt="image6" src="https://github.com/user-attachments/assets/447ce34b-533c-44e8-82d5-771d5f262186" />&nbsp;&nbsp;&nbsp;&nbsp;<img width="30%" alt="image7" src="https://github.com/user-attachments/assets/e460c05a-3319-4b7c-a9c1-6df42d841dbb" /><br/><br/>
 - **💯 Feature:** Disks statuses and temperatures not yet implemented as separate card (Status: Planned for implementation. There will be an auto-entity element, replacing the text out top right with a list disc-by-disc with colorized status icon + text + current temperature).<br/><br/>
 - **💯 Feature:** Picture to be replaced with picture-elements card (Status: Planned for implementation. This will allow for moving the current status texts top-right onto the picture, making room for above disks status card).<br/><br/>
