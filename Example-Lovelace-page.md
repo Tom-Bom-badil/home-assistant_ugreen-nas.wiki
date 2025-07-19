@@ -187,8 +187,8 @@ button_card_templates:
 ```
 </details>
 
-_Example screen of the editor - the template has to go exactly here:_
-<img alt="image2" src="https://github.com/user-attachments/assets/4a84da8e-af81-43e9-9ea8-af64a0e909b8" />
+_Example screenshot of the editor - the template has to go exactly here:_
+<img alt="image2" src="https://github.com/user-attachments/assets/52dc73e0-cdbc-4b0e-a10a-d4a28e54c645" />
 <br/><br/>
 
 ## 📝 Installation step 2: The filter entity
@@ -566,12 +566,12 @@ cards: []
 
 _Example screens of page creation (unfortunately available in German language only)_
 
-<img width="30%" alt="image6" src="https://github.com/user-attachments/assets/eab10dcf-63c0-4ece-933c-98e36497f439" />&nbsp;&nbsp;&nbsp;&nbsp;<img width="30%" alt="image7" src="https://github.com/user-attachments/assets/450731f0-3c8c-4efd-a2d2-9c305cff116a" /><br/><br/>
+<img width="30%" alt="image6" src="https://github.com/user-attachments/assets/9f90f730-4353-43f4-a0bb-981492fd626f" />&nbsp;&nbsp;&nbsp;&nbsp;<img width="30%" alt="image7" src="https://github.com/user-attachments/assets/863b70c2-34ae-4fb1-9dfc-7c2f04a33adc" /><br/><br/>
 
 ## 📌 Roadmap / Future improvements
 
 - **💯 Feature:** Page is not yet fully responsive on mobile phones (Status: Planned for implementation. The top areas are fine, but the big card area needs some adjustment of formatting based on detected viewport (2 columns on mobile devices, 5 on PC HD screens)).<br/>
-<img width="30%" alt="image6" src="https://github.com/user-attachments/assets/447ce34b-533c-44e8-82d5-771d5f262186" />&nbsp;&nbsp;&nbsp;&nbsp;<img width="30%" alt="image7" src="https://github.com/user-attachments/assets/e460c05a-3319-4b7c-a9c1-6df42d841dbb" /><br/><br/>
+<img width="30%" alt="image6" src="https://github.com/user-attachments/assets/f9f964e2-0d8f-4190-8cc8-6d1bf7eecdd2" />&nbsp;&nbsp;&nbsp;&nbsp;<img width="30%" alt="image7" src="https://github.com/user-attachments/assets/56856170-ef04-41f2-ba7e-ce4d74df854f" /><br/><br/>
 - **💯 Feature:** Disks statuses and temperatures not yet implemented as separate card (Status: Planned for implementation. There will be an auto-entity element, replacing the text out top right with a list disc-by-disc with colorized status icon + text + current temperature).<br/><br/>
 - **💯 Feature:** Picture to be replaced with picture-elements card (Status: Planned for implementation. This will allow for moving the current status texts top-right onto the picture, making room for above disks status card).<br/><br/>
 - **💯 Design:** Card colors still to be 'optimized' - I picked the first colors that came into my mind when grouping the cards by new attribute `entity_category`.<br/><br/>
