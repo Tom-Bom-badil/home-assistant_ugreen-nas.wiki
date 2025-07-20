@@ -184,9 +184,9 @@ button_card_templates:
 ```
 </details>
 
-- ✅ make a new, empty line 1 by pressing Enter, then paste the code there<br/>
-CAUTTION!!! If you already have other button_card_templates in place,<br/>you need to merge the code underneath the existing `button_card_templates:`!<br/>
-- ✅ click 'Save' and close the editor (if nothing obvios is happening, you have done it right)
+- ✅ make a new, empty line 1 in the HA editor by pressing Enter, then paste the code there<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;CAUTTION!!! If you already have other button_card_templates in place,<br/>&nbsp;&nbsp;&nbsp;&nbsp;you need to merge the code underneath the existing `button_card_templates:`!<br/>
+- ✅ click 'Save' and close the editor (if nothing obvious is happening, you have done it right)
 
 _Example screenshot of the editor - the template has to go exactly here:_
 <img alt="image2" src="https://github.com/user-attachments/assets/52dc73e0-cdbc-4b0e-a10a-d4a28e54c645" />
