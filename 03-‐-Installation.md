@@ -27,7 +27,7 @@ The integration is available on HACS as a default repository:
 2. Copy the folder `custom_components/ugreen` into your HA installation.
 3. Restart Home-Assistant.
 
-## 🐳 Step 2: Install the Docker UGREEN API Token Proxy on the NAS
+## 🐳 Step 2: Install the Docker UGREEN API Token Proxy
 
 To let Home Assistant receive a valid authentication token, you need to run a local token server on the NAS.
 
