@@ -1,7 +1,7 @@
 
 ## ℹ️ Background & Limitations
 
-- The UGreen API is currently undocumented to the public, so not all possibilities might be covered yet by the integration.
+- The UGreen API is currently undocumented to the public, so not all possibilities might be covered yet. However, the list of entities is growing release by release.
 - UGREEN currently does **not provide a long-term access token** - this integration uses a **local Docker token server** running on your NAS.
 - **All data stays entirely within your local network.** This integration is made for you and doesn't serve any external sites with data.
 
