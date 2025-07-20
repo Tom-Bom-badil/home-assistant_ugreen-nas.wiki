@@ -34,7 +34,7 @@ To let Home Assistant receive a valid authentication token, you need to run a lo
 1. Log in to your UGREEN NAS.
 2. Install and open **Docker** (if not already installed).
 3. Create a new project, e.g., `ugreen-access-token`.
-4. Open the **Compose Editor** and paste the contents of this file:  
+4. Open the **Compose Editor** and paste the contents of this file:
    [docker-compose.yaml](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/blob/main/addons/docker-compose.yaml)
 5. Adjust the settings under `environment` and other settings as/if needed:
 
