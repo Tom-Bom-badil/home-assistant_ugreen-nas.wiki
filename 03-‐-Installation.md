@@ -11,8 +11,6 @@ The integration is quite 'young' and development is active (so breaking changes 
 - UGREEN currently does **not provide a long-term access token**.
 - This integration uses a **local Docker token server** running on your NAS.
 - **All data stays entirely within your local network.**
-- The integration is available though HACS now (listed as 'default' repository).
-- The [Wiki](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/How-this-works) explains how everything is chained together.
 
 ---
 
@@ -21,6 +19,8 @@ The integration is quite 'young' and development is active (so breaking changes 
 ## 🐳 Step 1: Add the integration to Home-Assistant
 
 **Automatic:**
+
+The integration is available on HACS as a default repository:
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=tom-bom-badil&repository=home-assistant_ugreen-nas&category=Integration)
 
