@@ -19,7 +19,7 @@ Please make sure you have the following add-on's ready before proceeding - all o
 ## 📝 Installation step 1: The button-card template
 
 _**Caution: Make sure to paste the code carefully to the right place, or you risk breaking your dashboard (no kidding)!**_<br/>
-_**The good news: HA checks code before saving, so it's unlikely you can really break it; the error messages are annoyimg, though.**_
+_**The good news: HA checks code before saving, so it's unlikely you can really break it, but error messages are still annoying.**_
 
 **Step-by-step:**
 - ✅ navigate to the dashboard where your new page is supposed to appear
