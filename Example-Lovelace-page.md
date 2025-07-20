@@ -18,7 +18,7 @@ Please make sure you have the following add-on's ready before proceeding - all o
 
 ## 📝 Installation step 1: The button-card template
 
-_**Caution: Make sure to copy/paste the code carefully and to the right place, or you risk breaking your dashboard (no kidding)!**_
+_**Caution: Make sure to paste the code carefully to the right place, or you risk breaking your dashboard (no kidding)!**_
 
 **Step-by-step:**
 - ✅ navigate to the dashboard where your new page is supposed to appear
@@ -28,7 +28,7 @@ _**Caution: Make sure to copy/paste the code carefully and to the right place, o
 - ✅ click below to show the code - copy it by using the icon on the right-hand side
 
 <details>
-<summary>Click here to show / hide the code - copy it with the icon to the right</summary>
+&nbsp;&nbsp;&nbsp;&nbsp;<summary>Click here to show / hide the code - copy it with the icon to the right</summary>
 
 ```yaml
 button_card_templates:
