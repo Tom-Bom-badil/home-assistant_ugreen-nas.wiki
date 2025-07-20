@@ -79,7 +79,7 @@ Uvicorn running on http://0.0.0.0:4115 (Press CTRL+C to quit)
 | Issue                      | Possible Solution                                                     |
 |----------------------------|-----------------------------------------------------------------------|
 | `invalid_auth`             | Wrong username/password? Is the token server running?                 |
-| `500 Internal Server Error`| Two-factor authentication (2FA) set to off for this user?¹            |
+| `500 Internal Server Error`| Two-factor authentication (2FA) set to off for this user? ¹           |
 | `cannot_connect`           | Is your NAS reachable from Home Assistant?                            |
 | Token server not active    | Is the Docker container running correctly? Check the logs.            |
 | Component not detected     | Restart Home Assistant and double-check your paths.                   |
