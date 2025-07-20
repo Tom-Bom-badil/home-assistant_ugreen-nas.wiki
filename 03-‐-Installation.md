@@ -84,8 +84,10 @@ Uvicorn running on http://0.0.0.0:4115 (Press CTRL+C to quit)
 | Token server not active    | Is the Docker container running correctly? Check the logs.            |
 | Component not detected     | Restart Home Assistant and double-check your paths.                   |
 
-¹ A) If you need 2FA for regular users, it’s recommended to create a dedicated admin user for this integration with a long, complex password.
+
+¹ A) If you need 2FA for regular users, it’s recommended to create a dedicated admin user for this integration with a long, complex password.<br/>
 ¹ B) There are reports that 'UGREEN_NAS_API_SCHEME' has to be set to `http:` instead of `https:` in some installations.
+
 ---
 
 ## 🗣️ Feedback, Bugs & Ideas
