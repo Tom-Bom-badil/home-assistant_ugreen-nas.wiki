@@ -1,4 +1,4 @@
-## ℹ️ Background & Limitations
+## 📌 Background & Limitations
 
 - The UGreen API is currently undocumented to the public, so not all possibilities might be covered yet. However, the list of entities is growing release by release.
 - UGREEN currently does **not provide a long-term access token** - this integration uses a **local Docker token server** running on your NAS.
@@ -54,7 +54,7 @@ Uvicorn running on http://0.0.0.0:4115 (Press CTRL+C to quit)
 
 ---
 
-## 🔗 Step 3: Add your NAS to Home-Assistant
+## 🐳 Step 3: Add your NAS to Home-Assistant
 
 **Automatic:**
 
