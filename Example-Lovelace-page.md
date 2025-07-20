@@ -185,7 +185,7 @@ button_card_templates:
 </details>
 
 - ✅ make a new, empty line 1 in the HA editor by pressing Enter, then paste the code there<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;CAUTTION!!! If you already have other button_card_templates in place,<br/>&nbsp;&nbsp;&nbsp;&nbsp;you need to merge the code underneath the existing `button_card_templates:`!<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CAUTTION!!! If you already have other button_card_templates in place,<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;you need to merge the code underneath the existing `button_card_templates:`!<br/>
 - ✅ click 'Save' and close the editor (if nothing obvious is happening, you have done it right)
 
 _Example screenshot of the editor - the template has to go exactly here:_
@@ -194,7 +194,9 @@ _Example screenshot of the editor - the template has to go exactly here:_
 
 ## 📝 Installation step 2: The filter entity
 
-To be able to filter, you will need an input_text entity. Please add it to your `configuration.yaml` (in most cases), or to the dedicated file you made for your text inputs by using an `!include` statement. This example shows how to do it in configuration.yaml:
+To be able to filter, you will need an input_text entity. Please add it to your `configuration.yaml` (in most cases), or to the dedicated file you made for your text inputs by using an `!include` statement.
+
+This example shows how to do it in `configuration.yaml`:
 
 ```yaml
 input_text:
