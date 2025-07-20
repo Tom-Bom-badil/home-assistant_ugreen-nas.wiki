@@ -25,10 +25,7 @@ _**Caution: Make sure to copy/paste the code carefully and to the right place, o
 - ✅ click the pencil symbol top-right of the screen to switch to edit mode
 - ✅ now click the three dots (also top-right)
 - ✅ choose to edit the configuration RAW  `{}` to bring up the editor
-- ✅ open and copy the entire code below by using the icon on the right-hand side
-- ✅ make a new, empty line 1 by pressing Enter, then paste the code there<br/>
-CAUTTION!!! If you already have other button_card_templates in place,<br/>you need to merge the code underneath the existing `button_card_templates:`!<br/>
-- ✅ click 'Save' and close the editor (if nothing obvios is happening, you have done it right)
+- ✅ click below to show the code - copy it by using the icon on the right-hand side
 
 <details>
 <summary>Click here to show / hide the code - copy it with the icon to the right</summary>
@@ -186,6 +183,10 @@ button_card_templates:
         ]]]
 ```
 </details>
+
+- ✅ make a new, empty line 1 by pressing Enter, then paste the code there<br/>
+CAUTTION!!! If you already have other button_card_templates in place,<br/>you need to merge the code underneath the existing `button_card_templates:`!<br/>
+- ✅ click 'Save' and close the editor (if nothing obvios is happening, you have done it right)
 
 _Example screenshot of the editor - the template has to go exactly here:_
 <img alt="image2" src="https://github.com/user-attachments/assets/52dc73e0-cdbc-4b0e-a10a-d4a28e54c645" />
