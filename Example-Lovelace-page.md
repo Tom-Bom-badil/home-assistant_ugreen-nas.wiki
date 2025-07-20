@@ -28,7 +28,7 @@ _**Caution: Make sure to paste the code carefully to the right place, or you ris
 - ✅ click below to show the code - copy it by using the icon on the right-hand side
 
 <details>
-&nbsp;&nbsp;&nbsp;&nbsp;<summary>Click here to show / hide the code - copy it with the icon to the right</summary>
+<summary>Click here to show / hide the template code</summary>
 
 ```yaml
 button_card_templates:
@@ -213,18 +213,17 @@ Now restart HA to load that entity and have it available.
 - ✅ click the pencil top-right for edit mode
 - ✅ click '+' to add a view - DONT EDIT ANYTHING!
 - ✅ click the three-dots menu in this window and choose YAML editing
-- ✅delete the automatically created line and copy/paste the code below
-- ✅ save and close the window
-- ✅ Done - enjoy your new page!
+- ✅ delete the automatically created line and copy/paste the code below
 
 <details>
-<summary>Click here to show / hide the code - copy it with the icon to the right</summary>
+<summary>Click here to show / hide the page code</summary>
 
 ```yaml
 type: sections
 max_columns: 3
 title: NAS-test-3
 path: NAS-test-3
+cards: []
 sections:
   - type: grid
     cards:
@@ -560,10 +559,11 @@ sections:
               grid_options:
                 columns: 24
                 rows: auto
-theme: red-theme
-cards: []
 ```
 </details>
+
+- ✅ save and close the window
+- ✅ Done - enjoy your new page!
 
 _Example screens of page creation (unfortunately available in German language only)_
 
