@@ -1,15 +1,8 @@
-# 🧩 UGREEN NAS – Home Assistant Integration
-
-This is a Home-Assistant integration for UGREEN NAS devices.
-The integration is quite 'young' and development is active (so breaking changes might be necessary).
-
----
 
 ## ℹ️ Background & Limitations
 
 - The UGreen API is currently undocumented to the public, so not all possibilities might be covered yet by the integration.
-- UGREEN currently does **not provide a long-term access token**.
-- This integration uses a **local Docker token server** running on your NAS.
+- UGREEN currently does **not provide a long-term access token** - this integration uses a **local Docker token server** running on your NAS.
 - **All data stays entirely within your local network.**
 
 ---
