@@ -91,8 +91,7 @@ Uvicorn running on http://0.0.0.0:4115 (Press CTRL+C to quit)
 
 ## 🗣️ Feedback, Bugs & Ideas
 
-Help us improve this integration!  
-👉 [Open an issue on GitHub](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/issues)
+Help us improve this integration! If you came across any difficulties: 👉 [Open a discussion on GitHub](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions)
 
 ---
 
