@@ -55,7 +55,7 @@ Uvicorn running on http://0.0.0.0:4115 (Press CTRL+C to quit)
 
 ---
 
-## 🔗 Add your NAS to Home Assistant
+## 🔗 Step 3: Add your NAS to the integration
 
 **Automatic:**
 
