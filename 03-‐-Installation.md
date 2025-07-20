@@ -54,7 +54,7 @@ Uvicorn running on http://0.0.0.0:4115 (Press CTRL+C to quit)
 
 ---
 
-## 🔗 Step 3: Add your NAS to the integration
+## 🔗 Step 3: Add your NAS to Home-Assistant
 
 **Automatic:**
 
