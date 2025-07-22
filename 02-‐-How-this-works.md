@@ -31,7 +31,7 @@ The NAS will answer the request with a so-called _JSON_ string of keys and corre
 {"code":200,"msg":"success","data":{"common":{"nas_name":"NAS","nas_owner":"-","model":"DXP4800 Plus","serial":"deleted","color":"gray","mac":["deleted"],"system_version":"1.5.0.2628","run_time":2763634,"last_turn_on_time":"2025-06-05 20:51:06","last_turn_on_timestamp":1749149466,"repair_start_time":0,"repair_end_time":0},"hardware":{"cpu":[{"model":"Intel(R) Pentium(R) Gold 8505","ghz":4400,"core":5,"thread":6,"temperature":50}],"mem":[{"manufacturer":"Micron Technology","model":"CT32G48C40S5.M16A1","size":34359738368,"mhz":"4800 MHz"},{"manufacturer":"Micron Technology","model":"CT32G48C40S5.M16A1","size":34359738368,"mhz":"4800 MHz"}],"net":[{"model":"bridge0","ip":"192.168.178.9","mac":"deleted","speed":1000,"duplex":"","mtu":1500,"mask":"255.255.255.0"}],"ups":[{"model":"1","vendor":"noname","power_free""}],"usb":[{"model":"WDC WD50NDZW-11BCSS1","vendor":"Western Digital Technologies, Inc.","device_type":0}],"gpu":null}},"time":0.495011955}
 ```
 
-You can even test this yourself in any browser. Just use the NAS IP, port, request type, and your token (see [here](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/blob/main/docs/how_to_setup.md#-step-1-get-the-token-easy-way) how to obtain a token manually):
+You can even test this yourself in any browser. Just use the NAS IP, port, request type, and your token (see [here](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/blob/main/deprecated/docs/how_to_setup.md#-step-1-get-the-token-easy-way) how to obtain a token manually):
 ```
 http://IP:Port/request_type?token=ABCDEF1234567890FEDCBA
 ```
