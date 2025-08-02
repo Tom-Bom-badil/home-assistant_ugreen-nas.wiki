@@ -224,14 +224,14 @@ Now restart HA to load that entity and have it available.
 ```yaml
 type: sections
 max_columns: 3
-title: NAS-test-3
-path: NAS-test-3
+title: UGreen NAS
+path: ugreen-nas
 cards: []
 sections:
   - type: grid
     cards:
       - type: heading
-        heading: NAS
+        heading: Overview
         heading_style: title
         badges:
           - type: entity
@@ -327,7 +327,7 @@ sections:
             hour24: true
             height: 150
             entities:
-              - sensor.ugreen_nas_ram_size_usage_percentage
+              - sensor.ugreen_nas_ram_usage
             decimals: 0
             icon: mdi:memory
             state_adaptive_color: true
@@ -377,7 +377,7 @@ sections:
           - type: entity
             entity: sensor.ugreen_nas_cpu_frequency
           - type: entity
-            entity: sensor.ugreen_nas_ram_size_total
+            entity: sensor.ugreen_nas_ram_total_size
         card_mod:
           style: |
             ha-card {
@@ -391,34 +391,34 @@ sections:
             }
       - type: horizontal-stack
         cards:
-          - name: Vol1 (500GB) - VMs, dBs
+          - name: Pool1 (M.2 2TB) - VMs, dBs
             type: gauge
             entity: sensor.ugreen_nas_pool_1_volume_1_used_size
             needle: true
             min: 0
-            max: 440
+            max: 1800
             unit: GB
             severity:
               green: 0
-              yellow: 330
-              red: 400
+              yellow: 1400
+              red: 1600
             card_mod:
               style: |
                 ha-card {
                   background: transparent;
                   overflow-y: auto;
                 }
-          - name: Vol2 (4TB) - Data
+          - name: Pool2 (SSD 4TB) - Data
             type: gauge
             entity: sensor.ugreen_nas_pool_2_volume_1_used_size
             needle: true
             min: 0
-            max: 4
+            max: 3.6
             unit: TB
             severity:
               green: 0
-              yellow: 2.78
-              red: 3.34
+              yellow: 2.8
+              red: 3.2
             card_mod:
               style: |
                 ha-card {
@@ -550,6 +550,7 @@ sections:
                     return Object.values(states)
                       .filter(e => e.entity_id.startsWith('sensor.ugreen_nas'))
                       .filter(e => search === '' || (e.attributes.friendly_name || '').toLowerCase().includes(search))
+                      .filter(e => !e.entity_id.endsWith('_raw'))
                       .map(e => ({
                         entity: e.entity_id,
                         type: 'custom:button-card',
