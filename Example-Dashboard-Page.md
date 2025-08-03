@@ -235,9 +235,9 @@ sections:
         heading_style: title
         badges:
           - type: entity
-            entity: sensor.ugreen_nas_model
+            entity: sensor.ugreen_nas_nas_model
           - type: entity
-            entity: sensor.ugreen_nas_version
+            entity: sensor.ugreen_nas_nas_ugos_version
         card_mod:
           style: |
             ha-card {
@@ -375,7 +375,7 @@ sections:
           - type: entity
             entity: sensor.ugreen_nas_cpu_threads
           - type: entity
-            entity: sensor.ugreen_nas_cpu_frequency
+            entity: sensor.ugreen_nas_cpu_speed
           - type: entity
             entity: sensor.ugreen_nas_ram_total_size
         card_mod:
