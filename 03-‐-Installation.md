@@ -82,7 +82,7 @@ Uvicorn running on http://0.0.0.0:4115 (Press CTRL+C to quit)
 3. Configuration: Enter your connection details:  
    - API port (default: `9999`)
    - Token port (default: `4115`)
-   - Username & password
+   - Admin username & password (make sure 2FA is disabled for this user)
    - Optional: Enable HTTPS and SSL certificate validation
 4. Click **Submit** – done!
 
