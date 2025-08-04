@@ -80,10 +80,11 @@ Uvicorn running on http://0.0.0.0:4115 (Press CTRL+C to quit)
 1. In Home Assistant, go to **Settings → Devices & Services → Add Integration**.
 2. Search for **UGREEN NAS** and confirm.
 3. Configuration: Enter your connection details:  
-   - API port (default: `9999`)
-   - Token port (default: `4115`)
+   - NAS IP (same as shown in browser for UGOS web GUI)
+   - API port (default: `9999` - same as shown in browser for UGOS web GUI)
+   - Token port (default: `4115`, unless you changed it)
    - Admin username & password (make sure 2FA is disabled for this user)
-   - Optional: Enable HTTPS and SSL certificate validation
+   - Optional: Enable HTTPS and/or SSL Cert validation (usually not needed)
 4. Click **Submit** – done!
 
 ---
