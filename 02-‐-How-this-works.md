@@ -21,7 +21,7 @@ Before the integration can poll data, it contacts the Token Server via a dedicat
 
 ## 🚀 Ok, got it. And then?
 
-After the integration has received a valid token from the Token Server, it can read data from the NAS by using a set of dedicated 'commands' (see [here](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/Device-API)).
+After the integration has received a valid token from the Token Server, it can read data from the NAS by using a set of dedicated 'commands' (see [here](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/04-%E2%80%90-Device-API)).
 
 Example command:
 `GET /ugreen/v1/sysinfo/machine/common?token=ABCDEF1234567890FEDCBA`
