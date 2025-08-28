@@ -49,7 +49,7 @@ button_card_templates:
       card:
         - background-color: |
             [[[
-              const type = entity.attributes.entity_category || '';
+              const type = entity.attributes.nas_part_category || '';
               switch (type) {
                 case 'Device':
                   return '#B8860B';
@@ -163,7 +163,7 @@ button_card_templates:
             return `
               <div style="display: contents;">
                 <span style="justify-self: start; padding-top: 2px;">
-                  ${entity.attributes.entity_category || ''}
+                  ${entity.attributes.nas_part_category || ''}
                 </span>
                 <span style="justify-self: end; padding-top: 2px;">
                   ${date.toLocaleString('de-DE', { 
@@ -559,7 +559,7 @@ sections:
                   ]]]
               sort:
                 method: attribute
-                attribute: entity_category
+                attribute: nas_part_category
               grid_options:
                 columns: 24
                 rows: auto
@@ -579,6 +579,6 @@ _Example screens of page creation (unfortunately available in German language on
 <img width="30%" alt="image6" src="https://github.com/user-attachments/assets/f9f964e2-0d8f-4190-8cc8-6d1bf7eecdd2" />&nbsp;&nbsp;&nbsp;&nbsp;<img width="30%" alt="image7" src="https://github.com/user-attachments/assets/56856170-ef04-41f2-ba7e-ce4d74df854f" /><br/><br/>
 - **💯 Feature:** Disks statuses and temperatures not yet implemented as separate card (Status: Planned for implementation. There will be an auto-entity element, replacing the top right text with a list disc-by-disc with colorized status icon + text + current temperature).<br/><br/>
 - **💯 Feature:** Picture to be replaced with picture-elements card (Status: Planned for implementation. This will allow for moving the current status texts top-right onto the picture, making room for above disks status card).<br/><br/>
-- **💯 Design:** Card colors still to be 'optimized' - I picked the first colors that came into my mind when grouping the cards by new attribute `entity_category`.<br/><br/>
+- **💯 Design:** Card colors still to be 'optimized' - I picked the first colors that came into my mind when grouping the cards by new attribute `nas_part_category`.<br/><br/>
 - **💯 Design/Feature:** From it's beginning I was closely monitoring the development of [Benjamin's Gauge Card Pro](https://github.com/benjamin-dcs/gauge-card-pro) for some of my other projects. This card will provides a real gradient in gauges, plus the possibility to display additional information. It's tempting me to utilize it within this project; however, this would one more dependency to be installed.<br/><br/>
 - **💯 Design:** In the end, all current elements would need a final polishing, and probably also code optimization. Help is always appreciated - any takers / volunteers? ;)
