@@ -6,6 +6,13 @@
 
 ---
 
+## 🎈 Before you begin
+
+- It is not required, but highly recommended to create a new NAS user for this. Give it an extra-long password (like 12...15 characters) that noone would ever be able to guess or brute-force. That way you don't interfere with any potentially incompatible user settings UGOS updates might introduce in the future.
+- **Important:** In any case - unless you want to confirm the login to your NAS **_every 5 seconds (!)_** for the next 24/7/365: Make sure the user you are using has set 2-factor authentication (2FA) to _**OFF**_ (!!!). Not kidding, activated 2FA is the main source of support requests here.
+
+---
+
 ## 🐳 Step 1: Add the integration to Home-Assistant
 
 **Automatic:**
@@ -86,6 +93,12 @@ Uvicorn running on http://0.0.0.0:4115 (Press CTRL+C to quit)
    - Admin username & password (make sure 2FA is disabled for this user)
    - Optional: Enable HTTPS and/or SSL Cert validation (usually not needed)
 4. Click **Submit** – done!
+
+---
+
+## 🐳 Optional step 3: Set up your dashboard
+
+You can either make your own dashboard by using any of the provided entities, add an entire device group like `Disk 1` or `Pool 1` from the UGreen summary page of HA's 'Devices' section, or use copy / paste to go for the example dashboard that we have prepared for you. The step-by-step instructions for the latter can be found [here](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/Example-Dashboard-Page) on the Project Wiki.
 
 ---
 
