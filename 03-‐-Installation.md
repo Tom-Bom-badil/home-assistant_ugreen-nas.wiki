@@ -52,6 +52,8 @@ To let Home Assistant receive a valid authentication token, you need to run a lo
          UGREEN_NAS_API_SCHEME: "https"
          UGREEN_NAS_API_PORT: "9443"
          UGREEN_NAS_API_VERIFY_SSL: "false"
+         LOG_LEVEL: "info"
+         TZ: "Europe/Berlin"
        extra_hosts:
          - "host.docker.internal:host-gateway"
        restart: unless-stopped
@@ -61,9 +63,11 @@ To let Home Assistant receive a valid authentication token, you need to run a lo
 
    ```yaml
    environment:
-     UGREEN_NAS_API_SCHEME: "https"
+     UGREEN_NAS_API_SCHEME: "https"  # only change scheme, port, sll if you know what you are doing
      UGREEN_NAS_API_PORT: "9443"
      UGREEN_NAS_API_VERIFY_SSL: "false"
+     LOG_LEVEL: "info"               # default=info, set to debug if needed.
+     TZ: "Europe/Berlin"             # MUST be a valid TZ entry - relevant for log only.
    ```
 
 6. Click **Deploy** and start the container.
@@ -103,6 +107,8 @@ You can either make your own dashboard by using any of the provided entities, ad
 ---
 
 ## 🛠️ Troubleshooting
+
+**Important:** Based on [this discussion](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions/96#discussioncomment-14259316) (backed by a support ticket issued to and answered by UGreen), UGOS may truncate passwords that contain certain special characters (e.g., `§` - likely others, too). If you’re sure your credentials are correct, but get 'Connection refused' or 'Unauthorized' errors, please check that your password doesn’t include unusual special characters.
 
 | Issue                      | Possible Solution                                                     |
 |----------------------------|-----------------------------------------------------------------------|
