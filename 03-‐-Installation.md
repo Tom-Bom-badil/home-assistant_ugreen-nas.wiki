@@ -63,7 +63,7 @@ To let Home Assistant receive a valid authentication token, you need to run a lo
 
    ```yaml
    environment:
-     UGREEN_NAS_API_SCHEME: "https"  # only change scheme, port, sll if you know what you are doing
+     UGREEN_NAS_API_SCHEME: "https"  # only change scheme, port, ssl if you know what you are doing
      UGREEN_NAS_API_PORT: "9443"
      UGREEN_NAS_API_VERIFY_SSL: "false"
      LOG_LEVEL: "info"               # default=info, set to debug if needed.
