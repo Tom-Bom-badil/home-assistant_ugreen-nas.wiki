@@ -8,8 +8,8 @@
 
 ## 🎈 Before you begin
 
-- It is not required, but highly recommended to create a new NAS admin user for this. Give it an extra-long password (like 12...15 characters) that noone would ever be able to guess or brute-force. That way you don't interfere with any potentially incompatible user settings UGOS updates might introduce in the future.
-- **Important:** In any case - unless you want to confirm the login to your NAS **_every 5 seconds (!)_** for the next 24/7/365: Make sure the user you are using has set 2-factor authentication (2FA) to _**OFF**_ (!!!). Not kidding, activated 2FA is the main source of support requests here.
+- It is not required, but highly recommended to create a new NAS admin user for this. Give it an extra-long password (like 12...15 characters) that noone would ever be able to guess or brute-force. That way you don't interfere with any potentially incompatible user settings that UGOS updates might introduce in the future.
+- **Important:** In any case - unless you want to confirm the login to your NAS **_every 5 seconds (!)_** for the next 24/7/365: Make sure your user has set 2-factor authentication (2FA) to _**OFF**_ (!!!). Not kidding, activated 2FA is the main source of support requests here.
 
 ---
 
