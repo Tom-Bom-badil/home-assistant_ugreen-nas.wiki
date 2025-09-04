@@ -113,6 +113,7 @@ You can either make your own dashboard by using any of the provided entities, ad
 | Issue                      | Possible Solution                                                     |
 |----------------------------|-----------------------------------------------------------------------|
 | `invalid_auth`             | Wrong username/password? Is the token server running?                 |
+| `400 Bad Request`          | Mix up of http and https (set auto http:-->https: to off, try :9999)  |
 | `500 Internal Server Error`| Two-factor authentication (2FA) set to off for this user? ¹           |
 | `cannot_connect`           | Is your NAS reachable from Home Assistant?                            |
 | Token server not active    | Is the Docker container running correctly? Check the logs.            |
