@@ -100,7 +100,7 @@ Uvicorn running on http://0.0.0.0:4115 (Press CTRL+C to quit)
 
 ---
 
-## 🐳 Optional step 3: Set up your dashboard
+## 🐳 Optional step 4: Set up your dashboard
 
 You can either make your own dashboard by using any of the provided entities, add an entire device group like `Disk 1` or `Pool 1` from the UGreen summary page of HA's 'Devices' section, or use copy / paste to go for the example dashboard that we have prepared for you. The step-by-step instructions for the latter can be found [here](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/Example-Dashboard-Page) on the Project Wiki.
 
