@@ -121,7 +121,7 @@ You can either make your own dashboard by using any of the provided entities, ad
 
 
 ¹ A) If you need 2FA for regular users, it’s recommended to create a dedicated admin user for this integration with a long, complex password that nobody else knows (20+ characters).<br/>
-¹ B) There are reports that 'UGREEN_NAS_API_SCHEME' in Docker has to be set to `http:` instead of `https:` in some installations.
+¹ B) There are a few reports to set 'UGREEN_NAS_API_SCHEME' in Docker to `http:` instead of `https:` in some installations - no clue why, internally it should always work with https:).
 
 ---
 
