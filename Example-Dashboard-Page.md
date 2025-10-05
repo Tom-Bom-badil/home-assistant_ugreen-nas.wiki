@@ -67,6 +67,8 @@ button_card_templates:
                   return '#2F4F4F';
                 case 'USB':
                   return '#468499';
+                case 'UPS':
+                  return '#468499';
                 default:
                   return '#8B0000';
               }
