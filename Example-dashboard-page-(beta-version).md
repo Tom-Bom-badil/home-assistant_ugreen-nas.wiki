@@ -226,10 +226,15 @@ Now restart HA to load that entity and have it available.
 <summary>Click here to show / hide the page code</summary>
 
 ```yaml
-type: sections
-max_columns: 3
 title: UGreen NAS
 path: ugreen-nas
+type: sections
+max_columns: 3
+header:
+  card:
+    type: markdown
+    text_only: true
+    content: " "
 cards: []
 sections:
   - type: grid
@@ -490,6 +495,8 @@ sections:
           type: grid
           columns: 4
           square: false
+        grid_options:
+          columns: full
         sort:
           method: attribute
           attribute: NAS_global_disk_number
@@ -506,6 +513,10 @@ sections:
                 show_label: false
                 tap_action:
                   action: more-info
+                name: |
+                  [[[ return entity.attributes.Slot; ]]]
+                label: |
+                  [[[ return 'just a dummy placeholder'; ]]]
                 icon: |
                   [[[
                     const disktype = entity.attributes.Type;
@@ -513,15 +524,16 @@ sections:
                     if (disktype == "M.2") return 'mdi:chip';
                     return 'mdi:harddisk';
                   ]]]
-                name: "[[[ return entity.attributes.Slot; ]]]"
-                state_display: >-
-                  [[[ return entity.attributes.Size + ' 🞄 ' +
-                  entity.attributes.Temperature; ]]]
-                label: "[[[ return 'dummy placeholder'; ]]]"
+                state_display: |
+                  [[[
+                    return entity.attributes.Size + ' 🞄 ' +
+                    entity.attributes.Temperature;
+                  ]]]
                 styles:
                   card:
                     - background-color: |
                         [[[
+                          /* remove comment below for colorizing entire card */
                           /* if (entity.state == 'Normal') return 'rgba(0, 128, 0, 0.25)'
                           else return 'rgba(178, 34, 34, 0.25)'; */
                           return 'transparent';
@@ -543,10 +555,8 @@ sections:
                   label:
                     - opacity: 0.7
                     - font-size: 0.85em
-        grid_options:
-          columns: full
       - type: custom:auto-entities
-        show_empty: false
+        show_empty: true
         card_param: cards
         card:
           type: grid
@@ -568,27 +578,32 @@ sections:
                 show_label: true
                 tap_action:
                   action: more-info
-                icon: "[[[ return 'mdi:database'; ]]]"
-                state_display: >-
-                  [[[ return `${entity?.attributes?.['Used Size']} on
-                  ${entity?.attributes?.['Disk Count']} Disks` ]]]
-                name: >-
-                  [[[ return entity.attributes.Name.toUpperCase() + ' 🞄 ' +
-                  entity.attributes.Level.toUpperCase() ]]]
-                label: "[[[ return '➠ ' + entity?.attributes?.['Available Size'];]]]"
+                label: |
+                  [[[ return '➠ ' + entity?.attributes?.['Available Size']; ]]]
+                icon: |
+                  [[[ return 'mdi:database'; ]]]
+                state_display: |
+                  [[[ 
+                    return `${entity?.attributes?.['Used Size']} on
+                    ${entity?.attributes?.['Disk Count']} Disks`
+                  ]]]
+                name: |
+                  [[[
+                    return entity.attributes.Name.toUpperCase() + ' 🞄 ' +
+                    entity.attributes.Level.toUpperCase()
+                  ]]]
                 size: 50px
                 styles:
                   grid:
                     - grid-template-areas: "'i n' 'i s' 'i l'"
                     - grid-template-columns: 50px 1fr
-                    - grid-template-rows: auto auto auto
+                    - grid-template-rows: auto
                   card:
                     - height: 90px
                     - overflow: hidden
                     - border-radius: 12px
                     - background-color: transparent
                   img_cell:
-                    - justify-self: start
                     - margin-left: 10px
                   name:
                     - font-weight: 600
@@ -597,23 +612,24 @@ sections:
                     - text-overflow: ellipsis
                   state:
                     - font-size: 0.7em
-                    - align-self: top
                     - opacity: 0.95
                     - overflow: hidden
                     - text-overflow: ellipsis
                   label:
                     - opacity: 0.85
+                    - margin-top: "-6px"
                     - font-size: 1em
                     - white-space: nowrap
                     - overflow: hidden
                     - text-overflow: ellipsis
-                    - margin-top: "-6px"
                   icon:
-                    - color: >-
-                        [[[ return entity.state === "Normal" ? "rgba(0,128,0)" :
-                        "var(--error-color,#f44336)"; ]]]
+                    - color: |
+                        [[[ return entity.state === "Normal"
+                            ? "rgba(0,128,0)"
+                            : "var(--error-color,#f44336)";
+                        ]]]
       - type: custom:auto-entities
-        show_empty: false
+        show_empty: true
         card_param: cards
         card:
           type: grid
@@ -635,77 +651,73 @@ sections:
                 show_label: true
                 tap_action:
                   action: more-info
-                name: >-
-                  [[[return entity.attributes.Label + " 🞄 " +
-                  entity.attributes.Filesystem;]]]
-                label: >-
-                  [[[ return '<b>➠ ' + entity?.attributes?.['Available Size'] +
-                  '</b>';]]]
+                name: |
+                  [[[
+                    return entity.attributes.Label + " 🞄 " + entity.attributes.Filesystem;
+                  ]]]
+                label: |
+                  [[[
+                    return '➠ ' + entity?.attributes?.['Available Size'];
+                  ]]]
                 state_display: |
                   [[[
-                    const a  = entity?.attributes || {};
-                    const pi = a.UGNAS_pool_index;
-                    const vi = a.UGNAS_volume_index;
-                    const bases = [
-                      `sensor.ugreen_nas_pool_${pi}_volume_${vi}`,
-                      `sensor.ugreen_nas_volume${vi}_pool${pi}`
-                    ];
-                    let used, total;
-                    for (const b of bases) {
-                      const u = Number(hass.states[`${b}_used_size_raw` ]?.state);
-                      const t = Number(hass.states[`${b}_total_size_raw`]?.state);
-                      if (isFinite(u) && isFinite(t) && t > 0) { used=u; total=t; break; }
-                    }
-                    const pct = Math.max(0, Math.min(100, Math.round((used*100)/total)));
-                    const fmt = v => (v ?? '').toString();
-                    return `<small>${fmt(a['Used Size'] ?? a.Used)} of ${fmt(a['Total Size'] ?? a.Total)} (${pct}%)</small>`;
+                    const attribs = entity?.attributes || {};
+                    const pool = attribs.UGNAS_pool_index;
+                    const vol = attribs.UGNAS_volume_index;
+                    const base = `sensor.ugreen_nas_pool_${pool}_volume_${vol}`;
+                    const used  = Number(hass.states[`${base}_used_size_raw` ]?.state);
+                    const total = Number(hass.states[`${base}_total_size_raw`]?.state);
+                    const percent = Math.round((used*100)/total);
+                    return `<small>
+                            ${attribs['Used Size']} of
+                            ${attribs['Total Size']}
+                            (${percent}%)
+                            </small>`;
                   ]]]
                 styles:
                   card:
-                    - background: |
-                        [[[
-                          const a   = entity?.attributes || {};
-                          const pi  = a.UGNAS_pool_index || a.pool_index;
-                          const vi  = a.UGNAS_volume_index || a.volume_index;
-                          const base = `sensor.ugreen_nas_pool_${pi}_volume_${vi}`;
-                          const used  = Number(hass.states[`${base}_used_size_raw` ]?.state);
-                          const total = Number(hass.states[`${base}_total_size_raw`]?.state);
-                          const p = Math.max(0, Math.min(100, Math.round((used * 100) / total)));
-
-                          let rgb = '0,128,0';            // grün
-                          if (p >= 90)      rgb = '178,34,34';  // rot
-                          else if (p >= 75) rgb = '255,165,0';  // orange
-                          else if (p >= 50) rgb = '204,204,0';  // gelb
-
-                          // bis p% deckend, danach komplett transparent
-                          return `linear-gradient(to right,
-                                   rgba(${rgb},1) 0%,
-                                   rgba(${rgb},1) ${p}%,
-                                   rgba(${rgb},0) ${p}%,
-                                   rgba(${rgb},0) 100%)`;
-                        ]]]
+                    - height: 90px
+                    - border-radius: 12px
                     - background-color: transparent
                     - box-shadow: none
-                    - "--ha-card-background": transparent
-                    - border-radius: 12px
-                    - display: grid
-                    - grid-template-rows: 1fr 1fr
-                    - height: 90px
+                    - background: |
+                        [[[
+                          const attribs   = entity?.attributes || {};
+                          const pool  = attribs.UGNAS_pool_index;
+                          const vol  = attribs.UGNAS_volume_index;
+                          const base = `sensor.ugreen_nas_pool_${pool}_volume_${vol}`;
+                          const used  = Number(hass.states[`${base}_used_size_raw` ]?.state);
+                          const total = Number(hass.states[`${base}_total_size_raw`]?.state);
+                          const percent = Math.round((used*100)/total);
+
+                          // Main color
+                          let rgb = '0,128,0';                        // green
+                          if (percent >= 90)      rgb = '178,34,34';  // red
+                          else if (percent >= 75) rgb = '255,165,0';  // orange
+                          else if (percent >= 66) rgb = '204,204,0';  // yellow
+
+                          // Only draw main color to percentage used, rest transparent
+                          return `linear-gradient(to right,
+                                   rgba(${rgb},1) 0%,
+                                   rgba(${rgb},1) ${percent}%,
+                                   rgba(${rgb},0) ${percent}%,
+                                   rgba(${rgb},0) 100%)`;
+                        ]]]
                   name:
+                    - font-size: 1em
                     - font-weight: 600
                     - white-space: nowrap
                     - overflow: hidden
                     - text-overflow: ellipsis
                   state:
                     - font-size: 0.9em
-                    - justify-self: end
-                    - opacity: 0.95
+                    - opacity: 0.8
                     - white-space: nowrap
                     - overflow: hidden
                     - text-overflow: ellipsis
                   label:
-                    - opacity: 0.85
                     - font-size: 1em
+                    - font-weight: 600
                     - white-space: nowrap
                     - overflow: hidden
                     - text-overflow: ellipsis
@@ -761,11 +773,7 @@ sections:
               grid_options:
                 columns: 24
                 rows: auto
-header:
-  card:
-    type: markdown
-    text_only: true
-    content: " "
+
 ```
 </details>
 
