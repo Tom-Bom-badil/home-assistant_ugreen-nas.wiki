@@ -186,50 +186,6 @@ button_card_templates:
             `;
           }
         ]]]
-  pool_row:
-    show_state: false
-    show_label: true
-    icon: mdi:database
-    styles:
-      card:
-        - padding: 10px 12px
-        - border-radius: 16px
-        - box-shadow: var(--ha-card-box-shadow)
-        - min-width: 260px
-        - max-width: 440px
-      grid:
-        - grid-template-areas: '"i n" "i l"'
-        - grid-template-columns: 40px 1fr
-        - grid-template-rows: min-content min-content
-        - column-gap: 10px
-        - row-gap: 6px
-      icon:
-        - width: 36px
-        - height: 36px
-      name:
-        - font-weight: 600
-      label:
-        - font-size: 12px
-        - opacity: 0.9
-        - white-space: nowrap
-    name: |-
-      [[[
-        const m = entity.entity_id.match(/pool(\d+)_/);
-        const p = m ? m[1] : '?';
-        const label = hass.states[`sensor.ugreen_nas_pool${p}_label`]?.state;
-        const name  = hass.states[`sensor.ugreen_nas_pool${p}_name` ]?.state;
-        return (label && label!=='unknown') ? label : (name || `Pool ${p}`);
-      ]]]
-    label: |-
-      [[[
-        const m = entity.entity_id.match(/pool(\d+)_/);
-        const p = m ? m[1] : '?';
-        const used  = Number(hass.states[`sensor.ugreen_nas_pool${p}_used` ]?.state ?? NaN);
-        const total = Number(hass.states[`sensor.ugreen_nas_pool${p}_total`]?.state ?? NaN);
-        const pct   = (isNaN(used)||isNaN(total)||total<=0) ? null : Math.round(used*1000/total)/10;
-        const gb = v => isNaN(v) ? '-' : (v/1073741824).toFixed(0)+' GB';
-        return `Used ${gb(used)} / ${gb(total)} (${pct===null?'-':pct+'%'})`;
-      ]]]
 ```
 </details>
 
