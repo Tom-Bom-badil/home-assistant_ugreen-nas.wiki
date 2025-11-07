@@ -1,9 +1,9 @@
 This is a Lovelace example page on how to utilize the sensors of the UGreen NAS integration.
 It is not in it's final stage yet; more features are planned, so work is still in progress, and major changes to it will happen.
-
-<img alt="image2" src="https://github.com/user-attachments/assets/68aa79f1-a11d-48c6-88c6-2dc2ef7b6810" />
 <br/><br/>
-<img alt="image1" src="https://github.com/user-attachments/assets/13a85cbf-b3b9-481e-9b46-ac91b756e17d" />
+<img alt="image1" src="https://github.com/user-attachments/assets/21e6814a-c287-40d9-b6ed-1264e9b994d1" />
+<br/><br/>
+<img alt="image2" src="https://github.com/user-attachments/assets/0284529e-edfb-47d9-b90d-2cb487ec066e" />
 <br/><br/>
 
 ## 👉 Preparations
@@ -49,7 +49,7 @@ button_card_templates:
       card:
         - background-color: |
             [[[
-              const type = entity.attributes.nas_part_category || '';
+              const type = entity.attributes.UGNAS_part_category || '';
               switch (type) {
                 case 'Device':
                   return '#B8860B';
@@ -69,6 +69,8 @@ button_card_templates:
                   return '#468499';
                 case 'UPS':
                   return '#468499';
+                case 'Summary':
+                  return '#5DADE2';
                 default:
                   return '#8B0000';
               }
@@ -165,7 +167,7 @@ button_card_templates:
             return `
               <div style="display: contents;">
                 <span style="justify-self: start; padding-top: 2px;">
-                  ${entity.attributes.nas_part_category || ''}
+                  ${entity.attributes.UGNAS_part_category || ''}
                 </span>
                 <span style="justify-self: end; padding-top: 2px;">
                   ${date.toLocaleString('de-DE', { 
@@ -224,10 +226,15 @@ Now restart HA to load that entity and have it available.
 <summary>Click here to show / hide the page code</summary>
 
 ```yaml
-type: sections
-max_columns: 3
 title: UGreen NAS
 path: ugreen-nas
+type: sections
+max_columns: 3
+header:
+  card:
+    type: markdown
+    text_only: true
+    content: " "
 cards: []
 sections:
   - type: grid
@@ -255,7 +262,7 @@ sections:
         cards:
           - type: custom:mini-graph-card
             hours_to_show: 24
-            points_per_hour: 2
+            points_per_hour: 10
             animate: true
             hour24: true
             height: 150
@@ -290,7 +297,7 @@ sections:
                 }  
           - type: custom:mini-graph-card
             hours_to_show: 24
-            points_per_hour: 2
+            points_per_hour: 10
             animate: true
             hour24: true
             height: 150
@@ -324,7 +331,7 @@ sections:
           - name: RAM Load
             type: custom:mini-graph-card
             hours_to_show: 24
-            points_per_hour: 2
+            points_per_hour: 10
             animate: true
             hour24: true
             height: 150
@@ -356,8 +363,23 @@ sections:
                 ha-card { 
                   background: transparent;
                 }  
-      - type: picture
+      - type: picture-elements
+        elements:
+          - type: state-label
+            style:
+              left: 50%
+              top: 80%
+              color: white
+            entity: sensor.ugreen_nas_system_message
+          - type: state-label
+            style:
+              left: 50%
+              top: 84%
+              color: white
+            entity: sensor.ugreen_nas_temperature_message
         image: /local/images/ugreen_dxp.png
+        grid_options:
+          columns: full
   - type: grid
     column_span: 2
     cards:
@@ -365,7 +387,7 @@ sections:
         heading: Details
         heading_style: title
         grid_options:
-          columns: 24
+          columns: 18
           rows: 1
         badges:
           - type: entity
@@ -391,128 +413,314 @@ sections:
               font-size: 4vh;
               color: white;
             }
-      - type: horizontal-stack
-        cards:
-          - name: Pool1 (M.2 2TB) - VMs, dBs
-            type: gauge
-            entity: sensor.ugreen_nas_pool_1_volume_1_used_size
-            needle: true
-            min: 0
-            max: 1800
-            unit: GB
-            severity:
-              green: 0
-              yellow: 1400
-              red: 1600
-            card_mod:
-              style: |
-                ha-card {
-                  background: transparent;
-                  overflow-y: auto;
-                }
-          - name: Pool2 (SSD 4TB) - Data
-            type: gauge
-            entity: sensor.ugreen_nas_pool_2_volume_1_used_size
-            needle: true
-            min: 0
-            max: 3.6
-            unit: TB
-            severity:
-              green: 0
-              yellow: 2.8
-              red: 3.2
-            card_mod:
-              style: |
-                ha-card {
-                  background: transparent;
-                  overflow-y: auto;
-                }
-        grid_options:
-          columns: 12
-          rows: 3
-      - type: entities
-        entities:
-          - entity: sensor.ugreen_nas_system_message
-            name: Gesamtstatus
-          - entity: sensor.ugreen_nas_temperature_message
-            name: Temperatur
-        show_header_toggle: true
-        state_color: false
-        card_mod:
-          style: |
-            ha-card {
-              background: transparent;
-              overflow-y: auto;
-            }
-      - type: entities
-        entities:
-          - entity: input_text.filter_text
-            icon: mdi:filter-variant
-        card_mod:
-          style: |
-            ha-card {
-              background: transparent;
-              border-style: none;
-              max-height: 5vh !important;
-              overflow: hidden;
-            }
-            #states {
-              padding: 0;
-              margin: 0;
-            }
-            hui-text-entity-row {
-              display: flex;
-              align-items: center;
-              height: 3vh;
-            }
-            ha-icon {
-              color: white !important;
-              height: 100%;
-              margin-right: 6px;
-            }
-            paper-input, paper-input input {
-              color: white !important;
-              font-size: 2vh !important;
-            }
-            mwc-textfield {
-              --mdc-theme-primary: transparent;
-              --mdc-text-field-fill-color: transparent;
-              --mdc-text-field-ink-color: white;
-              --mdc-text-field-label-ink-color: white;
-              --mdc-text-field-outlined-idle-border-color: transparent;
-              --mdc-text-field-outlined-hover-border-color: transparent;
-              --mdc-shape-small: 0px;
-            }
-        grid_options:
-          rows: auto
-          columns: 11
       - type: custom:button-card
-        entity: input_text.filter_text
-        icon: mdi:close-circle
-        name: ""
-        tap_action:
-          action: call-service
-          service: input_text.set_value
-          service_data:
-            entity_id: input_text.filter_text
-            value: ""
-        show_state: false
+        entity: none
+        show_icon: false
         show_name: false
         styles:
           card:
             - background: transparent
             - box-shadow: none
+            - border: none
             - padding: 0
             - margin: 0
-            - width: 5vh
-            - height: 5vh
-            - border-radius: 50%
-          icon:
-            - color: white
-            - width: 100%
-            - height: 100%
+          grid:
+            - grid-template-areas: "\"left right\""
+            - grid-template-columns: 1fr 3vh
+            - grid-template-rows: 5vh
+        custom_fields:
+          left:
+            card:
+              type: entities
+              entities:
+                - entity: input_text.filter_text
+                  icon: mdi:filter-variant
+              card_mod:
+                style: |
+                  ha-card {
+                    background: transparent;
+                    border-style: none;
+                    max-height: 5vh !important;
+                    overflow: hidden;
+                  }
+                  #states {
+                    padding: 0;
+                    margin: 0;
+                  }
+                  hui-text-entity-row {
+                    display: flex;
+                    align-items: center;
+                    height: 3vh;
+                  }
+                  ha-icon {
+                  }
+                  paper-input, paper-input input {
+                    color: white !important;
+                    font-size: 2vh !important;
+                  }
+          right:
+            card:
+              type: custom:button-card
+              entity: input_text.filter_text
+              icon: mdi:close-circle
+              tap_action:
+                action: call-service
+                service: input_text.set_value
+                service_data:
+                  entity_id: input_text.filter_text
+                  value: ""
+              show_state: false
+              show_name: false
+              styles:
+                card:
+                  - background: transparent
+                  - box-shadow: none
+                  - border: none
+                  - padding: 0
+                  - margin: 0
+                  - width: 3vh
+                  - height: 3vh
+                  - border-radius: 50%
+                icon:
+                  - color: white
+                  - width: 100%
+                  - height: 100%
         grid_options:
-          columns: 1
+          rows: 1
+          columns: 6
+      - type: custom:auto-entities
+        show_empty: false
+        card_param: cards
+        card:
+          type: grid
+          columns: 4
+          square: false
+        grid_options:
+          columns: full
+        sort:
+          method: attribute
+          attribute: NAS_global_disk_number
+        filter:
+          include:
+            - attributes:
+                UGNAS_summary_entity_for: Disk
+              options:
+                type: custom:button-card
+                entity: this.entity_id
+                show_icon: true
+                show_name: true
+                show_state: true
+                show_label: false
+                tap_action:
+                  action: more-info
+                name: |
+                  [[[ return entity.attributes.Slot; ]]]
+                label: |
+                  [[[ return 'just a dummy placeholder'; ]]]
+                icon: |
+                  [[[
+                    const disktype = entity.attributes.Type;
+                    if (disktype == "SSD") return 'mdi:mirror-rectangle';
+                    if (disktype == "M.2") return 'mdi:chip';
+                    return 'mdi:harddisk';
+                  ]]]
+                state_display: |
+                  [[[
+                    return entity.attributes.Size + ' 🞄 ' +
+                    entity.attributes.Temperature;
+                  ]]]
+                styles:
+                  card:
+                    - background-color: |
+                        [[[
+                          /* remove comment below for colorizing entire card */
+                          /* if (entity.state == 'Normal') return 'rgba(0, 128, 0, 0.25)'
+                          else return 'rgba(178, 34, 34, 0.25)'; */
+                          return 'transparent';
+                        ]]]
+                    - border-radius: 12px
+                    - padding: 8px
+                    - height: 90px
+                  icon:
+                    - color: |
+                        [[[
+                          if (entity.state == 'Normal') return 'rgba(0, 128, 0)'
+                          else return 'var(--error-color, #f44336)';
+                        ]]]
+                  name:
+                    - font-weight: 600
+                  state:
+                    - font-size: 0.7em
+                    - opacity: 0.9
+                  label:
+                    - opacity: 0.7
+                    - font-size: 0.85em
+      - type: custom:auto-entities
+        show_empty: true
+        card_param: cards
+        card:
+          type: grid
+          columns: 2
+          square: false
+        sort:
+          method: attribute
+          attribute: pool_index
+        filter:
+          include:
+            - attributes:
+                UGNAS_summary_entity_for: Pool
+              options:
+                type: custom:button-card
+                entity: this.entity_id
+                show_icon: true
+                show_name: true
+                show_state: true
+                show_label: true
+                tap_action:
+                  action: more-info
+                label: |
+                  [[[ return '➠ ' + entity?.attributes?.['Available Size']; ]]]
+                icon: |
+                  [[[ return 'mdi:database'; ]]]
+                state_display: |
+                  [[[ 
+                    return `${entity?.attributes?.['Used Size']} on
+                    ${entity?.attributes?.['Disk Count']} Disks`
+                  ]]]
+                name: |
+                  [[[
+                    return entity.attributes.Name.toUpperCase() + ' 🞄 ' +
+                    entity.attributes.Level.toUpperCase()
+                  ]]]
+                size: 50px
+                styles:
+                  grid:
+                    - grid-template-areas: "'i n' 'i s' 'i l'"
+                    - grid-template-columns: 50px 1fr
+                    - grid-template-rows: auto
+                  card:
+                    - height: 90px
+                    - overflow: hidden
+                    - border-radius: 12px
+                    - background-color: transparent
+                  img_cell:
+                    - margin-left: 10px
+                  name:
+                    - font-weight: 600
+                    - white-space: nowrap
+                    - overflow: hidden
+                    - text-overflow: ellipsis
+                  state:
+                    - font-size: 0.7em
+                    - opacity: 0.95
+                    - overflow: hidden
+                    - text-overflow: ellipsis
+                  label:
+                    - opacity: 0.85
+                    - margin-top: "-6px"
+                    - font-size: 1em
+                    - white-space: nowrap
+                    - overflow: hidden
+                    - text-overflow: ellipsis
+                  icon:
+                    - color: |
+                        [[[ return entity.state === "Normal"
+                            ? "rgba(0,128,0)"
+                            : "var(--error-color,#f44336)";
+                        ]]]
+      - type: custom:auto-entities
+        show_empty: true
+        card_param: cards
+        card:
+          type: grid
+          columns: 2
+          square: false
+        sort:
+          method: attribute
+          attribute: volume_index
+        filter:
+          include:
+            - attributes:
+                UGNAS_summary_entity_for: Volume
+              options:
+                type: custom:button-card
+                entity: this.entity_id
+                show_icon: false
+                show_name: true
+                show_state: true
+                show_label: true
+                tap_action:
+                  action: more-info
+                name: |
+                  [[[
+                    return entity.attributes.Label + " 🞄 " + entity.attributes.Filesystem;
+                  ]]]
+                label: |
+                  [[[
+                    return '➠ ' + entity?.attributes?.['Available Size'];
+                  ]]]
+                state_display: |
+                  [[[
+                    const attribs = entity?.attributes || {};
+                    const pool = attribs.UGNAS_pool_index;
+                    const vol = attribs.UGNAS_volume_index;
+                    const base = `sensor.ugreen_nas_pool_${pool}_volume_${vol}`;
+                    const used  = Number(hass.states[`${base}_used_size_raw` ]?.state);
+                    const total = Number(hass.states[`${base}_total_size_raw`]?.state);
+                    const percent = Math.round((used*100)/total);
+                    return `<small>
+                            ${attribs['Used Size']} of
+                            ${attribs['Total Size']}
+                            (${percent}%)
+                            </small>`;
+                  ]]]
+                styles:
+                  card:
+                    - height: 90px
+                    - border-radius: 12px
+                    - background-color: transparent
+                    - box-shadow: none
+                    - background: |
+                        [[[
+                          const attribs   = entity?.attributes || {};
+                          const pool  = attribs.UGNAS_pool_index;
+                          const vol  = attribs.UGNAS_volume_index;
+                          const base = `sensor.ugreen_nas_pool_${pool}_volume_${vol}`;
+                          const used  = Number(hass.states[`${base}_used_size_raw` ]?.state);
+                          const total = Number(hass.states[`${base}_total_size_raw`]?.state);
+                          const percent = Math.round((used*100)/total);
+
+                          // Main color
+                          let rgb = '0,128,0';                        // green
+                          if (percent >= 90)      rgb = '178,34,34';  // red
+                          else if (percent >= 75) rgb = '255,165,0';  // orange
+                          else if (percent >= 66) rgb = '204,204,0';  // yellow
+
+                          // Only draw main color to percentage used, rest transparent
+                          return `linear-gradient(to right,
+                                   rgba(${rgb},1) 0%,
+                                   rgba(${rgb},1) ${percent}%,
+                                   rgba(${rgb},0) ${percent}%,
+                                   rgba(${rgb},0) 100%)`;
+                        ]]]
+                  name:
+                    - font-size: 1em
+                    - font-weight: 600
+                    - white-space: nowrap
+                    - overflow: hidden
+                    - text-overflow: ellipsis
+                  state:
+                    - font-size: 0.9em
+                    - opacity: 0.8
+                    - white-space: nowrap
+                    - overflow: hidden
+                    - text-overflow: ellipsis
+                  label:
+                    - font-size: 1em
+                    - font-weight: 600
+                    - white-space: nowrap
+                    - overflow: hidden
+                    - text-overflow: ellipsis
       - type: custom:button-card
         entity: none
         card_mod:
@@ -561,10 +769,11 @@ sections:
                   ]]]
               sort:
                 method: attribute
-                attribute: nas_part_category
+                attribute: UGNAS_part_category
               grid_options:
                 columns: 24
                 rows: auto
+
 ```
 </details>
 
@@ -579,8 +788,8 @@ _Example screens of page creation (unfortunately available in German language on
 
 - **💯 Feature:** Page is not yet fully responsive on mobile phones (Status: Planned for implementation. The top areas are fine, but the big card area needs some adjustment of formatting based on detected viewport (2 columns on mobile devices, 5 on PC HD screens)).<br/>
 <img width="30%" alt="image6" src="https://github.com/user-attachments/assets/f9f964e2-0d8f-4190-8cc8-6d1bf7eecdd2" />&nbsp;&nbsp;&nbsp;&nbsp;<img width="30%" alt="image7" src="https://github.com/user-attachments/assets/56856170-ef04-41f2-ba7e-ce4d74df854f" /><br/><br/>
-- **💯 Feature:** Disks statuses and temperatures not yet implemented as separate card (Status: Planned for implementation. There will be an auto-entity element, replacing the top right text with a list disc-by-disc with colorized status icon + text + current temperature).<br/><br/>
-- **💯 Feature:** Picture to be replaced with picture-elements card (Status: Planned for implementation. This will allow for moving the current status texts top-right onto the picture, making room for above disks status card).<br/><br/>
+- **✅ Feature:** Disks statuses and temperatures not yet implemented as separate card (Status: Planned for implementation. There will be an auto-entity element, replacing the top right text with a list disc-by-disc with colorized status icon + text + current temperature).<br/><br/>
+- **✅ Feature:** Picture to be replaced with picture-elements card (Status: Planned for implementation. This will allow for moving the current status texts top-right onto the picture, making room for above disks status card).<br/><br/>
 - **💯 Design:** Card colors still to be 'optimized' - I picked the first colors that came into my mind when grouping the cards by new attribute `nas_part_category`.<br/><br/>
 - **💯 Design/Feature:** From it's beginning I was closely monitoring the development of [Benjamin's Gauge Card Pro](https://github.com/benjamin-dcs/gauge-card-pro) for some of my other projects. This card will provides a real gradient in gauges, plus the possibility to display additional information. It's tempting me to utilize it within this project; however, this would one more dependency to be installed.<br/><br/>
 - **💯 Design:** In the end, all current elements would need a final polishing, and probably also code optimization. Help is always appreciated - any takers / volunteers? ;)
