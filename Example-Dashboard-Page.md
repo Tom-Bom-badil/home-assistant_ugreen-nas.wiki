@@ -51,8 +51,7 @@ button_card_templates:
             [[[
               const type = entity.attributes.UGNAS_part_category || '';
               switch (type) {
-                case 'Device':
-                  return '#B8860B';
+                case 'Device':                  return '#B8860B';
                 case 'Hardware':
                   return '#4682B4';
                 case 'Status':
@@ -784,10 +783,25 @@ _Example screens of page creation (unfortunately available in German language on
 
 <img width="30%" alt="image6" src="https://github.com/user-attachments/assets/9f90f730-4353-43f4-a0bb-981492fd626f" />&nbsp;&nbsp;&nbsp;&nbsp;<img width="30%" alt="image7" src="https://github.com/user-attachments/assets/863b70c2-34ae-4fb1-9dfc-7c2f04a33adc" /><br/><br/>
 
+## 🚀 Optional step 4: Customizing the cards
+
+The current card layout is aligned to a NAS with 4 disks, 2 pools and 2 volumes:
+<br/>
+<img width="100%" alt="image10" src="https://github.com/user-attachments/assets/3e90dbd0-168a-47ba-afce-8f5f6734e90c" />
+<br/><br/>
+The number of items is automatically detected. For each item, a column with an 'inner' card 1..n is created inside the 'outer' cards A..C:
+<br/>
+<img width="100%" alt="image9" src="https://github.com/user-attachments/assets/ff8dfa1f-9a5b-4272-ba0d-9cfccbc0af58" />
+<br/><br/>
+However, due to HA's fixed column layout, any additional cards will be put into new item rows, making the overall layout taller. Less items will also keep the current column layout, resulting in free space on the dashboard. If you want to adjust this behaviour, or even want to use the cards on your own dashboard page, it is important to understand where you can modify the layout:
+<br/>
+- To adjust the overall width of the 'outer' cards A, B and C, go to edit mode on the dashboard, edit the card and change the overall width to your liking. The width of the 'inner' cards will be auto-adjusted.<br/><br/><img width="30%" alt="image7" src="https://github.com/user-attachments/assets/dc43abb6-c5b2-4366-ab3a-2a3b32a99a26" /><br/><br/>
+- To adjust the number of columns 1..n displayed inside each outer card A..C, switch to edit mode, go to the page YAML and adjust the number of columns to your liking:<br/><br/><img width="30%" alt="image11" src="https://github.com/user-attachments/assets/5aecaf0e-c23c-43a2-9de6-7993c222b9f9" /><br/><br/>_Example: Change it to `6` for a DXP6800 with 6 HDDs, or to `8` for a DXP6800 with 6 HDDs + 2 NVMe._<br/><br/>
+
 ## 📌 Roadmap / Future improvements
 
 - **💯 Feature:** Page is not yet fully responsive on mobile phones (Status: Planned for implementation. The top areas are fine, but the big card area needs some adjustment of formatting based on detected viewport (2 columns on mobile devices, 5 on PC HD screens)).<br/>
-<img width="30%" alt="image6" src="https://github.com/user-attachments/assets/f9f964e2-0d8f-4190-8cc8-6d1bf7eecdd2" />&nbsp;&nbsp;&nbsp;&nbsp;<img width="30%" alt="image7" src="https://github.com/user-attachments/assets/56856170-ef04-41f2-ba7e-ce4d74df854f" /><br/><br/>
+<img width="30%" alt="image8" src="https://github.com/user-attachments/assets/f9f964e2-0d8f-4190-8cc8-6d1bf7eecdd2" />&nbsp;&nbsp;&nbsp;&nbsp;<img width="30%" alt="image7" src="https://github.com/user-attachments/assets/56856170-ef04-41f2-ba7e-ce4d74df854f" /><br/><br/>
 - **✅ Feature:** Disks statuses and temperatures not yet implemented as separate card (Status: Planned for implementation. There will be an auto-entity element, replacing the top right text with a list disc-by-disc with colorized status icon + text + current temperature).<br/><br/>
 - **✅ Feature:** Picture to be replaced with picture-elements card (Status: Planned for implementation. This will allow for moving the current status texts top-right onto the picture, making room for above disks status card).<br/><br/>
 - **💯 Design:** Card colors still to be 'optimized' - I picked the first colors that came into my mind when grouping the cards by new attribute `nas_part_category`.<br/><br/>
