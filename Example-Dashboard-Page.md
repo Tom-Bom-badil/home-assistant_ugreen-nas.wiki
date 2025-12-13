@@ -189,7 +189,8 @@ button_card_templates:
 </details>
 
 - ✅ make a new, empty line 1 in the HA editor by pressing Enter, then paste the code there<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CAUTTION!!! If you already have already copied other button_card_templates before,<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;you need to merge the code with existing `button_card_templates:`!<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;👉 CAUTTION!!! If you already have already copied other button_card_templates before,<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;you need to merge the code with existing `button_card_templates:`!<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;👉 CAUTTION!!! Some people with a single-page dashboard reported that they had to put the code at the end of the YAML and not in line 1.<br/>
 - ✅ click 'Save' and close the editor (if nothing obvious is happening, you have done it right)
 
 _Example screenshot of the editor - the template has to go exactly here:_
