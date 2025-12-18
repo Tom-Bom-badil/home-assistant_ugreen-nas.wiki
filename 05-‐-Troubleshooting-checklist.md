@@ -6,7 +6,7 @@
 
 👉 Set the NAS webserver to listen to the standard UGOS ports (http 9999 and https 9443).<br/>
 👉 Switch off automatic port redirection `http → https`:<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <img width=50% alt="image1" src="https://github.com/user-attachments/assets/5b966c6e-bbd0-4f77-884f-d9bf251d6590" /><br/>
-👉 Set the NAS to a fixed IP, not DHCP. Check for proper DNS and gateway - in most cases, both point to your router).<br/>
+👉 Set the NAS to a fixed IP, not DHCP. Check for proper DNS and gateway - in most cases, both point to your router.<br/>
 👉 Temporarily switch off the internal firewall of the NAS.<br/>
 👉 Set network to 'bridge mode' (_MUST_ be `Linux bridge`, not Macvlan, even if you are a proud _Mac_ user (not kidding)).<br/>
 
