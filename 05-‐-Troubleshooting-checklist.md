@@ -38,7 +38,7 @@
   - Double click the static token and copy/paste it into your editor (without the leading & trailing "").<br>The plain Token should look like _ABCDEF0123456789FEDCBA_
 <br/><br/>
 
-### 🔧 Check #1: Network connection 🔧
+### 🔧 Checks: Network connection 🔧
 
 👉 **Can you ping HA from your NAS?<br/>**
   - Note that ssh access must be enabled on your NAS for this.<br/>This _MUST_ be done from a shell on the NAS; the ping results of other devices on the network are useless.
