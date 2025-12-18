@@ -12,7 +12,7 @@
 
 ### 🔧 User related checks and settings on the NAS (use Web GUI) 🔧
 
-👉 Create a dedicatedn admin user. _NO_ (!!!) special characters in the password of max 15 characters.<br/>
+👉 Create a dedicated admin user. _NO_ (!!!) special characters in the password of max 15 characters.<br/>
   - Make sure the separate admin user is _IN FACT_ admin.<br/>
   - Make sure the separate admin user has _NOT_ enabled Two-Factor-Athentication (2FA).<br/>
   - Make sure you are _REALLY_ not using _ANY_ special special characters in the password.<br/>
