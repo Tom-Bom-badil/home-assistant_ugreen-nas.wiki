@@ -1,4 +1,4 @@
-# 📌 Troubleshooting the UGreen NAS Integration in case of installation / auth errors<br/>
+# 📌 Troubleshooting in case of installation / auth errors<br/>
 
 ## Basic checks
 
@@ -12,7 +12,7 @@
 
 ### 🔧 User related checks and settings on the NAS (use Web GUI) 🔧
 
-👉 Create a separate admin user for the integration. Do _NOT_ (!!!period!!!) use _ANY_ special characters in the password; max 15 characters.<br/>
+👉 Create a dedicatedn admin user. _NO_ (!!!) special characters in the password of max 15 characters.<br/>
   - Make sure the separate admin user is _IN FACT_ admin.<br/>
   - Make sure the separate admin user has _NOT_ enabled Two-Factor-Athentication (2FA).<br/>
   - Make sure you are _REALLY_ not using _ANY_ special special characters in the password.<br/>
