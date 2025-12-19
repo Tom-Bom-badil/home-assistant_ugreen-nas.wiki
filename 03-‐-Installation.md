@@ -61,6 +61,8 @@ You can either make your own dashboard by using any of the provided entities, ad
 
 ## 🛠️ Troubleshooting
 
+Common error messages:
+
 | Issue                      | Possible Solution                                                     |
 |----------------------------|-----------------------------------------------------------------------|
 | `invalid_auth`             | Wrong username/password?                                              |
@@ -68,6 +70,8 @@ You can either make your own dashboard by using any of the provided entities, ad
 | `500 Internal Server Error`| Two-factor authentication (2FA) set to off for this user? ¹           |
 | `cannot_connect`           | Is your NAS reachable from Home Assistant?                            |
 | Component not detected     | Restart Home Assistant and double-check your paths.                   |
+
+For tracking down where your problem resides, please make sure to check [this discussion](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions/176) before opening an issue.
 
 ---
 
