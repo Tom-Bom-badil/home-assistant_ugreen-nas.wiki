@@ -74,7 +74,7 @@ You might have the impression that your HA is running fine; but very often impor
   - Example (http - use this first!): `curl -k -X GET "http://192.168.178.9:9999/ugreen/v1/sysinfo/machine/common?token=ABCDEF0123456789FEDCBA"`
   - Example (https): `curl -k -X GET "https://192.168.178.9:9443/ugreen/v1/sysinfo/machine/common?token=ABCDEF0123456789FEDCBA"`
   - Expected result: A long JSON string that contains various details on your NAS (e.g. name, owner, model).
-  - In case of error: If the above commands passed, there is something wrong with the token generation. --> create an issue on the repo
 
-👉 If all of the above steps succeeded, but the integration is still not setting up properly: Please [create a discussion on the repo](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions).
+
+✅ If all of the above steps but the last one succeeded, but the integration is still not setting up properly:<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Please [create a discussion on the repo](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions).
 
