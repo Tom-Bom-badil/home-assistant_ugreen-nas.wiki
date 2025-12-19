@@ -19,7 +19,7 @@ You might have the impression that your HA is running fine; but very often impor
 👉 Switch off automatic port redirection `http → https`:<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <img img width=50% alt="image1" src="https://github.com/user-attachments/assets/e52b1b1d-d024-407b-a50c-5c589b16b309" /><br/>
 👉 Set the NAS to a fixed IP, not DHCP. Check for proper DNS and gateway - in most cases, both point to your router.<br/>
 👉 Temporarily switch off the internal firewall of the NAS.<br/>
-👉 Set network to 'bridge mode' (_MUST_ be `Linux bridge`, _NOT_ `Macvlan`, even if you are a proud _Mac_ user (not kidding)).<br/>
+👉 Set network to 'bridge mode' (_MUST_ be `Linux bridge`, _NOT_ `Macvlan`, even if you are a proud _Mac_ user (not kidding)).<br/><br/>
 
 ### 🔧 User related checks and settings on the NAS (use Web GUI) 🔧
 
@@ -27,13 +27,13 @@ You might have the impression that your HA is running fine; but very often impor
   - Make sure the separate admin user is _IN FACT_ admin.<br/>
   - Make sure the separate admin user has _NOT_ enabled Two-Factor-Athentication (2FA).<br/>
   - Make sure you are _REALLY_ not using _ANY_ special special characters in the password.<br/>
-  - Make sure you can login with that user through the web GUI.<br/>
+  - Make sure you can login with that user through the web GUI.<br/><br/>
 
 ### 🔧 If HA is running on the NAS: Network related checks and settings in HA🔧
 
 👉 Make sure the VM/Docker network settings point towards your Linux bridge (virtio, vnet-bridgeX):<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <img width=50% alt="image2" src="https://github.com/user-attachments/assets/69728dcf-0339-4790-86f6-0cf2f6ff3e91" /><br/>
 👉 Set HA to a fixed IP, not DHCP. Check for proper DNS and gateway settings - in most cases, both point to your router.<br/>
-👉 Both HA and the NAS need to be in the same IP network (e.g. 192.168.178.xxx).
+👉 Both HA and the NAS need to be in the same IP network (e.g. 192.168.178.xxx).<br/><br/>
 
 ✅ At this point, try adding the NAS again in HA (best practice: restart HA before).<br/><br/>
 
