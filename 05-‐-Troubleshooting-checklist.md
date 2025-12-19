@@ -77,5 +77,4 @@ You might have the impression that your HA is running fine; but very often impor
   - In case of error: Check your user settings again.<br/><br/>
 
 
-✅ If all of the above steps but the last one succeeded, and the integration is still not setting up properly:<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Please [create a discussion on the repo](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions).
-
+✅ The last step polls the data _EXACTLY_ like the integration does. If all of the above steps succeeded, and the integration is still not setting up: Please [create a discussion on the repo](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions).
