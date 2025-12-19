@@ -3,7 +3,7 @@
 ## ✅ **Most common errors:**
 
 - **User** not admin or password containing special characters,
-- **NAS network settings** not set to _Bridge mode → Virtual bridge → Linux bridge_<br/>(likely you see HA 'working fine' in your browser, but HA itself can not reach out to other devices on the network),
+- **NAS network settings** not set to _Bridge mode → Virtual bridge → Linux bridge_<br/>(likely you see HA 'working fine' in your browser, but HA itself is blocked from reaching other devices on the network),
 - **VM or Docker settings** wrong (ports not open, VM network not set to virtio or to your Linux bridge),
 - **Wrong IP** (e.g. due to change by the _DHCP_ server - better work with fixed IP's),
 - HA and NAS are on **different networks / IP ranges** (e.g. one is connected to Guest LAN / Wifi, the other to internal LAN).
