@@ -9,7 +9,7 @@
 - HA and NAS are on **different networks / IP ranges** (e.g. one is connected to Guest LAN / Wifi, the other to internal LAN).
 
 As you can see, all of these errors that are not related to the integration itself; it's all about basic NAS, VM/Docker and HA configuration.
-You might have the impression that your HA is running fine; but very often the settings are just wrong.
+You might have the impression that your HA is running fine; but very often important settings are just wrong.
 
 ## Basic checks
 
