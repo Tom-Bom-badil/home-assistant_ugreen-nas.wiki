@@ -64,8 +64,8 @@ You might have the impression that your HA is running fine; but very often impor
   - In case of error: Fix your network settings.
 
 👉 If above step was successful: **Are you able to contact the NAS API from HA?**
-  - How-to: Stay in the shell / terminal, and contact the api by using `curl -X GET http://nas_ip:nas_port/ugreen/v1/verify/heartbeat`
-  - Example: `curl -X GET http://192.168.178.9:9999/ugreen/v1/verify/heartbeat`
+  - How-to: Stay in the shell / terminal, and contact the api by using `curl -k -X GET "http://nas_ip:nas_port/ugreen/v1/verify/heartbeat"`
+  - Example: `curl -k -X GET "http://192.168.178.9:9999/ugreen/v1/verify/heartbeat"`
   - Expected result: A text response like this: `{"code":200,"msg":"success","data":{},"time":0.000002195}`.
   - In case of error: Fix your network settings.
 
