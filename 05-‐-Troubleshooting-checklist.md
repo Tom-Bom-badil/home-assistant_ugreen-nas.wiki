@@ -52,28 +52,29 @@ You might have the impression that your HA is running fine; but very often impor
 
 👉 **Can you ping HA from your NAS?<br/>**
   - Note that ssh access must be enabled on your NAS for this.<br/>This _MUST_ be done from a shell on the NAS; the ping results of other devices on the network are useless for this troubleshoting.
-  - How-to: On a PC or other device on your network, open a shell (aka cmd, terminal) and type: `ssh username@nas_ip`.<br/>Then try to contact HA: `ping HA_ip`.
-  - Example: `ssh tom@192.168.178.9` then login then `ping 192.168.178.22`<br/>
-  - Expected result: Pings passing through.<br/>
-  - In case of error: Fix your network settings.
+  - How-to: On a PC or other device on your network, open a shell (aka cmd, terminal) and type: `ssh username@nas_ip`.<br/>Then try to contact the HA instance: `sudo ping HA_ip`. Use Ctrl-C to stop pinging.
+  - Example: `ssh tom@192.168.178.9` then login then `sudo ping 192.168.178.22`<br/>
+  - Expected result: Pings passing through.<br/><img height="420" alt="image" src="https://github.com/user-attachments/assets/5eb2b187-f226-40e6-b902-62483c456735" />
+  - In case of error: Fix your network settings.<br/><br/>
 
 👉 If above step was successful: **Can you ping the NAS from HA? (the other direction)<br/>**
   - How-to: In HA, open a shell or terminal (via built-in ssh add-on or 'Open integrated terminal' in VS Code Server), then type: `ping nas_ip`.<br/>
   - Example: `ping 192.168.178.9`<br/>
-  - Expected result: Pings passing through.<br/><img height="116" alt="image" src="https://github.com/user-attachments/assets/37f399a9-d65f-4c6a-ae4a-40ec69269cc5" />
-  - In case of error: Fix your network settings.
+  - Expected result: Pings passing through.<br/><img height="673" alt="image" src="https://github.com/user-attachments/assets/997e36eb-5393-4ac2-8b88-b7ba0ae78e79" />
+  - In case of error: Fix your network settings.<br/><br/>
 
 👉 If above step was successful: **Are you able to contact the NAS API from HA?**
-  - How-to: Stay in the shell / terminal, and contact the api by using<br/>`curl -k -X GET "http://nas_ip:nas_port/ugreen/v1/verify/heartbeat"`
+  - How-to: Stay in the shell in Home Assistant, and contact the UGOS API by using<br/>`curl -k -X GET "http://nas_ip:nas_port/ugreen/v1/verify/heartbeat"`
   - Example: `curl -k -X GET "http://192.168.178.9:9999/ugreen/v1/verify/heartbeat"`
-  - Expected result: A text response like this: `{"code":200,"msg":"success","data":{},"time":0.000002195}`.
-  - In case of error: Fix your network settings.<br/><img height="32" alt="image3" src="https://github.com/user-attachments/assets/aa617867-d071-4bf2-90ad-bdcbe22330b3" />
+  - Expected result: A text response like this: `{"code":200,"msg":"success","data":{},"time":0.000002195}`:<br/><img height="81" alt="image" src="https://github.com/user-attachments/assets/8d0f4aab-89dc-4e56-980e-8ddf12e9a2d3" />
+  - In case of error: Fix your network settings.<br/><img height="32" alt="image3" src="https://github.com/user-attachments/assets/aa617867-d071-4bf2-90ad-bdcbe22330b3" /><br/><br/>
 
 👉 If above step was successful: **Are you able to contact the NAS API from HA with the user you created?**
   - How-to: Stay in the shell / terminal, and contact the api by using<br/>`curl -k -X GET "http://nas_ip:nas_port/ugreen/v1/sysinfo/machine/common?token=your_token"`
   - Example (http - use this first!): `curl -k -X GET "http://192.168.178.9:9999/ugreen/v1/sysinfo/machine/common?token=ABCDEF0123456789FEDCBA"`
   - Example (https): `curl -k -X GET "https://192.168.178.9:9443/ugreen/v1/sysinfo/machine/common?token=ABCDEF0123456789FEDCBA"`
-  - Expected result: A long JSON string that contains various details on your NAS (e.g. name, owner, model).
+  - Expected result: A long JSON string that contains various details on your NAS (e.g. name, owner, model).<br/><img height="326" alt="image" src="https://github.com/user-attachments/assets/81a70cd1-00b5-4f86-bae6-db845bc1dd46" />
+  - In case of error: Check your user settings again.<br/><br/>
 
 
 ✅ If all of the above steps but the last one succeeded, and the integration is still not setting up properly:<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Please [create a discussion on the repo](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions).
