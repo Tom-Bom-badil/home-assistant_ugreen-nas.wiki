@@ -76,5 +76,5 @@ You might have the impression that your HA is running fine; but very often impor
   - Expected result: A long JSON string that contains various details on your NAS (e.g. name, owner, model).
 
 
-✅ If all of the above steps but the last one succeeded, but the integration is still not setting up properly:<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Please [create a discussion on the repo](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions).
+✅ If all of the above steps but the last one succeeded, and the integration is still not setting up properly:<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Please [create a discussion on the repo](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions).
 
