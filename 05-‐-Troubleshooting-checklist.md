@@ -45,8 +45,8 @@ You might have the impression that your HA is running fine; but very often impor
 👉 Manually retrieve the token that we will need later for more detailed checks:
   - Open the NAS Web UI in your browser and log in with your new admin user and password.
   - Press `F12` to open the Developer Tools, go to the 'Application' tab.
-  - Use `Ctrl + F` to search for `static_token`.<br/><br/><img src="https://github.com/user-attachments/assets/19582953-1790-4a2e-9242-34fc56d32d43" width="50%"/>
-  - Double click the static token and copy/paste it into your editor.<br>A typical token looks like _ABCDEF0123456789FEDCBA_<br/><br/>
+  - Use `Ctrl + F` to search for `api_token` (don't use any of the other tokens, they won't work here).<br/><br/><img src="https://github.com/user-attachments/assets/19582953-1790-4a2e-9242-34fc56d32d43" width="50%"/>
+  - Double click the api_token and copy/paste it into your editor.<br>A typical token looks like _ABCDEF0123456789FEDCBA_<br/><br/>
 
 ### 🔧 The actual checks - let's simulate what the integration does 🔧
 
@@ -67,7 +67,7 @@ You might have the impression that your HA is running fine; but very often impor
   - How-to: Stay in the shell in Home Assistant, and contact the UGOS API by using<br/>`curl -k -X GET "http://nas_ip:nas_port/ugreen/v1/verify/heartbeat"`
   - Example: `curl -k -X GET "http://192.168.178.9:9999/ugreen/v1/verify/heartbeat"`
   - Expected result: A text response like this: `{"code":200,"msg":"success","data":{},"time":0.000002195}`:<br/><img height="81" alt="image" src="https://github.com/user-attachments/assets/8d0f4aab-89dc-4e56-980e-8ddf12e9a2d3" />
-  - In case of error: Fix your network settings.<br/><img height="32" alt="image3" src="https://github.com/user-attachments/assets/aa617867-d071-4bf2-90ad-bdcbe22330b3" /><br/><br/>
+  - In case of error: Fix your network settings.<br/><img height="81" alt="image3" src="https://github.com/user-attachments/assets/aa617867-d071-4bf2-90ad-bdcbe22330b3" /><br/><br/>
 
 👉 If above step was successful: **Are you able to contact the NAS API from HA with the user you created?**
   - How-to: Stay in the shell / terminal, and contact the api by using<br/>`curl -k -X GET "http://nas_ip:nas_port/ugreen/v1/sysinfo/machine/common?token=your_token"`
