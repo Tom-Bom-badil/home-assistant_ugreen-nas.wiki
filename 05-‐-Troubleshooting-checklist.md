@@ -60,8 +60,8 @@ You might have the impression that your HA is running fine; but very often impor
 👉 If above step was successful: **Can you ping the NAS from HA? (the other direction)<br/>**
   - How-to: In HA, open a shell or terminal (via built-in ssh add-on or 'Open integrated terminal' in VS Code Server), then type: `ping nas_ip`.<br/>
   - Example: `ping 192.168.178.9`<br/>
-  - Expected result: Pings passing through.
-  - In case of error: Fix your network settings.
+  - Expected result: Pings passing through.<br/><img height="116" alt="image" src="https://github.com/user-attachments/assets/37f399a9-d65f-4c6a-ae4a-40ec69269cc5" />
+  - In case of error: Fix your network settings.<br/><img height="32" alt="image3" src="https://github.com/user-attachments/assets/aa617867-d071-4bf2-90ad-bdcbe22330b3" />
 
 👉 If above step was successful: **Are you able to contact the NAS API from HA?**
   - How-to: Stay in the shell / terminal, and contact the api by using<br/>`curl -k -X GET "http://nas_ip:nas_port/ugreen/v1/verify/heartbeat"`
