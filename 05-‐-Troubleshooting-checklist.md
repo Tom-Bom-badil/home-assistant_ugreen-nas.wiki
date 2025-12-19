@@ -16,7 +16,7 @@ You might have the impression that your HA is running fine; but very often impor
 ### 🔧 Network related checks and settings on the NAS (use Web GUI)🔧
 
 👉 Set the NAS webserver to listen to the standard UGOS ports (http 9999 and https 9443).<br/>
-👉 Switch off automatic port redirection `http → https`:<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <img width=50% alt="image1" src="https://github.com/user-attachments/assets/5b966c6e-bbd0-4f77-884f-d9bf251d6590" /><br/>
+👉 Switch off automatic port redirection `http → https`:<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <img img width=50% alt="image1" src="https://github.com/user-attachments/assets/e52b1b1d-d024-407b-a50c-5c589b16b309" /><br/>
 👉 Set the NAS to a fixed IP, not DHCP. Check for proper DNS and gateway - in most cases, both point to your router.<br/>
 👉 Temporarily switch off the internal firewall of the NAS.<br/>
 👉 Set network to 'bridge mode' (_MUST_ be `Linux bridge`, _NOT_ `Macvlan`, even if you are a proud _Mac_ user (not kidding)).<br/>
@@ -31,7 +31,7 @@ You might have the impression that your HA is running fine; but very often impor
 
 ### 🔧 If HA is running on the NAS: Network related checks and settings in HA🔧
 
-👉 Make sure the VM/Docker network settings point towards your Linux bridge (virtio, vnet-bridgeX):<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <img width=50% alt="image2" src="https://github.com/user-attachments/assets/e6472c06-85b1-40a9-9e79-261a6e2e8d48" /><br/>
+👉 Make sure the VM/Docker network settings point towards your Linux bridge (virtio, vnet-bridgeX):<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <img width=50% alt="image2" src="https://github.com/user-attachments/assets/69728dcf-0339-4790-86f6-0cf2f6ff3e91" /><br/>
 👉 Set HA to a fixed IP, not DHCP. Check for proper DNS and gateway settings - in most cases, both point to your router.<br/>
 👉 Both HA and the NAS need to be in the same IP network (e.g. 192.168.178.xxx).
 
