@@ -64,13 +64,13 @@ You might have the impression that your HA is running fine; but very often impor
   - In case of error: Fix your network settings.
 
 👉 If above step was successful: **Are you able to contact the NAS API from HA?**
-  - How-to: Stay in the shell / terminal, and contact the api by using `curl -k -X GET "http://nas_ip:nas_port/ugreen/v1/verify/heartbeat"`
+  - How-to: Stay in the shell / terminal, and contact the api by using<br/>`curl -k -X GET "http://nas_ip:nas_port/ugreen/v1/verify/heartbeat"`
   - Example: `curl -k -X GET "http://192.168.178.9:9999/ugreen/v1/verify/heartbeat"`
   - Expected result: A text response like this: `{"code":200,"msg":"success","data":{},"time":0.000002195}`.
   - In case of error: Fix your network settings.
 
 👉 If above step was successful: **Are you able to contact the NAS API from HA with the user you created?**
-  - How-to: Stay in the shell / terminal, and contact the api by using `curl -k -X GET "http://nas_ip:nas_port/ugreen/v1/sysinfo/machine/common?token=your_token"`
+  - How-to: Stay in the shell / terminal, and contact the api by using<br/>`curl -k -X GET "http://nas_ip:nas_port/ugreen/v1/sysinfo/machine/common?token=your_token"`
   - Example (http - use this first!): `curl -k -X GET "http://192.168.178.9:9999/ugreen/v1/sysinfo/machine/common?token=ABCDEF0123456789FEDCBA"`
   - Example (https): `curl -k -X GET "https://192.168.178.9:9443/ugreen/v1/sysinfo/machine/common?token=ABCDEF0123456789FEDCBA"`
   - Expected result: A long JSON string that contains various details on your NAS (e.g. name, owner, model).
