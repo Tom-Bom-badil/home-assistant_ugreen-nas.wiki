@@ -3,8 +3,7 @@ It is not in it's final stage yet; more features are planned, so work is still i
 <br/><br/>
 <img alt="image1" src="https://github.com/user-attachments/assets/21e6814a-c287-40d9-b6ed-1264e9b994d1" />
 <br/><br/>
-<img alt="image2" src="https://github.com/user-attachments/assets/0284529e-edfb-47d9-b90d-2cb487ec066e" />
-<br/><br/>
+
 
 ## 👉 Preparations
 
