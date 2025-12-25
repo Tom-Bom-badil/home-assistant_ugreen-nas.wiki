@@ -50,7 +50,8 @@ button_card_templates:
             [[[
               const type = entity.attributes.UGNAS_part_category || '';
               switch (type) {
-                case 'Device':                  return '#B8860B';
+                case 'Device':
+                  return '#B8860B';
                 case 'Hardware':
                   return '#4682B4';
                 case 'Status':
@@ -69,6 +70,8 @@ button_card_templates:
                   return '#468499';
                 case 'Summary':
                   return '#5DADE2';
+                case 'Cache':
+                  return '#708090';
                 default:
                   return '#8B0000';
               }
@@ -498,7 +501,7 @@ sections:
           columns: full
         sort:
           method: attribute
-          attribute: NAS_global_disk_number
+          attribute: UGNAS_global_disk_number
         filter:
           include:
             - attributes:
@@ -525,7 +528,60 @@ sections:
                   ]]]
                 state_display: |
                   [[[
-                    return entity.attributes.Size + ' 🞄 ' +
+                    return entity.attributes.Size + ' • ' +
+                    entity.attributes.Temperature;
+                  ]]]
+                styles:
+                  card:
+                    - background-color: |
+                        [[[
+                          /* remove comment below for colorizing entire card */
+                          /* if (entity.state == 'Normal') return 'rgba(0, 128, 0, 0.25)'
+                          else return 'rgba(178, 34, 34, 0.25)'; */
+                          return 'transparent';
+                        ]]]
+                    - border-radius: 12px
+                    - padding: 8px
+                    - height: 90px
+                  icon:
+                    - color: |
+                        [[[
+                          if (entity.state == 'Normal') return 'rgba(0, 128, 0)'
+                          else return 'var(--error-color, #f44336)';
+                        ]]]
+                  name:
+                    - font-weight: 600
+                  state:
+                    - font-size: 0.7em
+                    - opacity: 0.9
+                  label:
+                    - opacity: 0.7
+                    - font-size: 0.85em
+            - attributes:
+                UGNAS_summary_entity_for: Cache Disk
+              options:
+                type: custom:button-card
+                entity: this.entity_id
+                show_icon: true
+                show_name: true
+                show_state: true
+                show_label: false
+                tap_action:
+                  action: more-info
+                name: |
+                  [[[ return entity.attributes.Slot; ]]]
+                label: |
+                  [[[ return 'just a dummy placeholder'; ]]]
+                icon: |
+                  [[[
+                    const disktype = entity.attributes.Type;
+                    if (disktype == "SSD") return 'mdi:mirror-rectangle';
+                    if (disktype == "M.2") return 'mdi:chip';
+                    return 'mdi:harddisk';
+                  ]]]
+                state_display: |
+                  [[[
+                    return entity.attributes.Size + ' • ' +
                     entity.attributes.Temperature;
                   ]]]
                 styles:
@@ -578,18 +634,25 @@ sections:
                 tap_action:
                   action: more-info
                 label: |
-                  [[[ return '➠ ' + entity?.attributes?.['Available Size']; ]]]
+                  [[[
+                    const a = entity?.attributes?.['Available Size'];
+                    return '➠ ' + (a ?? '—');
+                  ]]]
                 icon: |
                   [[[ return 'mdi:database'; ]]]
                 state_display: |
-                  [[[ 
-                    return `${entity?.attributes?.['Used Size']} on
-                    ${entity?.attributes?.['Disk Count']} Disks`
+                  [[[
+                    const used  = entity?.attributes?.['Used Size'] ?? '—';
+                    const disks = entity?.attributes?.['Disk Count'] ?? '—';
+                    return `${used} on ${disks} Disks`;
                   ]]]
                 name: |
                   [[[
-                    return entity.attributes.Name.toUpperCase() + ' 🞄 ' +
-                    entity.attributes.Level.toUpperCase()
+                    const n = entity?.attributes?.Name ?? entity?.attributes?.Label ?? entity?.name ?? 'POOL';
+                    const lvl = entity?.attributes?.Level ?? entity?.attributes?.Raid ?? '';
+                    const name = String(n).toUpperCase();
+                    const level = String(lvl || '').toUpperCase();
+                    return level ? `${name} • ${level}` : name;
                   ]]]
                 size: 50px
                 styles:
@@ -652,7 +715,7 @@ sections:
                   action: more-info
                 name: |
                   [[[
-                    return entity.attributes.Label + " 🞄 " + entity.attributes.Filesystem;
+                    return entity.attributes.Label + " • " + entity.attributes.Filesystem;
                   ]]]
                 label: |
                   [[[
@@ -772,7 +835,6 @@ sections:
               grid_options:
                 columns: 24
                 rows: auto
-
 ```
 </details>
 
