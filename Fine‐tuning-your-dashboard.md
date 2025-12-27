@@ -55,6 +55,7 @@ Result:
 
 ## 🚀 Adjusting the example dashboard
 <br/>
+
 ## 📌 Downloading the NAS picture
 
 As the HA's Lovelace GUI uses a different configuration folder, the picture cannot be downloaded automatically. You can find a basic set of pictures [here](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/tree/main/www). Just download the pic you want, edit the card where the picture is supposed to be, and point the card settings to your download.<br/><br/><br/>
