@@ -845,6 +845,12 @@ _Example screens of page creation (unfortunately available in German language on
 
 <img width="30%" alt="image6" src="https://github.com/user-attachments/assets/9f90f730-4353-43f4-a0bb-981492fd626f" />&nbsp;&nbsp;&nbsp;&nbsp;<img width="30%" alt="image7" src="https://github.com/user-attachments/assets/863b70c2-34ae-4fb1-9dfc-7c2f04a33adc" /><br/><br/>
 
+
+## 🚀 Optional step 4: Fine-tuning the dashboard
+
+Most likely, the dashboard will not fit to your individual NAS configuration. But as the dashboard is built from several separate cards, it is easy to modify it. There is a section in the [fine-tuning guide](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/Fine%E2%80%90tuning-your-dashboard#-adjusting-the-example-dashboard) describing what you can do to adjust the dashboard to your needs / the setup of your NAS.
+
+
 ## 📌 Roadmap / Future improvements
 
 - **💯 Feature:** Page is not yet fully responsive on mobile phones (Status: Planned for implementation. The top areas are fine, but the big card area needs some adjustment of formatting based on detected viewport (2 columns on mobile devices, 5 on PC HD screens)).<br/>
