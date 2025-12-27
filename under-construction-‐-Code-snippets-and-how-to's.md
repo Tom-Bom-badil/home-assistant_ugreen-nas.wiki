@@ -83,7 +83,7 @@ Here is how to do it:
 
 ## 📌 Changing the height of the entities section
 
-To change the height of the entities section, e.g. to fit to the bottom of the picture to the left, just edit the card and change the `height`and `max-height` values. Default is `55vh` (55% of the viewport (=HA-screen) height - you can also specify fractions like `45.75vh`):
+To change the height of the entities section, e.g. to make it fit to the bottom of the picture to the left, just edit the card and change the `height`and `max-height` values. Default is `55vh` (55% of the viewport (=HA-screen) height - you can also specify fractions like `45.75vh`):
 
 <img width=100% alt="image" src="https://github.com/user-attachments/assets/61625422-bf1d-4f4c-b2e6-940ea9ed4130" />
 
