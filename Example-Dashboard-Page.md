@@ -848,8 +848,7 @@ _Example screens of page creation (unfortunately available in German language on
 
 ## 🚀 Optional step 4: Fine-tuning the dashboard
 
-Most likely, the dashboard will not fit to your individual NAS configuration. But as the dashboard is built from several separate cards, it is easy to modify it. There is a section in the [fine-tuning guide](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/Fine%E2%80%90tuning-your-dashboard#-adjusting-the-example-dashboard) describing what you can do to adjust the dashboard to your needs / the setup of your NAS.
-
+Most likely, the dashboard will not fit to your individual NAS configuration. But as the dashboard is built from several separate cards, it is easy to modify it. There is a section in the [fine-tuning guide](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/Fine%E2%80%90tuning-your-dashboard#-adjusting-the-example-dashboard) describing what you can do to adjust the dashboard to your needs / the setup of your NAS.<br/><br/><br/>
 
 ## 📌 Roadmap / Future improvements
 
