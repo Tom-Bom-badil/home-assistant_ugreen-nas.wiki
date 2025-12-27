@@ -66,11 +66,11 @@ Users of the integration have reported a wide range of different configurations 
 The basic concepts:
 
 - The outer cards A / B / C have a fixed column count for the inner cards 1..n.
-- The actual number of the 'inner cards 1..n in your systemm is automatically detected:
-  - If you have less disks / pools / volumes than the current column setting of cards A / B / C, this will result in empty spaces.
-  - If you have more disks / pools / volumes than the current column setting of cards A / B / C, a new row is automatically created. The outer card becomes taller, possibly breaking the overall layout of your dashboard page.
+- The actual number of the 'inner cards 1..n in your systemm is automatically detected:<br/><br/>
+  - If you have less disks / pools / volumes than the current setting of cards A / B / C, this will result in empty spaces.<br/>Solution: Adjust the overall width of the cards to fill the gaps.
+  - If you have more disks / pools / volumes than the current setting of cards A / B / C, new rows are automatically created.<br/>The outer card becomes taller, possibly breaking the overall layout of your dashboard page.<br/>Solution: Adjust the number of columns inside the outer cards.
 
-If you want to adjust this behaviour, or even want to use those cards on your own dashboard page, it is important to understand where you can modify the layout:
-<br/>
-- **Adjusting the width of the outer cards A / B / C:** Put your dashboard in edit mode, click the card, and change the overall card width to your liking. The 'inner' cards will be auto-adjusted; the number of columns ('inner cards') per row remains the same.<br/><br/><img width="30%" alt="image7" src="https://github.com/user-attachments/assets/dc43abb6-c5b2-4366-ab3a-2a3b32a99a26" /><br/><br/>
-- **Adjusting the number of inner cards 1..n:** Put your dashboard in edit mode, click the card, choose YAML editing, and adjust the number of columns to your liking:<br/><br/><img width="30%" alt="image11" src="https://github.com/user-attachments/assets/5aecaf0e-c23c-43a2-9de6-7993c222b9f9" /><br/><br/>_Example: Change it to `6` for a DXP6800 with 6 plain HDD's, or to `8` for a DXP6800 with 6 HDD's + 2 NVMe's._<br/><br/>
+Here is how to do it:
+
+- **Adjusting the overall width of an outer card A / B / C:** Put your dashboard in edit mode, click the card, and change the overall card width to your liking. The 'inner' cards will be auto-adjusted; the number of columns ('inner cards') per row remains the same.<br/><br/><img width="30%" alt="image7" src="https://github.com/user-attachments/assets/dc43abb6-c5b2-4366-ab3a-2a3b32a99a26" /><br/><br/>
+- **Adjusting the number of inner cards 1..n:** Put your dashboard in edit mode, click the card, choose YAML editing, and adjust the number of columns to your liking. The width of the outer card will remain the same.<br/><br/><img width="30%" alt="image11" src="https://github.com/user-attachments/assets/5aecaf0e-c23c-43a2-9de6-7993c222b9f9" /><br/><br/>_Example: Change it to `6` for a DXP6800 with 6 plain HDD's, or to `8` for a DXP6800 with 6 HDD's + 2 NVMe's._<br/><br/>
