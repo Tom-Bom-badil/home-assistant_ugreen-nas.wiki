@@ -55,6 +55,12 @@ Result:
 
 ## 🚀 Adjusting the example dashboard
 
+## 📌 Downloading the NAS picture
+
+As the HA's Lovelace GUI uses a different configuration folder, the picture cannot be downloaded automatically. You can find a basic set of pictures [here](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/tree/main/www). Just download the pic you want, edit the card where the picture is supposed to be, and point the card settings to your download.
+
+## 📌 Adjusting the top-right section of the dashboard
+
 The top-right section of the example dashboard consists of 3 main cards A...C (the 'outer' cards). In the default configuration, it is specifically configured to my DXP4800+ with 2 NVME's + 2 SSD's: 4 disks, 2 pools, 2 volumes, no cache.<br/>
 
 <img width="100%" alt="image10" src="https://github.com/user-attachments/assets/3e90dbd0-168a-47ba-afce-8f5f6734e90c" /><br/><br/>
@@ -74,3 +80,11 @@ Here is how to do it:
 
 - **Adjusting the overall width of an outer card A / B / C:** Put your dashboard in edit mode, click the card, and change the overall card width to your liking. The 'inner' cards will be auto-adjusted; the number of columns ('inner cards') per row remains the same.<br/><br/><img width="30%" alt="image7" src="https://github.com/user-attachments/assets/dc43abb6-c5b2-4366-ab3a-2a3b32a99a26" /><br/><br/>
 - **Adjusting the number of inner cards 1..n:** Put your dashboard in edit mode, click the card, choose YAML editing, and adjust the number of columns to your liking. The width of the outer card will remain the same.<br/><br/><img width="30%" alt="image11" src="https://github.com/user-attachments/assets/5aecaf0e-c23c-43a2-9de6-7993c222b9f9" /><br/><br/>_Example: Change it to `6` for a DXP6800 with 6 plain HDD's, or to `8` for a DXP6800 with 6 HDD's + 2 NVMe's._<br/><br/>
+
+## 📌 Changing the height of the entities section
+
+To change the height of the entities section, e.g. to fit to the bottom of the picture to the left, just edit the card and change the `height`and `max-height` values. Default is `55vh` (55% of the viewport (=HA-screen) height - you can also specify fractions like `45.75vh`):
+
+<img width=100% alt="image" src="https://github.com/user-attachments/assets/61625422-bf1d-4f4c-b2e6-940ea9ed4130" />
+
+<img width=50% alt="image" src="https://github.com/user-attachments/assets/09ac92a7-8d4c-4b7c-a680-295f71ad5021" />
