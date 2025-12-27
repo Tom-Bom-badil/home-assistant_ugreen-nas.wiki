@@ -55,15 +55,22 @@ Result:
 
 ## 🚀 Adjusting the example dashboard
 
-The top-right section of the example dashboard consists of 3 main cards A...C (the 'outer' cards). In the default configuration, it is specifically made for my DXP4800+ with 2 NVME's + 2 SSD's: 4 disks, 2 pools, 2 volumes, no cache. Of course, you can adjust these settings to your specific needs / setup:<br/>
+The top-right section of the example dashboard consists of 3 main cards A...C (the 'outer' cards). In the default configuration, it is specifically configured to my DXP4800+ with 2 NVME's + 2 SSD's: 4 disks, 2 pools, 2 volumes, no cache.<br/>
 
 <img width="100%" alt="image10" src="https://github.com/user-attachments/assets/3e90dbd0-168a-47ba-afce-8f5f6734e90c" /><br/><br/>
 
 <img width="100%" alt="image9" src="https://github.com/user-attachments/assets/ff8dfa1f-9a5b-4272-ba0d-9cfccbc0af58" /><br/><br/>
 
-The number of items is automatically detected. For each item, a column with an 'inner' card 1..n is created inside the 'outer' cards A..C:<br/>
+Users of the integration have reported a wide range of different configurations - from a 2-bay NAS with just one basic disk, up to fully equipped 8-bay NAS with 2 additional NVMe's (=10 disks). To cater for that, you can adjust the current settings of the outer cards to your specific needs / setup.
 
-However, due to HA's fixed column layout, any additional cards will be put into new item rows, making the overall layout taller. Less items will also keep the current column layout, resulting in free space on the dashboard. If you want to adjust this behaviour, or even want to use the cards on your own dashboard page, it is important to understand where you can modify the layout:
+The basic concepts:
+
+- The outer cards A / B / C have a fixed column count for the inner cards 1..n.
+- The actual number of the 'inner cards 1..n in your systemm is automatically detected:
+  - If you have less disks / pools / volumes than the current column setting of cards A / B / C, this will result in empty spaces.
+  - If you have more disks / pools / volumes than the current column setting of cards A / B / C, a new row is automatically created. The outer card becomes taller, possibly breaking the overall layout of your dashboard page.
+
+If you want to adjust this behaviour, or even want to use those cards on your own dashboard page, it is important to understand where you can modify the layout:
 <br/>
-- To adjust the overall width of the 'outer' cards A, B and C, go to edit mode on the dashboard, edit the card and change the overall width to your liking. The width of the 'inner' cards will be auto-adjusted.<br/><br/><img width="30%" alt="image7" src="https://github.com/user-attachments/assets/dc43abb6-c5b2-4366-ab3a-2a3b32a99a26" /><br/><br/>
-- To adjust the number of columns 1..n displayed inside each outer card A..C, switch to edit mode, go to the page YAML and adjust the number of columns to your liking:<br/><br/><img width="30%" alt="image11" src="https://github.com/user-attachments/assets/5aecaf0e-c23c-43a2-9de6-7993c222b9f9" /><br/><br/>_Example: Change it to `6` for a DXP6800 with 6 HDDs, or to `8` for a DXP6800 with 6 HDDs + 2 NVMe._<br/><br/>
+- **Adjusting the width of the outer cards A / B / C:** Put your dashboard in edit mode, click the card, and change the overall card width to your liking. The 'inner' cards will be auto-adjusted; the number of columns ('inner cards') per row remains the same.<br/><br/><img width="30%" alt="image7" src="https://github.com/user-attachments/assets/dc43abb6-c5b2-4366-ab3a-2a3b32a99a26" /><br/><br/>
+- **Adjusting the number of inner cards 1..n:** Put your dashboard in edit mode, click the card, choose YAML editing, and adjust the number of columns to your liking:<br/><br/><img width="30%" alt="image11" src="https://github.com/user-attachments/assets/5aecaf0e-c23c-43a2-9de6-7993c222b9f9" /><br/><br/>_Example: Change it to `6` for a DXP6800 with 6 plain HDD's, or to `8` for a DXP6800 with 6 HDD's + 2 NVMe's._<br/><br/>
