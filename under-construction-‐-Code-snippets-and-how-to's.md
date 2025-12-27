@@ -51,13 +51,13 @@ cards:
 
 Result:
 
-<img height="120" alt="image" src="https://github.com/user-attachments/assets/97ef495e-9c80-4404-87eb-d4486843e8d1" />
+<img height="120" alt="image" src="https://github.com/user-attachments/assets/97ef495e-9c80-4404-87eb-d4486843e8d1" /><br/><br/>
 
 ## 🚀 Adjusting the example dashboard
-
+<br/><br/>
 ## 📌 Downloading the NAS picture
 
-As the HA's Lovelace GUI uses a different configuration folder, the picture cannot be downloaded automatically. You can find a basic set of pictures [here](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/tree/main/www). Just download the pic you want, edit the card where the picture is supposed to be, and point the card settings to your download.
+As the HA's Lovelace GUI uses a different configuration folder, the picture cannot be downloaded automatically. You can find a basic set of pictures [here](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/tree/main/www). Just download the pic you want, edit the card where the picture is supposed to be, and point the card settings to your download.<br/><br/><br/>
 
 ## 📌 Adjusting the top-right section of the dashboard
 
@@ -79,7 +79,7 @@ The basic concepts:
 Here is how to do it:
 
 - **Adjusting the overall width of an outer card A / B / C:** Put your dashboard in edit mode, click the card, and change the overall card width to your liking. The 'inner' cards will be auto-adjusted; the number of columns ('inner cards') per row remains the same.<br/><br/><img width="30%" alt="image7" src="https://github.com/user-attachments/assets/dc43abb6-c5b2-4366-ab3a-2a3b32a99a26" /><br/><br/>
-- **Adjusting the number of inner cards 1..n:** Put your dashboard in edit mode, click the card, choose YAML editing, and adjust the number of columns to your liking. The width of the outer card will remain the same.<br/><br/><img width="30%" alt="image11" src="https://github.com/user-attachments/assets/5aecaf0e-c23c-43a2-9de6-7993c222b9f9" /><br/><br/>_Example: Change it to `6` for a DXP6800 with 6 plain HDD's, or to `8` for a DXP6800 with 6 HDD's + 2 NVMe's._<br/><br/>
+- **Adjusting the number of inner cards 1..n:** Put your dashboard in edit mode, click the card, choose YAML editing, and adjust the number of columns to your liking. The width of the outer card will remain the same.<br/><br/><img width="30%" alt="image11" src="https://github.com/user-attachments/assets/5aecaf0e-c23c-43a2-9de6-7993c222b9f9" /><br/><br/>_Example: Change it to `6` for a DXP6800 with 6 plain HDD's, or to `8` for a DXP6800 with 6 HDD's + 2 NVMe's._<br/><br/><br/>
 
 ## 📌 Changing the height of the entities section
 
