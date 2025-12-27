@@ -55,7 +55,7 @@ Result:
 
 ## 🚀 Adjusting the example dashboard
 
-The top-right section of the example dashboard consists of 3 main cards A...C. It is made for a DXP4800+ with 2 NVME's, 2 SSD's, 2 pools, 2 volumes, no cache - and can be adjusted to your specific needs / setup:<br/>
+The top-right section of the example dashboard consists of 3 main cards A...C. In the default configuration, it is specifically made for my DXP4800+ with 2 NVME's + 2 SSD's: 4 disks, 2 pools, 2 volumes, no cache. Of course, you can adjust these settings to your specific needs / setup:<br/>
 
 <img width="100%" alt="image10" src="https://github.com/user-attachments/assets/3e90dbd0-168a-47ba-afce-8f5f6734e90c" /><br/><br/>
 
