@@ -55,14 +55,13 @@ Result:
 
 ## 🚀 Adjusting the example dashboard
 
-The top-right section of the example dashboard consists of 3 main cards A...C. In the default configuration, it is specifically made for my DXP4800+ with 2 NVME's + 2 SSD's: 4 disks, 2 pools, 2 volumes, no cache. Of course, you can adjust these settings to your specific needs / setup:<br/>
+The top-right section of the example dashboard consists of 3 main cards A...C (the 'outer' cards). In the default configuration, it is specifically made for my DXP4800+ with 2 NVME's + 2 SSD's: 4 disks, 2 pools, 2 volumes, no cache. Of course, you can adjust these settings to your specific needs / setup:<br/>
 
 <img width="100%" alt="image10" src="https://github.com/user-attachments/assets/3e90dbd0-168a-47ba-afce-8f5f6734e90c" /><br/><br/>
 
-The number of items is automatically detected. For each item, a column with an 'inner' card 1..n is created inside the 'outer' cards A..C:<br/>
+<img width="100%" alt="image9" src="https://github.com/user-attachments/assets/ff8dfa1f-9a5b-4272-ba0d-9cfccbc0af58" /><br/><br/>
 
-<img width="100%" alt="image9" src="https://github.com/user-attachments/assets/ff8dfa1f-9a5b-4272-ba0d-9cfccbc0af58" />
-<br/><br/>
+The number of items is automatically detected. For each item, a column with an 'inner' card 1..n is created inside the 'outer' cards A..C:<br/>
 
 However, due to HA's fixed column layout, any additional cards will be put into new item rows, making the overall layout taller. Less items will also keep the current column layout, resulting in free space on the dashboard. If you want to adjust this behaviour, or even want to use the cards on your own dashboard page, it is important to understand where you can modify the layout:
 <br/>
