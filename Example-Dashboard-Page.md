@@ -4,7 +4,7 @@ It is not in it's final stage yet; more features are planned, so work is still i
 
 <img alt="image1" src="https://github.com/user-attachments/assets/21e6814a-c287-40d9-b6ed-1264e9b994d1" />
 
-Unfortunately, there is no way how to bring forward changes to this dashboard to you by using HACS, so you will have to keep the code updated manually after integration updates. I will try to make this as easy as possible for you - most easy way is to just go through all copy/paste steps again and simply replace your existing code with the new one on this page (takes 5-10 minutes).
+Unfortunately, there is no way to bring forward changes to this dashboard to you automatically by using HACS, so you will have to keep the code updated manually after integration updates. I will try to make this as easy as possible for you - most easy way is to just go through all copy/paste steps again and simply replace your existing code with the new one on this page (takes 5-10 minutes).
 <br/><br/>
 
 ## 👉 Preparations
