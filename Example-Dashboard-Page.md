@@ -1,4 +1,4 @@
-<br/><br/>
+<br/>
 This is a Lovelace example page on how to utilize the sensors of the UGreen NAS integration.
 It is not in it's final stage yet; more features are planned, so work is still in progress, and major changes to it will happen.
 
