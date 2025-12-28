@@ -1,13 +1,15 @@
+<br/><br/>
 This is a Lovelace example page on how to utilize the sensors of the UGreen NAS integration.
 It is not in it's final stage yet; more features are planned, so work is still in progress, and major changes to it will happen.
-<br/><br/>
-<img alt="image1" src="https://github.com/user-attachments/assets/21e6814a-c287-40d9-b6ed-1264e9b994d1" />
-<br/><br/>
 
+<img alt="image1" src="https://github.com/user-attachments/assets/21e6814a-c287-40d9-b6ed-1264e9b994d1" />
+
+Unfortunately, there is no way how to bring forward those changes to you by using HACS, so you will have to keep the dashboard updated manually after integration updates.
+<br/><br/>
 
 ## 👉 Preparations
 
-Please make sure you have the following add-on's ready before proceeding - all of them are well-known, wide-spread and available on HACS:
+Please make sure you have the following dashboard add-on's ready before proceeding. All of them are well-known, wide-spread and available through HACS - no 'experimental latest fancy staff' amongst it:
 
 - ✅ the famous [button-card](https://github.com/custom-cards/button-card) by Rom Rider (which I am using in all my projects),
 - ✅ the wonderful [auto-entities](https://github.com/thomasloven/lovelace-auto-entities) card by Thomas Loven,
