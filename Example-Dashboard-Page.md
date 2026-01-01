@@ -27,10 +27,10 @@ _**The good news: HA checks code before saving, so it's unlikely you can really 
 - ✅ click the pencil symbol top-right of the screen to switch to edit mode
 - ✅ now click the three dots (also top-right)
 - ✅ choose to edit the configuration RAW  `{}` to bring up the editor
-- ✅ click below to show the code - copy it by using the icon on the right-hand side
+- ✅ click below to show the code for copy/paste ↓
 
 <details>
-<summary>Click here to show / hide the template code</summary>
+<summary>Click here to show / hide the template code - use the button to the right to copy</summary>
 
 ```yaml
 button_card_templates:
@@ -224,10 +224,11 @@ Now restart HA to load that entity and have it available.
 - ✅ click the pencil top-right for edit mode
 - ✅ click '+' to add a view - DONT EDIT ANYTHING!
 - ✅ click the three-dots menu in this window and choose YAML editing
-- ✅ delete the automatically created line and copy/paste the code below
+- ✅ delete the automatically created line and copy/paste
+- ✅ click below ↓ to show the code; paste it into HA's YAML field
 
 <details>
-<summary>Click here to show / hide the page code</summary>
+<summary>Click here to show / hide the page code - use the button to the right to copy</summary>
 
 ```yaml
 title: UGreen NAS
@@ -847,7 +848,7 @@ sections:
 ```
 </details>
 
-- ✅ save and close the window
+- ✅ save and close the page creation window
 - ✅ Done - enjoy your new page!
 
 _Example screens of page creation (unfortunately available in German language only)_
