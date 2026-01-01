@@ -368,6 +368,13 @@ sections:
                   background: transparent;
                 }  
       - type: picture-elements
+        card_mod:
+          style: |
+            ha-card {
+              margin-top: 20px;
+              border: 0;
+              background: transparent;
+            }
         elements:
           - type: state-label
             style:
@@ -794,7 +801,7 @@ sections:
               background: transparent;
               overflow: hidden;
               padding: 0px !important;
-
+              border: 0;
             }
         grid:
           - grid-template-areas: ugreen-entities
