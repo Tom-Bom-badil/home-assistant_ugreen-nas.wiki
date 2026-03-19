@@ -7,10 +7,10 @@
 
 ## 🎈 Before you begin
 
-- **NAS User:** It is not required, but highly recommended to create a separate NAS admin user for this. Give it an long password (like 12...15 characters) that noone would ever be able to guess or brute-force. That way you don't interfere with any potentially incompatible user settings that UGOS updates might introduce in the future.
-- **Password policy (important!):** Based on [this discussion](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions/96#discussioncomment-14259316) (backed by a support ticket issued to and answered by UGreen), UGOS truncates passwords that contain certain special characters (e.g., `§` - likely others, too). If you’re getting 'Connection refused' or 'Unauthorized' errors, please check that your password doesn’t include such special characters.
-- **2-Factor-Authentication (also Important!):** Make sure your user has set 2-factor authentication (2FA) to _**OFF**_ (!!!). Activated 2FA is the main source of support requests here.
-- **http to https redirect setting:** For the installation, this NAS setting should NOT be enabled, unless you are planning to use https anyways.
+- **Dedicated admin user:** It is not required, but highly recommended to create a dedicated NAS admin user for this. Give it an long password (like 12...15 characters) that noone would ever be able to guess or brute-force. That way you don't interfere with any potentially incompatible user settings that UGOS updates might introduce in the future.
+- **Password policy (important!):** Based on [this discussion](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions/96#discussioncomment-14259316) (backed by a support ticket issued to and answered by UGreen), UGOS truncates passwords that contain certain special characters (e.g., `§` - likely others, too). If you’re getting 'Connection refused' or 'Unauthorized' errors, please check that the admin user's password doesn’t include such special characters.
+- **2-Factor-Authentication (also Important!):** Make sure your dedicated admin user has set 2-factor authentication (2FA) to _**OFF**_ (!!!). Activated 2FA is the main source of support requests here.
+- **http to https redirect setting:** For the installation, this NAS setting should NOT be enabled. Just configure plain use of https when installing the integration.
 
 ---
 
