@@ -34,7 +34,7 @@ This section only applies to users of the 'Example dashboard'. As you can see, a
 
 <img width=90% alt="image3" src="https://github.com/user-attachments/assets/22541257-b4de-444e-ab81-718ba324e6f9" />
 
-The default dashboard is made for my DXP4800+. This will of course not fit to all configurations out there - so there are now some new configuration options available (before, you had to configure this by editing the page YAML):
+The default dashboard is made for my DXP4800+. This will of course not fit to all configurations out there - so there are now some new configuration options available (before, you had to configure this by editing the page YAML). Just go to `Devices and Services > UGreen`, click the gear icon to the right of the NAS name, and you will be presented with the advanced settings:
 
 <img width=40% alt="image2"  src="https://github.com/user-attachments/assets/aa8a78c4-ce68-4f08-86c8-b94ec796ad7f" />
 
