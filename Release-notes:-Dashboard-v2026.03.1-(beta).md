@@ -1,5 +1,7 @@
 <br/>
-> Edit for v2026.03.1-beta: Please make sure you follow the procedure again and replace the existing code, as the new features require also a dashboard update.
+
+> Edit for v2026.03.1-beta: Please make sure you follow the procedure again and replace the existing code, as the new features require also a dashboard update. The code sections in here already hold the updated dashboard code.
+
 
 <br/>
 This is a Lovelace example page on how to utilize the sensors of the UGreen NAS integration.
