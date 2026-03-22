@@ -30,7 +30,9 @@ _p.s. Above prefix is the reason why the default device name is 'UGREEN NAS' - i
 
 # 👉 Changes to the NAS configuration
 
-This section only applies to users of the 'Example dashboard'. As you can see, a new dropdown will let you choose any configured NAS.
+This section only applies to users of the 'Example dashboard'. Before you proeed, please make sure you run through both steps in the [dashboard installation instructions](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/Release-notes:-Dashboard-v2026.03.1) again (both the template code and page code have been updated for Multi NAS).
+
+As you can see, a new dropdown will let you choose any configured NAS.
 
 <img width=90% alt="image3" src="https://github.com/user-attachments/assets/22541257-b4de-444e-ab81-718ba324e6f9" />
 
