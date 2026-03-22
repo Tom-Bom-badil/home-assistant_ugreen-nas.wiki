@@ -30,14 +30,13 @@ _p.s. Above prefix is the reason why the default device name is 'UGREEN NAS' - i
 
 # Changes to the NAS configuration
 
-This section only applies to users of the 'Example dashboard':
+This section only applies to users of the 'Example dashboard'. As you can see, a new dropdown will let you choose any configured NAS.
 
 <img width=90% alt="image3" src="https://github.com/user-attachments/assets/22541257-b4de-444e-ab81-718ba324e6f9" />
 
-As you can see, a new dropdown will let you choose any configured NAS.
-
-The default dashboard is made for my DXP4800+. This will of course not fit all configurations out there - so there are now some new configuration options available (before, you had to do this by hand by editing the page YAML):
+The default dashboard is made for my DXP4800+. This will of course not fit to all configurations out there - so there are now some new configuration options available (before, you had to configure this by editing the page YAML):
 
 <img width=40% alt="image2"  src="https://github.com/user-attachments/assets/aa8a78c4-ce68-4f08-86c8-b94ec796ad7f" />
 
-
+- New options let you choose the maximum of tiles to show in one row on the right hand side: Disks, Pools, Volumes.
+- Also, you can specify an individual picture to be displayed for this specific NAS (bottom left of the dashboard). Just copy the desired picture to `www/community/ugreen` and specify the file name here.
