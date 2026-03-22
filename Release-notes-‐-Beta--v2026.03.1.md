@@ -1,6 +1,6 @@
 [ ToDo - work in progress ]
 
-# Beta installation & reverting back to latest release
+# 👉 Beta installation & reverting back to latest release
 
 Note: For those folks who experimented with the integration before and have more than one NAS adopted: Please remove all NAS before proceeding. Single-NAS configurations _should_ be converted automatically during the update process , but if you want to be on safe side, remove it as well.
 
@@ -13,7 +13,7 @@ Note: For those folks who experimented with the integration before and have more
 
 You can revert back to the latest official release the same way (HACS will always replace the entire integration folder, so there will be no beta remains). Just choose the topmost **non**-Prerelease item in the list to do so.
 
-# Changes to the NAS adoption
+# 👉 Changes to the NAS adoption
 
 When adopting a NAS, there is a new mandatory field 'Unique device name'. It is prefilled with `UGREEN NAS` to make the new integration compatible with older versions. It is recommended to leave it at the beginning at the default value (unless you are adding more than 1 NAS - then the second onwards need a different name).
 
@@ -28,7 +28,7 @@ Once a NAS is adopted, you should be able to filter for its entities in the deve
 
 _p.s. Above prefix is the reason why the default device name is 'UGREEN NAS' - if you keep it, all entities will have the same names as before the update, and everything works as before: The old `sensor.ugreen_nas_cpu_model` will keep its name also in the new integration version._
 
-# Changes to the NAS configuration
+# 👉 Changes to the NAS configuration
 
 This section only applies to users of the 'Example dashboard'. As you can see, a new dropdown will let you choose any configured NAS.
 
