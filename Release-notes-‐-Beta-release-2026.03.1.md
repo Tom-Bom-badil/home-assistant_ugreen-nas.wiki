@@ -2,7 +2,7 @@
 
 # Beta installation & reverting back to latest release
 
-Note: For those folks who experimented with the integration before and have more than one NAS adopted: Please remove all NAS before proceeding. Single-NAS configurations should be converted automatically during the update process.
+Note: For those folks who experimented with the integration before and have more than one NAS adopted: Please remove all NAS before proceeding. Single-NAS configurations _should_ be converted automatically during the update process , but if you want to be on safe side, remove it as well.
 
 - Go to HACS,
 - filter for `ugreen`, click the three-dots menu to the right,
@@ -13,7 +13,26 @@ Note: For those folks who experimented with the integration before and have more
 
 You can revert back to the latest official release the same way (HACS will always replace the entire integration folder, so there will be no beta remains). Just choose the topmost **non**-Prerelease item in the list to do so.
 
+# Changes in the NAS adoption
+
+When adopting a NAS, there is a new mandatory field 'Unique device name'. It is prefilled with `UGREEN NAS` to make the new integration compatible with older versions. It is recommended to leave it at the beginning at the default value (unless you are adding more than 1 NAS - then the second onwards need a different name).
+
+<img width=40% alt="image1" src="https://github.com/user-attachments/assets/150e327d-03d3-4a50-aaf0-405af66d3fc6" />
+
+The device name has 2 purposes:
+
+- It is used for grouping all device-, sub-device and entity information in 'Devices and Services > UGreen'.
+- It is used as prefix in the names of all NAS entities.<br/>Example: If you call your device 'Basement NAS', all its entities will be prefixed with `basement_nas_`. The former entity `sensor.ugreen_nas_cpu_model` (with a fixed `ugreen_nas_` prefix) is from now on called `sensor.basement_nas_cpu_model`. That makes the addressing of a particular entity on a particular device pretty easy.
+
+Once a NAS is adopted, you should be able to filter for its entities in the developer tools (e.g. just filter for `basement`). If you have ylour own dashboard, you are done. If you are a user of my 'Example dashboard', proceed to the configuration instructions below.
+
+_p.s. Above prefix is the reason why the default device name is 'UGREEN NAS' - if you keep it, all entities will have the same names as before the update, and everything works as before: The old `sensor.ugreen_nas_cpu_model` will keep its name also in the updated integration._
+
+# Changes in NAS configuration
 
 
-<img width=40% alt="image1" src="https://github.com/user-attachments/assets/150e327d-03d3-4a50-aaf0-405af66d3fc6" />&nbsp;&nbsp;
+
+
+
+ />&nbsp;&nbsp;
 <img width=40% alt="image2"  src="https://github.com/user-attachments/assets/aa8a78c4-ce68-4f08-86c8-b94ec796ad7f" />
