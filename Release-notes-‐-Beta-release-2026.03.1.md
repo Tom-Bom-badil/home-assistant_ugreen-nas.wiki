@@ -38,5 +38,7 @@ The default dashboard is made for my DXP4800+. This will of course not fit to al
 
 <img width=40% alt="image2"  src="https://github.com/user-attachments/assets/aa8a78c4-ce68-4f08-86c8-b94ec796ad7f" />
 
-- New options let you choose the maximum of tiles to show in one row on the right hand side: Disks, Pools, Volumes.
+- New options let you choose the maximum number of tiles to show in one row on the top-right of the dashboard: Disks, Pools, Volumes (default: 5, 2, 2). If the number of tiles exceeds this value, a new line will be created automatically.
 - Also, you can specify an individual picture to be displayed for this specific NAS (bottom left of the dashboard). Just copy the desired picture to `www/community/ugreen` and specify the file name here.
+
+Side note: I have designed the dashboard in the way that every element is a separate card. So it is easy to move / edit / delete any card to suit your individual ideas.
