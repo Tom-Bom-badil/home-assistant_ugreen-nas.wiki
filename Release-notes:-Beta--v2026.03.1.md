@@ -17,7 +17,7 @@ You can revert back to the latest official release the same way (HACS will alway
 
 # 👉 Changes to the NAS adoption
 
-When adopting a NAS, there is a new mandatory field: `Unique device name`. It is prefilled with `UGREEN NAS` to make the new integration compatible with older versions. It is recommended to leave it at the default value at first (unless you are adding more than one NAS - then the second one onwards will need a different name).
+When adopting a NAS, there is a new mandatory field: `Unique device name`. It is prefilled with `UGREEN NAS` to make the new integration compatible with older versions. If you had installed an older version of the integration before, it is recommended to leave it at the default value (as you can continue using your existing dashboard, even without updating it). New users can pick any name that meets the requirements mentioned below the data field.
 
 <img width=40% alt="image1" src="https://github.com/user-attachments/assets/150e327d-03d3-4a50-aaf0-405af66d3fc6" />
 
