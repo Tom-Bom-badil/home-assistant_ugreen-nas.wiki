@@ -1,4 +1,4 @@
-_[ This page is a work in progress. ]_
+_[ This page is work in progress. ]_
 
 # 👉 Beta installation & reverting to the latest release
 
@@ -12,6 +12,8 @@ Note: For those who experimented with the integration before and have more than 
 - choose `Download` and restart Home Assistant when asked to do so. Done.
 
 You can revert back to the latest official release the same way (HACS will always replace the entire integration folder, so there will be no beta leftovers). Just choose the topmost **non**-prerelease item in the list.
+
+> _**Update 2026/03/24 (thanks to Discord user RoboJo101111 for the find):**_ <br/>After installing the beta, HACS will throw an update note. Don't install this 'update', as it will automatically roll back to the latest release version:<br/><img width="400" alt="image0" src="https://github.com/user-attachments/assets/db5c6495-0439-4441-93bd-087f6af67fe1" />
 
 # 👉 Changes to the NAS adoption
 
