@@ -233,6 +233,15 @@ path: ugreen-nas
 type: sections
 max_columns: 3
 top_margin: false
+background:
+  opacity: 100
+  alignment: center
+  size: cover
+  repeat: no-repeat
+  attachment: fixed
+  image:
+    media_content_id: /local/community/ugreen/page_background.png
+    media_content_type: image/png
 header:
   card:
     type: markdown
@@ -465,6 +474,7 @@ sections:
             ha-card {
               border: 0;
               margin-top: -10;
+              --ha-card-border-radius: 10px;
               background: transparent;
               {% set file = state_attr('select.ugreen_nas_lovelace_device_select', 'selected_image_file') | default('', true) %}
               {% if file %}
@@ -505,10 +515,11 @@ sections:
             styles:
               card:
                 - background: transparent
+                - border: 0
               grid:
                 - grid-template-areas: "\"l\""
               label:
-                - color: black
+                - color: white
                 - font-size: 1.3vh
                 - line-height: 3
                 - padding: 0
@@ -516,7 +527,7 @@ sections:
           - type: custom:button-card
             style:
               left: 50%
-              top: 81%
+              top: 82%
               width: 90%
               transform: translate(-50%, -50%)
             entity: none
@@ -546,7 +557,7 @@ sections:
               grid:
                 - grid-template-areas: "\"l\""
               label:
-                - color: black
+                - color: white
                 - font-size: 1.3vh
                 - line-height: 1
                 - white-space: pre-line
@@ -746,7 +757,7 @@ sections:
           columns: full
         sort:
           method: attribute
-          attribute: UGNAS_global_disk_number
+          attribute: Slot
         filter:
           include:
             - attributes:
@@ -1112,19 +1123,27 @@ sections:
                       .filter(e => e.entity_id.startsWith(`sensor.${selectedSlug}`))
                       .filter(e => search === '' || (e.attributes.friendly_name || '').toLowerCase().includes(search))
                       .filter(e => !e.entity_id.endsWith('_raw'))
+                      .sort((a, b) => {
+                        const catA = (a.attributes.UGNAS_part_category || '').toLowerCase();
+                        const catB = (b.attributes.UGNAS_part_category || '').toLowerCase();
+
+                        if (catA < catB) return -1;
+                        if (catA > catB) return 1;
+
+                        const nameA = (a.attributes.friendly_name || '').toLowerCase();
+                        const nameB = (b.attributes.friendly_name || '').toLowerCase();
+
+                        return nameA.localeCompare(nameB, undefined, { numeric: true, sensitivity: 'base' });
+                      })
                       .map(e => ({
                         entity: e.entity_id,
                         type: 'custom:button-card',
                         template: 'ugreen_nas_template'
                       }));
                   ]]]
-              sort:
-                method: attribute
-                attribute: UGNAS_part_category
               grid_options:
                 columns: 24
                 rows: auto
-
 ```
 </details>
 
