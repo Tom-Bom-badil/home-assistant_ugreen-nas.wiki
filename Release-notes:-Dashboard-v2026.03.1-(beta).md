@@ -215,7 +215,7 @@ button_card_templates:
 _Example screenshot of the editor - the template has to go exactly here:_
 <img alt="image2" src="https://github.com/user-attachments/assets/52dc73e0-cdbc-4b0e-a10a-d4a28e54c645" />
 
-Just for double-checking: You RAW YAML should at least have the follwoing two sections `button_card_templates:` and `views:`:
+Just for double-checking: You RAW YAML should at least have the follwoing two sections `button_card_templates:` and `views:`. Do _NOT_ replace the whole dashboard YAML - just insert the `button_card_templates` on the top or bottom of the existing code:
 
 ```yaml
 button_card_templates:
