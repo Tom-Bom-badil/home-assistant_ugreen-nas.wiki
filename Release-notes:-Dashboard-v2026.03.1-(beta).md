@@ -215,15 +215,16 @@ button_card_templates:
 _Example screenshot of the editor - the template has to go exactly here:_
 <img alt="image2" src="https://github.com/user-attachments/assets/52dc73e0-cdbc-4b0e-a10a-d4a28e54c645" />
 
-Just for double-checking: You RAW YAML should at least have the two sections `button_card_templates:` and `views:`:
+Just for double-checking: You RAW YAML should at least have the follwoing two sections `button_card_templates:` and `views:`:
+
 ```yaml
 button_card_templates:
   ugreen_nas_template:
-    ...
+    ... the template code ...
 views:
   - title: Your_page_title
     cards: []
-    ...
+    ... the view/page code(s) ...
 ```
 <br/><br/>
 
