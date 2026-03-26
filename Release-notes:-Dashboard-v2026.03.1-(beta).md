@@ -214,6 +214,17 @@ button_card_templates:
 
 _Example screenshot of the editor - the template has to go exactly here:_
 <img alt="image2" src="https://github.com/user-attachments/assets/52dc73e0-cdbc-4b0e-a10a-d4a28e54c645" />
+
+Just for double-checking: You RAW YAML should at least have the two sections `button_card_templates:` and `views:`:
+```yaml
+button_card_templates:
+  ugreen_nas_template:
+    ...
+views:
+  - title: Your_page_title
+    cards: []
+    ...
+```
 <br/><br/>
 
 ## 🚀 Installation step 2: The dashboard page
