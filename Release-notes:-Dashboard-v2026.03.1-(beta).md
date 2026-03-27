@@ -25,8 +25,11 @@ Please make sure you have the following dashboard add-on's ready before proceedi
 ## 📝 Installation step 1: The button-card template
 
 _**Caution: Make sure to paste the code carefully to the right place, or you risk breaking your dashboard (no kidding)!**_<br/>
-_**The good news: HA checks code before saving, so it's unlikely you can really break it, but error messages are still annoying.**_
-
+_**The good news: HA checks code before saving, so it's unlikely you can really break it, but error messages are still annoying.**_<br/>
+<br/>
+_**Description of this step:**_ We are adding templates for the button-cards into the central dashboard YAML, so we have _ONE_ code for all cards.<br/>
+_**Important to know**_: In this step, do _NOT_ replace the existing YAML; keep what is already there and amend it at the top or bottom (deleting or modifying the existing code will throw an error upon saving).<br/>
+<br/>
 **Step-by-step:**
 - ✅ navigate to the dashboard where your new page is supposed to appear
 - ✅ click the pencil symbol top-right of the screen to switch to edit mode
@@ -229,6 +232,9 @@ views:
 <br/><br/>
 
 ## 🚀 Installation step 2: The dashboard page
+
+_**Description of this step:**_ We are adding a new page ('view'), then replacing it's entire YAML with our own code.<br/>
+_**Important to know**_: Yes - in this step we _WANT_ to replace every single line of code that is already there (the opposite of the step above).<br/>
 
 **Step-by-step:**
 - ✅ navigate to the dashboard where you copy/pasted the template before
