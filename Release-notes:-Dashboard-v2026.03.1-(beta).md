@@ -1177,7 +1177,12 @@ _Example screens of page creation (unfortunately available in German language on
 
 ## 🚀 Optional step 3: Fine-tuning the dashboard
 
-Most likely, the dashboard will not fit to your individual NAS configuration. But as the dashboard is built from several separate cards, it is easy to modify it. Also, for each NAS you can have individual settings like picture, number of disks / pools / volumes in one row etc. To change these, go to `Settings > Devices and Services > UGreen`, click the gear icon on the right hand side of your NAS, and change the individual settings.<br/><br/><br/>
+Most likely, the dashboard will not fit to your individual NAS configuration. But as the dashboard is built from several separate cards, it is easy to modify it. Also, for each NAS you can have individual settings like picture, number of disks / pools / volumes in one row etc. To change these, go to `Settings > Devices and Services > UGreen`, click the gear icon on the right hand side of your NAS, and change the individual settings.
+
+Here a list of the default pictures that are shipped with the integration, including their file names that you can put into the 'picture' text field when editing the NAS settings (watch out: no capital letters!). If you want to add your own pictures: Put it into the `www/community/ugreen` folder, that's where the dashboard is looking for the picture files.
+
+<img alt="image10" src="https://github.com/user-attachments/assets/b7302166-2191-4ed1-a29c-f828ef83402e" />
+<br/><br/><br/>
 
 ## 📌 Roadmap / Future improvements
 
