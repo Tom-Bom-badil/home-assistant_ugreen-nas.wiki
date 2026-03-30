@@ -7,7 +7,7 @@
 This is a Lovelace example page on how to utilize the sensors of the UGreen NAS integration.
 It is not in it's final stage yet; more features are planned, so work is still in progress, and major changes to it will happen.
 <br/><br/>
-<img alt="image1" src="https://github.com/user-attachments/assets/22541257-b4de-444e-ab81-718ba324e6f9" />
+<img alt="image1" src="https://github.com/user-attachments/assets/6e0eec11-e2a2-43f3-bd27-e9587ead0035" />
 <br/><br/>
 Unfortunately, there is no way to bring forward changes to this dashboard to you automatically by using HACS, so you will have to keep the code updated manually after integration updates. I will try to make this as easy as possible for you - most easy way is to just go through all copy/paste steps again and simply replace your existing code with the new one on this page (takes 5-10 minutes).
 <br/><br/>
