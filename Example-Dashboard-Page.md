@@ -1,9 +1,14 @@
 <br/>
+
+> Edit for v2026.03.1: Please make sure you follow the procedure again and replace the existing code, as the new features require also a dashboard update. The code sections in here already hold the updated dashboard code.
+
+
+<br/>
 This is a Lovelace example page on how to utilize the sensors of the UGreen NAS integration.
 It is not in it's final stage yet; more features are planned, so work is still in progress, and major changes to it will happen.
-
-<img alt="image1" src="https://github.com/user-attachments/assets/21e6814a-c287-40d9-b6ed-1264e9b994d1" />
-
+<br/><br/>
+<img alt="image1" src="https://github.com/user-attachments/assets/22541257-b4de-444e-ab81-718ba324e6f9" />
+<br/><br/>
 Unfortunately, there is no way to bring forward changes to this dashboard to you automatically by using HACS, so you will have to keep the code updated manually after integration updates. I will try to make this as easy as possible for you - most easy way is to just go through all copy/paste steps again and simply replace your existing code with the new one on this page (takes 5-10 minutes).
 <br/><br/>
 
@@ -20,8 +25,11 @@ Please make sure you have the following dashboard add-on's ready before proceedi
 ## 📝 Installation step 1: The button-card template
 
 _**Caution: Make sure to paste the code carefully to the right place, or you risk breaking your dashboard (no kidding)!**_<br/>
-_**The good news: HA checks code before saving, so it's unlikely you can really break it, but error messages are still annoying.**_
-
+_**The good news: HA checks code before saving, so it's unlikely you can really break it, but error messages are still annoying.**_<br/>
+<br/>
+_**Description of this step:**_ We are adding templates for the button-cards into the central dashboard YAML, so we have _ONE_ code for all cards.<br/>
+_**Important to know**_: In this step, do _NOT_ replace the existing YAML; keep what is already there and amend it at the top or bottom (deleting or modifying the existing code will throw an error upon saving).<br/>
+<br/>
 **Step-by-step:**
 - ✅ navigate to the dashboard where your new page is supposed to appear
 - ✅ click the pencil symbol top-right of the screen to switch to edit mode
@@ -36,10 +44,18 @@ _**The good news: HA checks code before saving, so it's unlikely you can really 
 button_card_templates:
   ugreen_nas_template:
     name: |
-      [[[ 
-        return entity && entity.attributes && entity.attributes.friendly_name
-          ? entity.attributes.friendly_name.replace(/^UGREEN NAS /, "")
-          : entity.entity_id;
+      [[[
+        const friendly =
+          entity?.attributes?.friendly_name || entity?.entity_id || '';
+        const selectedNas =
+          states['select.ugreen_nas_lovelace_device_select']?.state || '';
+        if (selectedNas && friendly.startsWith(selectedNas + ' ')) {
+          return friendly.slice(selectedNas.length + 1);
+        }
+        if (friendly.startsWith('UGREEN NAS ')) {
+          return friendly.slice('UGREEN NAS '.length);
+        }
+        return friendly;
       ]]]
     show_icon: false
     show_state: true
@@ -193,31 +209,32 @@ button_card_templates:
 </details>
 
 - ✅ make a new, empty line 1 in the HA editor by pressing Enter, then paste the code there<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;👉 CAUTION!!! If you already have already copied other button_card_templates before,<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;you need to merge the code with existing `button_card_templates:`!<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;👉 CAUTION!!! Make sure to not overwrite the existing code lines,
+<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(particularly the 'views:' section), or you will get an error on saving.<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;👉 CAUTION!!! Some people with a single-page dashboard reported that they had to <br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;put the code at the end of the YAML instead into line 1.<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;👉 CAUTION!!! If you already have already copied other button_card_templates before,<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;you need to merge the code with existing `button_card_templates:`!<br/>
 - ✅ click 'Save' and close the editor (if nothing obvious is happening, you have done it right)
 
 _Example screenshot of the editor - the template has to go exactly here:_
 <img alt="image2" src="https://github.com/user-attachments/assets/52dc73e0-cdbc-4b0e-a10a-d4a28e54c645" />
-<br/><br/>
 
-## 📝 Installation step 2: The filter entity
-
-To be able to filter, you will need an input_text entity. Please add it to your `configuration.yaml` (in most cases), or to the dedicated file you made for your text inputs by using an `!include` statement.
-
-This example shows how to do it in `configuration.yaml`:
+Just for double-checking: You RAW YAML should at least have the follwoing two sections `button_card_templates:` and `views:`. Do _NOT_ replace the whole dashboard YAML - just insert the `button_card_templates` on the top or bottom of the existing code:
 
 ```yaml
-input_text:
-  filter_text:
-    name: Filter text
-    initial: ""
+button_card_templates:
+  ugreen_nas_template:
+    ... the template code ...
+views:
+  - title: Your_page_title
+    cards: []
+    ... the view/page code(s) ...
 ```
-
-Now restart HA to load that entity and have it available.
 <br/><br/>
 
-## 🚀 Installation step 3: The dashboard page
+## 🚀 Installation step 2: The dashboard page
+
+_**Description of this step:**_ We are adding a new page ('view'), then replacing it's entire YAML with our own code.<br/>
+_**Important to know**_: Yes - in this step we _WANT_ to replace every single line of code that is already there (the opposite of the step above).<br/>
 
 **Step-by-step:**
 - ✅ navigate to the dashboard where you copy/pasted the template before
@@ -235,6 +252,16 @@ title: UGreen NAS
 path: ugreen-nas
 type: sections
 max_columns: 3
+top_margin: false
+background:
+  opacity: 100
+  alignment: center
+  size: cover
+  repeat: no-repeat
+  attachment: fixed
+  image:
+    media_content_id: /local/community/ugreen/page_background.png
+    media_content_type: image/png
 header:
   card:
     type: markdown
@@ -247,11 +274,6 @@ sections:
       - type: heading
         heading: Overview
         heading_style: title
-        badges:
-          - type: entity
-            entity: sensor.ugreen_nas_nas_model
-          - type: entity
-            entity: sensor.ugreen_nas_nas_ugos_version
         card_mod:
           style: |
             ha-card {
@@ -263,135 +285,304 @@ sections:
               font-size: 4vh;
               color: white;
             }
-      - type: horizontal-stack
-        cards:
-          - type: custom:mini-graph-card
-            hours_to_show: 24
-            points_per_hour: 10
-            animate: true
-            hour24: true
-            height: 150
-            entities:
-              - sensor.ugreen_nas_cpu_usage
-            icon: mdi:chip
-            decimals: 0
-            state_adaptive_color: true
-            show_state: true
-            name: CPU Load
-            line_color: "#00ff26"
-            line_width: 7
-            color_thresholds:
-              - value: 20
-                color: "#00ff26"
-              - value: 50
-                color: "#ddff00"
-              - value: 60
-                color: "#ff8c00"
-              - value: 80
-                color: "#ff5900"
-              - value: 90
-                color: "#ff0000"
-            show:
-              extrema: true
-              name_adaptive_color: true
-              icon_adaptive_color: true
+        grid_options:
+          columns: 6
+          rows: 1
+      - type: entities
+        entities:
+          - entity: select.ugreen_nas_lovelace_device_select
+            name: " "
+            icon: mdi:nas
             card_mod:
-              style: |
-                ha-card { 
-                  background: transparent;
-                }  
-          - type: custom:mini-graph-card
-            hours_to_show: 24
-            points_per_hour: 10
-            animate: true
-            hour24: true
-            height: 150
-            entities:
-              - sensor.ugreen_nas_cpu_temperature
-            state_adaptive_color: true
-            show_state: true
-            name: CPU Temp
-            line_color: "#00ff26"
-            line_width: 7
-            color_thresholds:
-              - value: 20
-                color: "#00ff26"
-              - value: 50
-                color: "#ddff00"
-              - value: 60
-                color: "#ff8c00"
-              - value: 80
-                color: "#ff5900"
-              - value: 90
-                color: "#ff0000"
-            show:
-              extrema: true
-              name_adaptive_color: true
-              icon_adaptive_color: true
-            card_mod:
-              style: |
-                ha-card { 
-                  background: transparent;
-                }  
-          - name: RAM Load
-            type: custom:mini-graph-card
-            hours_to_show: 24
-            points_per_hour: 10
-            animate: true
-            hour24: true
-            height: 150
-            entities:
-              - sensor.ugreen_nas_ram_usage
-            decimals: 0
-            icon: mdi:memory
-            state_adaptive_color: true
-            show_state: true
-            line_color: "#00ff26"
-            line_width: 7
-            color_thresholds:
-              - value: 20
-                color: "#00ff26"
-              - value: 50
-                color: "#ddff00"
-              - value: 60
-                color: "#ff8c00"
-              - value: 80
-                color: "#ff5900"
-              - value: 90
-                color: "#ff0000"
-            show:
-              extrema: true
-              name_adaptive_color: true
-              icon_adaptive_color: true
-            card_mod:
-              style: |
-                ha-card { 
-                  background: transparent;
-                }  
-      - type: picture-elements
+              style:
+                .: |
+                  :host {
+                    display: block;
+                    border: none !important;
+                    box-shadow: none !important;
+                    --icon-primary-color: white;
+                  }
+                ha-select $ ha-picker-field $ ha-combo-box-item $: |
+                  button#item,
+                  .list-item,
+                  md-item {
+                    min-height: 3vh !important;
+                    height: 3vh !important;
+                    padding-top: 0 !important;
+                    padding-bottom: 0 !important;
+                    background: transparent !important;
+                    border: none !important;
+                    box-shadow: none !important;
+                    outline: none !important;
+                  }
+                  "hui-generic-entity-row $": |
+                    .row {
+                      width: 100%;
+                    }
         card_mod:
           style: |
             ha-card {
-              margin-top: 20px;
-              border: 0;
               background: transparent;
+              border-style: none;
+              max-height: 5vh !important;
+              overflow: hidden;
+              padding-top: 5px;
+            }
+            #states {
+              padding-top: 0 !important;
+              padding-bottom: 0 !important;
+              padding-right: 0px;
+            }
+        grid_options:
+          rows: 1
+          columns: 6
+      - type: custom:button-card
+        grid_options:
+          columns: 12
+          rows: 4
+        entity: none
+        tap_action:
+          action: none
+        hold_action:
+          action: none
+        double_tap_action:
+          action: none
+        styles:
+          card:
+            - background: transparent
+            - box-shadow: none
+            - border: none
+            - padding: 0
+            - margin: 0
+          grid:
+            - grid-template-areas: "\"plots\""
+            - grid-template-columns: 1fr
+            - grid-template-rows: 100%
+        custom_fields:
+          plots:
+            card:
+              type: horizontal-stack
+              cards:
+                - type: custom:mini-graph-card
+                  hours_to_show: 24
+                  points_per_hour: 10
+                  min_bound_range: 10
+                  animate: true
+                  hour24: true
+                  height: 250
+                  entities:
+                    - entity: |
+                        [[[
+                          const slug =
+                            states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || 'ugreen_nas';
+                          return `sensor.${slug}_cpu_usage`;
+                        ]]]
+                  icon: mdi:chip
+                  decimals: 0
+                  state_adaptive_color: true
+                  show_state: true
+                  name: CPU Load
+                  line_color: "#00ff26"
+                  line_width: 7
+                  color_thresholds:
+                    - value: 20
+                      color: "#00ff26"
+                    - value: 50
+                      color: "#ddff00"
+                    - value: 60
+                      color: "#ff8c00"
+                    - value: 80
+                      color: "#ff5900"
+                    - value: 90
+                      color: "#ff0000"
+                  show:
+                    extrema: true
+                    name_adaptive_color: true
+                    icon_adaptive_color: true
+                  card_mod:
+                    style: |
+                      ha-card {
+                        background: transparent;
+                        --ha-card-border-radius: 10px;
+                      }
+                - type: custom:mini-graph-card
+                  hours_to_show: 24
+                  points_per_hour: 10
+                  min_bound_range: 20
+                  animate: true
+                  hour24: true
+                  height: 250
+                  entities:
+                    - entity: |
+                        [[[
+                          const slug =
+                            states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || 'ugreen_nas';
+                          return `sensor.${slug}_cpu_temperature`;
+                        ]]]
+                  state_adaptive_color: true
+                  show_state: true
+                  name: CPU Temp
+                  line_color: "#00ff26"
+                  line_width: 7
+                  color_thresholds:
+                    - value: 20
+                      color: "#00ff26"
+                    - value: 50
+                      color: "#ddff00"
+                    - value: 60
+                      color: "#ff8c00"
+                    - value: 80
+                      color: "#ff5900"
+                    - value: 90
+                      color: "#ff0000"
+                  show:
+                    extrema: true
+                    name_adaptive_color: true
+                    icon_adaptive_color: true
+                  card_mod:
+                    style: |
+                      ha-card {
+                        background: transparent;
+                        --ha-card-border-radius: 10px;
+                      }
+                - type: custom:mini-graph-card
+                  name: RAM Load
+                  hours_to_show: 24
+                  points_per_hour: 10
+                  min_bound_range: 50
+                  animate: true
+                  hour24: true
+                  height: 250
+                  entities:
+                    - entity: |
+                        [[[
+                          const slug =
+                            states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || 'ugreen_nas';
+                          return `sensor.${slug}_ram_usage`;
+                        ]]]
+                  decimals: 0
+                  icon: mdi:memory
+                  state_adaptive_color: true
+                  show_state: true
+                  line_color: "#00ff26"
+                  line_width: 7
+                  color_thresholds:
+                    - value: 20
+                      color: "#00ff26"
+                    - value: 50
+                      color: "#ddff00"
+                    - value: 60
+                      color: "#ff8c00"
+                    - value: 80
+                      color: "#ff5900"
+                    - value: 90
+                      color: "#ff0000"
+                  show:
+                    extrema: true
+                    name_adaptive_color: true
+                    icon_adaptive_color: true
+                  card_mod:
+                    style: |
+                      ha-card {
+                        background: transparent;
+                        --ha-card-border-radius: 10px;
+                      }
+      - type: picture-elements
+        image: /local/community/ugreen/1px_transparent.png
+        card_mod:
+          style: |
+            ha-card {
+              border: 0;
+              margin-top: -10;
+              --ha-card-border-radius: 10px;
+              background: transparent;
+              {% set file = state_attr('select.ugreen_nas_lovelace_device_select', 'selected_image_file') | default('', true) %}
+              {% if file %}
+                background-image: url("/local/community/ugreen/{{ file }}");
+              {% else %}
+                background-image: url("/local/community/ugreen/default_picture.png");
+              {% endif %}
+              background-repeat: no-repeat;
+              background-position: center;
+              background-size: contain;
             }
         elements:
-          - type: state-label
+          - type: custom:button-card
             style:
               left: 50%
-              top: 80%
-              color: white
-            entity: sensor.ugreen_nas_system_message
-          - type: state-label
+              top: 6%
+            entity: none
+            show_label: true
+            label: |
+              [[[
+                const slug =
+                  states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+                if (!slug) return '';
+                const get = (suffix, fallback = '—') =>
+                  hass.states[`sensor.${slug}_${suffix}`]?.state ?? fallback;
+                const iconStyle = 'width:0.95em;height:0.95em;vertical-align:middle;margin-right:0.5em;margin-bottom:2.5em;color:currentColor;';
+                return [
+                  `<ha-icon icon="mdi:nas" style="${iconStyle}"></ha-icon>${get('nas_model')}`,
+                  `<ha-icon icon="mdi:tag-outline" style="${iconStyle}"></ha-icon>${get('nas_ugos_version')}`,
+                ].join('&nbsp;&nbsp;&nbsp;');
+              ]]]
+            tap_action:
+              action: none
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+            styles:
+              card:
+                - background: transparent
+                - border: 0
+              grid:
+                - grid-template-areas: "\"l\""
+              label:
+                - color: white
+                - font-size: 1.3vh
+                - line-height: 3
+                - padding: 0
+                - margin: 0
+          - type: custom:button-card
             style:
               left: 50%
-              top: 84%
-              color: white
-            entity: sensor.ugreen_nas_temperature_message
-        image: /local/images/ugreen_dxp.png
-        grid_options:
-          columns: full
+              top: 82%
+              width: 90%
+              transform: translate(-50%, -50%)
+            entity: none
+            show_label: true
+            label: |
+              [[[
+                const slug =
+                  states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+                if (!slug) return '';
+
+                const get = (suffix, fallback = '—') =>
+                  hass.states[`sensor.${slug}_${suffix}`]?.state ?? fallback;
+
+                return `${get('system_message')}\n${get('temperature_message')}`;
+              ]]]
+            tap_action:
+              action: none
+            hold_action:
+              action: none
+            double_tap_action:
+              action: none
+            styles:
+              card:
+                - background: transparent
+                - box-shadow: none
+                - border: none
+              grid:
+                - grid-template-areas: "\"l\""
+              label:
+                - color: white
+                - font-size: 1.3vh
+                - line-height: 1
+                - white-space: pre-line
+                - padding: 0
+                - margin: 0
   - type: grid
     column_span: 2
     cards:
@@ -399,21 +590,8 @@ sections:
         heading: Details
         heading_style: title
         grid_options:
-          columns: 18
+          columns: 4
           rows: 1
-        badges:
-          - type: entity
-            show_state: true
-            show_icon: true
-            entity: sensor.ugreen_nas_cpu_model
-          - type: entity
-            entity: sensor.ugreen_nas_cpu_cores
-          - type: entity
-            entity: sensor.ugreen_nas_cpu_threads
-          - type: entity
-            entity: sensor.ugreen_nas_cpu_speed
-          - type: entity
-            entity: sensor.ugreen_nas_ram_total_size
         card_mod:
           style: |
             ha-card {
@@ -425,6 +603,61 @@ sections:
               font-size: 4vh;
               color: white;
             }
+      - type: custom:button-card
+        entity: none
+        show_icon: false
+        show_name: false
+        show_state: false
+        show_label: true
+        label: |
+          [[[
+            const slug =
+              states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+            if (!slug) return '';
+            const get = (suffix, fallback = '—') =>
+              hass.states[`sensor.${slug}_${suffix}`]?.state ?? fallback;
+            const formatRam = (value) => {
+              if (value === '—') return value;
+              return String(value).match(/[a-zA-Z]/) ? value : `${value} GB`;
+            };
+            const iconStyle = 'width:0.95em;height:0.95em;vertical-align:middle;margin-right:0.22em;margin-bottom:2.5em;color:currentColor;';
+            return [
+              `<ha-icon icon="mdi:cpu-64-bit" style="${iconStyle}"></ha-icon>${get('cpu_model')}`,
+              `<ha-icon icon="mdi:cpu-64-bit" style="${iconStyle}"></ha-icon>${get('cpu_cores')} Cores`,
+              `<ha-icon icon="mdi:cpu-64-bit" style="${iconStyle}"></ha-icon>${get('cpu_threads')} Threads`,
+              `<ha-icon icon="mdi:speedometer" style="${iconStyle}"></ha-icon>${get('cpu_speed')} MHz`,
+              `<ha-icon icon="mdi:memory" style="${iconStyle}"></ha-icon>${formatRam(get('ram_total_size'))}`,
+            ].join('&nbsp;&nbsp;&nbsp;');
+          ]]]
+        tap_action:
+          action: none
+        hold_action:
+          action: none
+        double_tap_action:
+          action: none
+        styles:
+          card:
+            - background: transparent
+            - box-shadow: none
+            - border: none
+            - padding: 0
+            - margin: 0
+          grid:
+            - grid-template-areas: "\"l\""
+            - grid-template-columns: 1fr
+            - grid-template-rows: min-content
+          label:
+            - justify-self: end
+            - text-align: right
+            - white-space: nowrap
+            - color: var(--secondary-text-color)
+            - font-size: 1.5vh
+            - line-height: 3
+            - padding: 0
+            - margin: 0
+        grid_options:
+          columns: 14
+          rows: 1
       - type: custom:button-card
         entity: none
         show_icon: false
@@ -445,8 +678,33 @@ sections:
             card:
               type: entities
               entities:
-                - entity: input_text.filter_text
+                - entity: text.ugreen_nas_lovelace_entity_filter
+                  name: Filter text
                   icon: mdi:filter-variant
+                  card_mod:
+                    style:
+                      .: |
+                        :host {
+                          display: block;
+                          border: none !important;
+                          box-shadow: none !important;
+                          --icon-primary-color: white;
+                        }
+                        "ha-textfield $": |
+                          md-outlined-text-field,
+                          md-filled-text-field,
+                          .mdc-text-field,
+                          .mdc-text-field--outlined,
+                          .mdc-text-field--filled {
+                            border: none !important;
+                            box-shadow: none !important;
+                            outline: none !important;
+
+                            --ha-input-border-width: 0px !important;
+                            --ha-input-border-color: transparent !important;
+                            --ha-input-fill-color: rgba(255, 255, 255, 0.06) !important;
+                            --md-filled-text-field-container-color: rgba(255, 255, 255, 0.06) !important;
+                          }
               card_mod:
                 style: |
                   ha-card {
@@ -464,22 +722,21 @@ sections:
                     align-items: center;
                     height: 3vh;
                   }
-                  ha-icon {
-                  }
-                  paper-input, paper-input input {
+                  input {
                     color: white !important;
                     font-size: 2vh !important;
                   }
           right:
             card:
               type: custom:button-card
-              entity: input_text.filter_text
+              entity: text.ugreen_nas_lovelace_entity_filter
               icon: mdi:close-circle
               tap_action:
                 action: call-service
-                service: input_text.set_value
-                service_data:
-                  entity_id: input_text.filter_text
+                service: text.set_value
+                target:
+                  entity_id: text.ugreen_nas_lovelace_entity_filter
+                data:
                   value: ""
               show_state: false
               show_name: false
@@ -507,11 +764,20 @@ sections:
           type: grid
           columns: 4
           square: false
+          card_mod:
+            style: >
+              {% set cols =
+              state_attr('select.ugreen_nas_lovelace_device_select',
+              'selected_disk_columns') | int(4) %}
+
+              #root {
+                grid-template-columns: repeat({{ [cols, 1] | max }}, minmax(0, 1fr)) !important;
+              }
         grid_options:
           columns: full
         sort:
           method: attribute
-          attribute: UGNAS_global_disk_number
+          attribute: Slot
         filter:
           include:
             - attributes:
@@ -543,11 +809,13 @@ sections:
                   ]]]
                 styles:
                   card:
+                    - display: |
+                        [[[
+                          const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+                          return slug && entity.entity_id.startsWith(`sensor.${slug}`) ? 'block' : 'none';
+                        ]]]
                     - background-color: |
                         [[[
-                          /* remove comment below for colorizing entire card */
-                          /* if (entity.state == 'Normal') return 'rgba(0, 128, 0, 0.25)'
-                          else return 'rgba(178, 34, 34, 0.25)'; */
                           return 'transparent';
                         ]]]
                     - border-radius: 12px
@@ -556,8 +824,8 @@ sections:
                   icon:
                     - color: |
                         [[[
-                          if (entity.state == 'Normal') return 'rgba(0, 128, 0)'
-                          else return 'var(--error-color, #f44336)';
+                          if (entity.state == 'Normal') return 'rgba(0, 128, 0)';
+                          return 'var(--error-color, #f44336)';
                         ]]]
                   name:
                     - font-weight: 600
@@ -596,11 +864,13 @@ sections:
                   ]]]
                 styles:
                   card:
+                    - display: |
+                        [[[
+                          const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+                          return slug && entity.entity_id.startsWith(`sensor.${slug}`) ? 'block' : 'none';
+                        ]]]
                     - background-color: |
                         [[[
-                          /* remove comment below for colorizing entire card */
-                          /* if (entity.state == 'Normal') return 'rgba(0, 128, 0, 0.25)'
-                          else return 'rgba(178, 34, 34, 0.25)'; */
                           return 'transparent';
                         ]]]
                     - border-radius: 12px
@@ -609,8 +879,8 @@ sections:
                   icon:
                     - color: |
                         [[[
-                          if (entity.state == 'Normal') return 'rgba(0, 128, 0)'
-                          else return 'var(--error-color, #f44336)';
+                          if (entity.state == 'Normal') return 'rgba(0, 128, 0)';
+                          return 'var(--error-color, #f44336)';
                         ]]]
                   name:
                     - font-weight: 600
@@ -671,6 +941,11 @@ sections:
                     - grid-template-columns: 50px 1fr
                     - grid-template-rows: auto
                   card:
+                    - display: |
+                        [[[
+                          const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+                          return slug && entity.entity_id.startsWith(`sensor.${slug}`) ? 'block' : 'none';
+                        ]]]
                     - height: 90px
                     - overflow: hidden
                     - border-radius: 12px
@@ -707,6 +982,15 @@ sections:
           type: grid
           columns: 2
           square: false
+          card_mod:
+            style: >
+              {% set cols =
+              state_attr('select.ugreen_nas_lovelace_device_select',
+              'selected_volume_columns') | int(2) %}
+
+              #root {
+                grid-template-columns: repeat({{ [cols, 1] | max }}, minmax(0, 1fr)) !important;
+              }
         sort:
           method: attribute
           attribute: volume_index
@@ -736,10 +1020,20 @@ sections:
                     const attribs = entity?.attributes || {};
                     const pool = attribs.UGNAS_pool_index;
                     const vol = attribs.UGNAS_volume_index;
-                    const base = `sensor.ugreen_nas_pool_${pool}_volume_${vol}`;
-                    const used  = Number(hass.states[`${base}_used_size_raw` ]?.state);
+                    const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+                    const base = `sensor.${slug}_pool_${pool}_volume_${vol}`;
+                    const used  = Number(hass.states[`${base}_used_size_raw`]?.state);
                     const total = Number(hass.states[`${base}_total_size_raw`]?.state);
-                    const percent = Math.round((used*100)/total);
+
+                    if (!Number.isFinite(used) || !Number.isFinite(total) || total <= 0) {
+                      return `<small>
+                              ${attribs['Used Size'] ?? '—'} of
+                              ${attribs['Total Size'] ?? '—'}
+                              </small>`;
+                    }
+
+                    const percent = Math.round((used * 100) / total);
+
                     return `<small>
                             ${attribs['Used Size']} of
                             ${attribs['Total Size']}
@@ -748,27 +1042,36 @@ sections:
                   ]]]
                 styles:
                   card:
+                    - display: |
+                        [[[
+                          const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+                          return slug && entity.entity_id.startsWith(`sensor.${slug}`) ? 'block' : 'none';
+                        ]]]
                     - height: 90px
                     - border-radius: 12px
                     - background-color: transparent
-                    - box-shadow: none
-                    - background: |
+                    - background-clip: padding-box
+                    - background-image: |
                         [[[
-                          const attribs   = entity?.attributes || {};
-                          const pool  = attribs.UGNAS_pool_index;
-                          const vol  = attribs.UGNAS_volume_index;
-                          const base = `sensor.ugreen_nas_pool_${pool}_volume_${vol}`;
-                          const used  = Number(hass.states[`${base}_used_size_raw` ]?.state);
+                          const attribs = entity?.attributes || {};
+                          const pool = attribs.UGNAS_pool_index;
+                          const vol = attribs.UGNAS_volume_index;
+                          const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+                          const base = `sensor.${slug}_pool_${pool}_volume_${vol}`;
+                          const used  = Number(hass.states[`${base}_used_size_raw`]?.state);
                           const total = Number(hass.states[`${base}_total_size_raw`]?.state);
-                          const percent = Math.round((used*100)/total);
 
-                          // Main color
-                          let rgb = '0,128,0';                        // green
-                          if (percent >= 90)      rgb = '178,34,34';  // red
-                          else if (percent >= 75) rgb = '255,165,0';  // orange
-                          else if (percent >= 66) rgb = '204,204,0';  // yellow
+                          if (!Number.isFinite(used) || !Number.isFinite(total) || total <= 0) {
+                            return 'transparent';
+                          }
 
-                          // Only draw main color to percentage used, rest transparent
+                          const percent = Math.round((used * 100) / total);
+
+                          let rgb = '0,128,0';
+                          if (percent >= 90)      rgb = '178,34,34';
+                          else if (percent >= 75) rgb = '255,165,0';
+                          else if (percent >= 66) rgb = '204,204,0';
+
                           return `linear-gradient(to right,
                                    rgba(${rgb},1) 0%,
                                    rgba(${rgb},1) ${percent}%,
@@ -828,20 +1131,36 @@ sections:
               filter:
                 include: |
                   [[[
-                    const search = states['input_text.filter_text'].state.toLowerCase();
+                    const search =
+                      (states['text.ugreen_nas_lovelace_entity_filter']?.state || '').toLowerCase();
+
+                    const selectedSlug =
+                      states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+
+                    if (!selectedSlug) return [];
+
                     return Object.values(states)
-                      .filter(e => e.entity_id.startsWith('sensor.ugreen_nas'))
+                      .filter(e => e.entity_id.startsWith(`sensor.${selectedSlug}`))
                       .filter(e => search === '' || (e.attributes.friendly_name || '').toLowerCase().includes(search))
                       .filter(e => !e.entity_id.endsWith('_raw'))
+                      .sort((a, b) => {
+                        const catA = (a.attributes.UGNAS_part_category || '').toLowerCase();
+                        const catB = (b.attributes.UGNAS_part_category || '').toLowerCase();
+
+                        if (catA < catB) return -1;
+                        if (catA > catB) return 1;
+
+                        const nameA = (a.attributes.friendly_name || '').toLowerCase();
+                        const nameB = (b.attributes.friendly_name || '').toLowerCase();
+
+                        return nameA.localeCompare(nameB, undefined, { numeric: true, sensitivity: 'base' });
+                      })
                       .map(e => ({
                         entity: e.entity_id,
                         type: 'custom:button-card',
                         template: 'ugreen_nas_template'
                       }));
                   ]]]
-              sort:
-                method: attribute
-                attribute: UGNAS_part_category
               grid_options:
                 columns: 24
                 rows: auto
@@ -856,9 +1175,14 @@ _Example screens of page creation (unfortunately available in German language on
 <img width="30%" alt="image6" src="https://github.com/user-attachments/assets/9f90f730-4353-43f4-a0bb-981492fd626f" />&nbsp;&nbsp;&nbsp;&nbsp;<img width="30%" alt="image7" src="https://github.com/user-attachments/assets/863b70c2-34ae-4fb1-9dfc-7c2f04a33adc" /><br/><br/>
 
 
-## 🚀 Optional step 4: Fine-tuning the dashboard
+## 🚀 Optional step 3: Fine-tuning the dashboard
 
-Most likely, the dashboard will not fit to your individual NAS configuration. But as the dashboard is built from several separate cards, it is easy to modify it. There is a section in the [fine-tuning guide](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/Fine%E2%80%90tuning-your-dashboard#-adjusting-the-example-dashboard) describing what you can do to adjust the dashboard to your needs / the setup of your NAS.<br/><br/><br/>
+Most likely, the dashboard will not fit to your individual NAS configuration. But as the dashboard is built from several separate cards, it is easy to modify it. Also, for each NAS you can have individual settings like picture, number of disks / pools / volumes in one row etc. To change these, go to `Settings > Devices and Services > UGreen`, click the gear icon on the right hand side of your NAS, and change the individual settings.
+
+Here a list of the default pictures that are shipped with the integration, including their file names that you can put into the 'picture' text field when editing the NAS settings (watch out: no capital letters!). If you want to add your own pictures: Put it into the `www/community/ugreen` folder, that's where the dashboard is looking for the picture files.
+
+<img alt="image10" src="https://github.com/user-attachments/assets/b7302166-2191-4ed1-a29c-f828ef83402e" />
+<br/><br/><br/>
 
 ## 📌 Roadmap / Future improvements
 
