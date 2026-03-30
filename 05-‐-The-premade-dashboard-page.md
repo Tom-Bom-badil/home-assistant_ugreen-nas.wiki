@@ -1181,7 +1181,7 @@ Most likely, the dashboard will not fit to your individual NAS configuration. Bu
 
 Here a list of the default pictures that are shipped with the integration, including their file names that you can put into the 'picture' text field when editing the NAS settings (watch out: no capital letters!). If you want to add your own pictures: Put it into the `www/community/ugreen` folder, that's where the dashboard is looking for the picture files.
 
-<img alt="image10" src="https://github.com/user-attachments/assets/b7302166-2191-4ed1-a29c-f828ef83402e" />
+<img alt="image10" src="https://github.com/user-attachments/assets/d7978431-a74f-4959-bb7c-208d6c79b966" />
 <br/><br/><br/>
 
 ## 📌 Roadmap / Future improvements
