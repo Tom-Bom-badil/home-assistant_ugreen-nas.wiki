@@ -12,6 +12,14 @@ It is not in it's final stage yet; more features are planned, so work is still i
 Unfortunately, there is no way to bring forward changes to this dashboard to you automatically by using HACS, so you will have to keep the code updated manually after integration updates. I will try to make this as easy as possible for you - most easy way is to just go through all copy/paste steps again and simply replace your existing code with the new one on this page (takes 5-10 minutes).
 <br/><br/>
 
+## 👉 Only if you are updating from a previous version of the dashboard
+
+The below instructions are for newcomers who do not have a UGreen Dashboard page yet. In case you are updating from a previous dashboard code version, make sure you are replacing what is already there, ignore the 'do not delete' warnings below, keep insertion levels:
+- replace the `button_card_templates:` code in the dashboard YAML,
+- replace the entire page code in the specific view's ('page') YAML.
+- Done!
+<br/><br/>
+
 ## 👉 Preparations
 
 Please make sure you have the following dashboard add-on's ready before proceeding. All of them are well-known, wide-spread and available through HACS - no 'experimental latest fancy staff' amongst it:
