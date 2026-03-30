@@ -1,6 +1,4 @@
-_[ This page is work in progress. ]_
-
-# 👉 Beta installation & reverting to the latest release
+# 👉 [BETA VERSION ONLY] Installation & reverting back to the latest release
 
 Note: For those who experimented with the integration before and have more than one NAS adopted: please remove all NAS devices before proceeding. Single-NAS configurations _should_ be converted automatically during the update process, but if you want to be on the safe side, remove that one as well.
 
@@ -23,7 +21,7 @@ When adopting a NAS, there is a new mandatory field: `Unique device name`. It is
 
 The device name has 2 purposes:
 
-- It is used for grouping all device, sub-device, and entity information in `Devices and Services > UGreen`.
+- It is used for grouping all device, sub-devices, and entities information in `Devices and Services > UGreen`.
 - It is used as a prefix in the names of all NAS entities.<br/>Example: If you call your device `Basement NAS`, all its entities will be prefixed with `basement_nas_`. The former entity `sensor.ugreen_nas_cpu_model` (with the fixed `ugreen_nas_` prefix the old versions of the integration were using) is from now on called `sensor.basement_nas_cpu_model`. That makes addressing a particular entity on a particular device pretty easy.
 
 Once a NAS is adopted, you should be able to filter for its entities in the Developer Tools (e.g. just filter for `basement`). If you have your own dashboard, you are done. If you are a user of my `Example dashboard`, proceed to the configuration instructions below.
