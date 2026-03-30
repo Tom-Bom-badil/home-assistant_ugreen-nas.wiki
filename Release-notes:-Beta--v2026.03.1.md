@@ -24,7 +24,9 @@ The device name has 2 purposes:
 - It is used for grouping all device, sub-devices, and entities information in `Devices and Services > UGreen`.
 - It is used as a prefix in the names of all NAS entities.<br/>Example: If you call your device `Basement NAS`, all its entities will be prefixed with `basement_nas_`. The former entity `sensor.ugreen_nas_cpu_model` (with the fixed `ugreen_nas_` prefix the old versions of the integration were using) is from now on called `sensor.basement_nas_cpu_model`. That makes addressing a particular entity on a particular device pretty easy.
 
-Once a NAS is adopted, you should be able to filter for its entities in the Developer Tools (e.g. just filter for `basement`). If you have your own dashboard, you are done. If you are a user of my `Example dashboard`, proceed to the configuration instructions below.
+Once a NAS is adopted, you should be able to filter for its entities in the Developer Tools (e.g. just filter for `basement`).
+
+If you are a user of my `Example dashboard`, proceed to the configuration instructions below.
 
 _p.s. The prefix above is the reason why the default device name is `UGREEN NAS` - if you keep it, all entities will have the same names as before the update, and everything will work as before: the old `sensor.ugreen_nas_cpu_model` will keep its name in the new integration version as well._
 
@@ -43,4 +45,4 @@ The default dashboard is made for my DXP4800+. This will of course not fit all c
 - New options let you choose the maximum number of tiles to show in one row at the top right of the dashboard: Disks, Pools, Volumes (default: 5, 2, 2). If the number of tiles exceeds this value, a new line of tiles will be created automatically.
 - Also, you can specify an individual picture to be displayed for this specific NAS (bottom left of the dashboard). Just copy the desired picture to `www/community/ugreen` and specify the exact file name here.
 
-Side note: I have designed the dashboard in a way that every element is a separate card. So it is easy to move, edit, or delete any card to suit your own ideas.
+Side note: I have designed the dashboard in a way that every element is a separate card. So it is easy to move, edit, delete or copy any card to suit your own ideas.
