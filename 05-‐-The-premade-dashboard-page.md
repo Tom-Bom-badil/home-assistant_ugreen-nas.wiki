@@ -28,7 +28,7 @@ _**Caution: Make sure to paste the code carefully to the right place, or you ris
 _**The good news: HA checks code before saving, so it's unlikely you can really break it, but error messages are still annoying.**_<br/>
 <br/>
 _**Description of this step:**_ We are adding templates for the button-cards into the central dashboard YAML, so we have _ONE_ code for all cards.<br/>
-_**Important to know**_: In this step, do _NOT_ replace the existing YAML; keep what is already there and amend it at the top or bottom (deleting or modifying the existing code will throw an error upon saving).<br/>
+_**Important to know**_: In this step, do _NOT_ replace the existing YAML (unless you are updating an existing UGreen dashboard, then replace the code). In case of a new dashboard, keep what is already there and amend the code at the top or bottom (deleting or modifying the existing code will throw an error upon saving).<br/>
 <br/>
 **Step-by-step:**
 - ✅ navigate to the dashboard where your new page is supposed to appear
