@@ -765,345 +765,440 @@ sections:
         grid_options:
           rows: 1
           columns: 6
-      - type: custom:auto-entities
-        show_empty: false
-        card_param: cards
-        card:
-          type: grid
-          columns: 4
-          square: false
-          card_mod:
-            style: >
-              {% set cols =
-              state_attr('select.ugreen_nas_lovelace_device_select',
-              'selected_disk_columns') | int(4) %}
-
-              #root {
-                grid-template-columns: repeat({{ [cols, 1] | max }}, minmax(0, 1fr)) !important;
-              }
+      - type: custom:button-card
+        entity: none
+        show_icon: false
+        show_name: false
+        show_state: false
+        show_label: false
+        tap_action:
+          action: none
+        hold_action:
+          action: none
+        double_tap_action:
+          action: none
+        triggers_update:
+          - select.ugreen_nas_lovelace_device_select
         grid_options:
           columns: full
-        sort:
-          method: attribute
-          attribute: Slot
-        filter:
-          include:
-            - attributes:
-                UGNAS_summary_entity_for: Disk
-              options:
-                type: custom:button-card
-                entity: this.entity_id
-                show_icon: true
-                show_name: true
-                show_state: true
-                show_label: false
-                tap_action:
-                  action: more-info
-                name: |
-                  [[[ return entity.attributes.Slot; ]]]
-                label: |
-                  [[[ return 'just a dummy placeholder'; ]]]
-                icon: |
+        styles:
+          card:
+            - background: transparent
+            - box-shadow: none
+            - border: none
+            - padding: 0
+            - margin: 0
+          grid:
+            - grid-template-areas: "\"disks\""
+            - grid-template-columns: 1fr
+            - grid-template-rows: 1fr
+          custom_fields:
+            disks:
+              - display: block
+        custom_fields:
+          disks:
+            card:
+              type: custom:auto-entities
+              show_empty: false
+              card_param: cards
+              card:
+                type: grid
+                columns: |
                   [[[
-                    const disktype = entity.attributes.Type;
-                    if (disktype == "SSD") return 'mdi:mirror-rectangle';
-                    if (disktype == "M.2") return 'mdi:chip';
-                    return 'mdi:harddisk';
+                    const attrs = states['select.ugreen_nas_lovelace_device_select']?.attributes || {};
+                    const slug = attrs.selected_slug || '';
+                    const requestedCols = Number(attrs.selected_disk_columns || 4);
+                    let visibleDiskCount = 0;
+                    for (const [entityId, st] of Object.entries(states)) {
+                      const kind = st?.attributes?.UGNAS_summary_entity_for;
+                      if (
+                        entityId.startsWith(`sensor.${slug}`) &&
+                        (kind === 'Disk' || kind === 'Cache Disk')
+                      ) {
+                        visibleDiskCount += 1;
+                      }
+                    }
+                    return Math.max(1, Math.min(requestedCols, visibleDiskCount || requestedCols));
                   ]]]
-                state_display: |
+                square: false
+              sort:
+                method: attribute
+                attribute: Slot
+              filter:
+                include:
+                  - attributes:
+                      UGNAS_summary_entity_for: Disk
+                    options:
+                      type: custom:button-card
+                      entity: this.entity_id
+                      show_icon: true
+                      show_name: true
+                      show_state: true
+                      show_label: false
+                      tap_action:
+                        action: more-info
+                      name: |
+                        [[[[ return entity?.attributes?.Slot || ''; ]]]]
+                      icon: |
+                        [[[[
+                          const disktype = entity?.attributes?.Type;
+                          if (disktype === 'SSD') return 'mdi:mirror-rectangle';
+                          if (disktype === 'M.2') return 'mdi:chip';
+                          return 'mdi:harddisk';
+                        ]]]]
+                      state_display: >
+                        [[[[ return (entity?.attributes?.Size || '') + ' • ' +
+                        (entity?.attributes?.Temperature || ''); ]]]]
+                      styles:
+                        card:
+                          - display: |
+                              [[[[
+                                const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+                                return slug && entity?.entity_id?.startsWith(`sensor.${slug}`) ? 'block' : 'none';
+                              ]]]]
+                          - background-color: transparent
+                          - border-radius: 12px
+                          - padding: 8px
+                          - height: 90px
+                        icon:
+                          - color: >
+                              [[[[ return entity?.state === 'Normal' ? 'rgba(0,
+                              128, 0)' : 'var(--error-color, #f44336)'; ]]]]
+                        name:
+                          - font-weight: 600
+                        state:
+                          - font-size: 0.7em
+                          - opacity: 0.9
+                  - attributes:
+                      UGNAS_summary_entity_for: Cache Disk
+                    options:
+                      type: custom:button-card
+                      entity: this.entity_id
+                      show_icon: true
+                      show_name: true
+                      show_state: true
+                      show_label: false
+                      tap_action:
+                        action: more-info
+                      name: |
+                        [[[[ return entity?.attributes?.Slot || ''; ]]]]
+                      icon: |
+                        [[[[
+                          const disktype = entity?.attributes?.Type;
+                          if (disktype === 'SSD') return 'mdi:mirror-rectangle';
+                          if (disktype === 'M.2') return 'mdi:chip';
+                          return 'mdi:harddisk';
+                        ]]]]
+                      state_display: >
+                        [[[[ return (entity?.attributes?.Size || '') + ' • ' +
+                        (entity?.attributes?.Temperature || ''); ]]]]
+                      styles:
+                        card:
+                          - display: |
+                              [[[[
+                                const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+                                return slug && entity?.entity_id?.startsWith(`sensor.${slug}`) ? 'block' : 'none';
+                              ]]]]
+                          - background-color: transparent
+                          - border-radius: 12px
+                          - padding: 8px
+                          - height: 90px
+                        icon:
+                          - color: >
+                              [[[[ return entity?.state === 'Normal' ? 'rgba(0,
+                              128, 0)' : 'var(--error-color, #f44336)'; ]]]]
+                        name:
+                          - font-weight: 600
+                        state:
+                          - font-size: 0.7em
+                          - opacity: 0.9
+      - type: custom:button-card
+        entity: none
+        show_icon: false
+        show_name: false
+        show_state: false
+        show_label: false
+        tap_action:
+          action: none
+        hold_action:
+          action: none
+        double_tap_action:
+          action: none
+        triggers_update:
+          - select.ugreen_nas_lovelace_device_select
+        grid_options:
+          columns: 12
+        styles:
+          card:
+            - background: transparent
+            - box-shadow: none
+            - border: none
+            - padding: 0
+            - margin: 0
+          grid:
+            - grid-template-areas: "\"pools\""
+            - grid-template-columns: 1fr
+            - grid-template-rows: 1fr
+          custom_fields:
+            pools:
+              - display: block
+        custom_fields:
+          pools:
+            card:
+              type: custom:auto-entities
+              show_empty: true
+              card_param: cards
+              card:
+                type: grid
+                columns: |
                   [[[
-                    return entity.attributes.Size + ' • ' +
-                    entity.attributes.Temperature;
-                  ]]]
-                styles:
-                  card:
-                    - display: |
-                        [[[
-                          const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
-                          return slug && entity.entity_id.startsWith(`sensor.${slug}`) ? 'block' : 'none';
-                        ]]]
-                    - background-color: |
-                        [[[
-                          return 'transparent';
-                        ]]]
-                    - border-radius: 12px
-                    - padding: 8px
-                    - height: 90px
-                  icon:
-                    - color: |
-                        [[[
-                          if (entity.state == 'Normal') return 'rgba(0, 128, 0)';
-                          return 'var(--error-color, #f44336)';
-                        ]]]
-                  name:
-                    - font-weight: 600
-                  state:
-                    - font-size: 0.7em
-                    - opacity: 0.9
-                  label:
-                    - opacity: 0.7
-                    - font-size: 0.85em
-            - attributes:
-                UGNAS_summary_entity_for: Cache Disk
-              options:
-                type: custom:button-card
-                entity: this.entity_id
-                show_icon: true
-                show_name: true
-                show_state: true
-                show_label: false
-                tap_action:
-                  action: more-info
-                name: |
-                  [[[ return entity.attributes.Slot; ]]]
-                label: |
-                  [[[ return 'just a dummy placeholder'; ]]]
-                icon: |
-                  [[[
-                    const disktype = entity.attributes.Type;
-                    if (disktype == "SSD") return 'mdi:mirror-rectangle';
-                    if (disktype == "M.2") return 'mdi:chip';
-                    return 'mdi:harddisk';
-                  ]]]
-                state_display: |
-                  [[[
-                    return entity.attributes.Size + ' • ' +
-                    entity.attributes.Temperature;
-                  ]]]
-                styles:
-                  card:
-                    - display: |
-                        [[[
-                          const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
-                          return slug && entity.entity_id.startsWith(`sensor.${slug}`) ? 'block' : 'none';
-                        ]]]
-                    - background-color: |
-                        [[[
-                          return 'transparent';
-                        ]]]
-                    - border-radius: 12px
-                    - padding: 8px
-                    - height: 90px
-                  icon:
-                    - color: |
-                        [[[
-                          if (entity.state == 'Normal') return 'rgba(0, 128, 0)';
-                          return 'var(--error-color, #f44336)';
-                        ]]]
-                  name:
-                    - font-weight: 600
-                  state:
-                    - font-size: 0.7em
-                    - opacity: 0.9
-                  label:
-                    - opacity: 0.7
-                    - font-size: 0.85em
-      - type: custom:auto-entities
-        show_empty: true
-        card_param: cards
-        card:
-          type: grid
-          columns: 2
-          square: false
-        sort:
-          method: attribute
-          attribute: pool_index
-        filter:
-          include:
-            - attributes:
-                UGNAS_summary_entity_for: Pool
-              options:
-                type: custom:button-card
-                entity: this.entity_id
-                show_icon: true
-                show_name: true
-                show_state: true
-                show_label: true
-                tap_action:
-                  action: more-info
-                label: |
-                  [[[
-                    const a = entity?.attributes?.['Available Size'];
-                    return '➠ ' + (a ?? '—');
-                  ]]]
-                icon: |
-                  [[[ return 'mdi:database'; ]]]
-                state_display: |
-                  [[[
-                    const used  = entity?.attributes?.['Used Size'] ?? '—';
-                    const disks = entity?.attributes?.['Disk Count'] ?? '—';
-                    return `${used} on ${disks} Disks`;
-                  ]]]
-                name: |
-                  [[[
-                    const n = entity?.attributes?.Name ?? entity?.attributes?.Label ?? entity?.name ?? 'POOL';
-                    const lvl = entity?.attributes?.Level ?? entity?.attributes?.Raid ?? '';
-                    const name = String(n).toUpperCase();
-                    const level = String(lvl || '').toUpperCase();
-                    return level ? `${name} • ${level}` : name;
-                  ]]]
-                size: 50px
-                styles:
-                  grid:
-                    - grid-template-areas: "'i n' 'i s' 'i l'"
-                    - grid-template-columns: 50px 1fr
-                    - grid-template-rows: auto
-                  card:
-                    - display: |
-                        [[[
-                          const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
-                          return slug && entity.entity_id.startsWith(`sensor.${slug}`) ? 'block' : 'none';
-                        ]]]
-                    - height: 90px
-                    - overflow: hidden
-                    - border-radius: 12px
-                    - background-color: transparent
-                  img_cell:
-                    - margin-left: 10px
-                  name:
-                    - font-weight: 600
-                    - white-space: nowrap
-                    - overflow: hidden
-                    - text-overflow: ellipsis
-                  state:
-                    - font-size: 0.7em
-                    - opacity: 0.95
-                    - overflow: hidden
-                    - text-overflow: ellipsis
-                  label:
-                    - opacity: 0.85
-                    - margin-top: "-6px"
-                    - font-size: 1em
-                    - white-space: nowrap
-                    - overflow: hidden
-                    - text-overflow: ellipsis
-                  icon:
-                    - color: |
-                        [[[ return entity.state === "Normal"
-                            ? "rgba(0,128,0)"
-                            : "var(--error-color,#f44336)";
-                        ]]]
-      - type: custom:auto-entities
-        show_empty: true
-        card_param: cards
-        card:
-          type: grid
-          columns: 2
-          square: false
-          card_mod:
-            style: >
-              {% set cols =
-              state_attr('select.ugreen_nas_lovelace_device_select',
-              'selected_volume_columns') | int(2) %}
+                    const attrs = states['select.ugreen_nas_lovelace_device_select']?.attributes || {};
+                    const slug = attrs.selected_slug || '';
+                    const requestedCols = Number(attrs.selected_pool_columns || 2);
 
-              #root {
-                grid-template-columns: repeat({{ [cols, 1] | max }}, minmax(0, 1fr)) !important;
-              }
-        sort:
-          method: attribute
-          attribute: volume_index
-        filter:
-          include:
-            - attributes:
-                UGNAS_summary_entity_for: Volume
-              options:
-                type: custom:button-card
-                entity: this.entity_id
-                show_icon: false
-                show_name: true
-                show_state: true
-                show_label: true
-                tap_action:
-                  action: more-info
-                name: |
-                  [[[
-                    return entity.attributes.Label + " • " + entity.attributes.Filesystem;
-                  ]]]
-                label: |
-                  [[[
-                    return '➠ ' + entity?.attributes?.['Available Size'];
-                  ]]]
-                state_display: |
-                  [[[
-                    const attribs = entity?.attributes || {};
-                    const pool = attribs.UGNAS_pool_index;
-                    const vol = attribs.UGNAS_volume_index;
-                    const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
-                    const base = `sensor.${slug}_pool_${pool}_volume_${vol}`;
-                    const used  = Number(hass.states[`${base}_used_size_raw`]?.state);
-                    const total = Number(hass.states[`${base}_total_size_raw`]?.state);
-
-                    if (!Number.isFinite(used) || !Number.isFinite(total) || total <= 0) {
-                      return `<small>
-                              ${attribs['Used Size'] ?? '—'} of
-                              ${attribs['Total Size'] ?? '—'}
-                              </small>`;
+                    let visiblePoolCount = 0;
+                    for (const [entityId, st] of Object.entries(states)) {
+                      const kind = st?.attributes?.UGNAS_summary_entity_for;
+                      if (
+                        entityId.startsWith(`sensor.${slug}`) &&
+                        kind === 'Pool'
+                      ) {
+                        visiblePoolCount += 1;
+                      }
                     }
 
-                    const percent = Math.round((used * 100) / total);
-
-                    return `<small>
-                            ${attribs['Used Size']} of
-                            ${attribs['Total Size']}
-                            (${percent}%)
-                            </small>`;
+                    return Math.max(1, Math.min(requestedCols, visiblePoolCount || requestedCols));
                   ]]]
-                styles:
-                  card:
-                    - display: |
-                        [[[
-                          const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
-                          return slug && entity.entity_id.startsWith(`sensor.${slug}`) ? 'block' : 'none';
-                        ]]]
-                    - height: 90px
-                    - border-radius: 12px
-                    - background-color: transparent
-                    - background-clip: padding-box
-                    - background-image: |
-                        [[[
+                square: false
+              sort:
+                method: attribute
+                attribute: pool_index
+              filter:
+                include:
+                  - attributes:
+                      UGNAS_summary_entity_for: Pool
+                    options:
+                      type: custom:button-card
+                      entity: this.entity_id
+                      show_icon: true
+                      show_name: true
+                      show_state: true
+                      show_label: true
+                      tap_action:
+                        action: more-info
+                      label: |
+                        [[[[
+                          const a = entity?.attributes?.['Available Size'];
+                          return '➠ ' + (a ?? '—');
+                        ]]]]
+                      icon: |
+                        [[[[ return 'mdi:database'; ]]]]
+                      state_display: |
+                        [[[[
+                          const used = entity?.attributes?.['Used Size'] ?? '—';
+                          const disks = entity?.attributes?.['Disk Count'] ?? '—';
+                          return `${used} on ${disks} Disks`;
+                        ]]]]
+                      name: |
+                        [[[[
+                          const n = entity?.attributes?.Name ?? entity?.attributes?.Label ?? entity?.name ?? 'POOL';
+                          const lvl = entity?.attributes?.Level ?? entity?.attributes?.Raid ?? '';
+                          const name = String(n).toUpperCase();
+                          const level = String(lvl || '').toUpperCase();
+                          return level ? `${name} • ${level}` : name;
+                        ]]]]
+                      size: 50px
+                      styles:
+                        grid:
+                          - grid-template-areas: "'i n' 'i s' 'i l'"
+                          - grid-template-columns: 50px 1fr
+                          - grid-template-rows: auto
+                        card:
+                          - display: |
+                              [[[[
+                                const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+                                return slug && entity?.entity_id?.startsWith(`sensor.${slug}`) ? 'block' : 'none';
+                              ]]]]
+                          - height: 90px
+                          - overflow: hidden
+                          - border-radius: 12px
+                          - background-color: transparent
+                        img_cell:
+                          - margin-left: 10px
+                        name:
+                          - font-weight: 600
+                          - white-space: nowrap
+                          - overflow: hidden
+                          - text-overflow: ellipsis
+                        state:
+                          - font-size: 0.7em
+                          - opacity: 0.95
+                          - overflow: hidden
+                          - text-overflow: ellipsis
+                        label:
+                          - opacity: 0.85
+                          - margin-top: "-6px"
+                          - font-size: 1em
+                          - white-space: nowrap
+                          - overflow: hidden
+                          - text-overflow: ellipsis
+                        icon:
+                          - color: >
+                              [[[[ return entity?.state === 'Normal' ?
+                              'rgba(0,128,0)' : 'var(--error-color,#f44336)';
+                              ]]]]
+      - type: custom:button-card
+        entity: none
+        show_icon: false
+        show_name: false
+        show_state: false
+        show_label: false
+        tap_action:
+          action: none
+        hold_action:
+          action: none
+        double_tap_action:
+          action: none
+        triggers_update:
+          - select.ugreen_nas_lovelace_device_select
+        grid_options:
+          columns: 12
+        styles:
+          card:
+            - background: transparent
+            - box-shadow: none
+            - border: none
+            - padding: 0
+            - margin: 0
+          grid:
+            - grid-template-areas: "\"volumes\""
+            - grid-template-columns: 1fr
+            - grid-template-rows: 1fr
+          custom_fields:
+            volumes:
+              - display: block
+        custom_fields:
+          volumes:
+            card:
+              type: custom:auto-entities
+              show_empty: true
+              card_param: cards
+              card:
+                type: grid
+                columns: |
+                  [[[
+                    const attrs = states['select.ugreen_nas_lovelace_device_select']?.attributes || {};
+                    const slug = attrs.selected_slug || '';
+                    const requestedCols = Number(attrs.selected_volume_columns || 2);
+
+                    let visibleVolumeCount = 0;
+                    for (const [entityId, st] of Object.entries(states)) {
+                      const kind = st?.attributes?.UGNAS_summary_entity_for;
+                      if (entityId.startsWith(`sensor.${slug}`) && kind === 'Volume') {
+                        visibleVolumeCount += 1;
+                      }
+                    }
+
+                    return Math.max(1, Math.min(requestedCols, visibleVolumeCount || requestedCols));
+                  ]]]
+                square: false
+              sort:
+                method: attribute
+                attribute: volume_index
+              filter:
+                include:
+                  - attributes:
+                      UGNAS_summary_entity_for: Volume
+                    options:
+                      type: custom:button-card
+                      entity: this.entity_id
+                      show_icon: false
+                      show_name: true
+                      show_state: true
+                      show_label: true
+                      tap_action:
+                        action: more-info
+                      name: |
+                        [[[[
+                          return (entity?.attributes?.Label || '—') + ' • ' + (entity?.attributes?.Filesystem || '—');
+                        ]]]]
+                      label: |
+                        [[[[
+                          return '➠ ' + (entity?.attributes?.['Available Size'] ?? '—');
+                        ]]]]
+                      state_display: |
+                        [[[[
                           const attribs = entity?.attributes || {};
                           const pool = attribs.UGNAS_pool_index;
                           const vol = attribs.UGNAS_volume_index;
                           const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
                           const base = `sensor.${slug}_pool_${pool}_volume_${vol}`;
-                          const used  = Number(hass.states[`${base}_used_size_raw`]?.state);
+                          const used = Number(hass.states[`${base}_used_size_raw`]?.state);
                           const total = Number(hass.states[`${base}_total_size_raw`]?.state);
 
                           if (!Number.isFinite(used) || !Number.isFinite(total) || total <= 0) {
-                            return 'transparent';
+                            return `<small>${attribs['Used Size'] ?? '—'} of ${attribs['Total Size'] ?? '—'}</small>`;
                           }
 
                           const percent = Math.round((used * 100) / total);
+                          return `<small>${attribs['Used Size'] ?? '—'} of ${attribs['Total Size'] ?? '—'} (${percent}%)</small>`;
+                        ]]]]
+                      styles:
+                        card:
+                          - display: |
+                              [[[[
+                                const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+                                return slug && entity?.entity_id?.startsWith(`sensor.${slug}`) ? 'block' : 'none';
+                              ]]]]
+                          - height: 90px
+                          - border-radius: 12px
+                          - background-color: transparent
+                          - background-clip: padding-box
+                          - background-image: |
+                              [[[[
+                                const attribs = entity?.attributes || {};
+                                const pool = attribs.UGNAS_pool_index;
+                                const vol = attribs.UGNAS_volume_index;
+                                const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+                                const base = `sensor.${slug}_pool_${pool}_volume_${vol}`;
+                                const used = Number(hass.states[`${base}_used_size_raw`]?.state);
+                                const total = Number(hass.states[`${base}_total_size_raw`]?.state);
 
-                          let rgb = '0,128,0';
-                          if (percent >= 90)      rgb = '178,34,34';
-                          else if (percent >= 75) rgb = '255,165,0';
-                          else if (percent >= 66) rgb = '204,204,0';
+                                if (!Number.isFinite(used) || !Number.isFinite(total) || total <= 0) {
+                                  return 'transparent';
+                                }
 
-                          return `linear-gradient(to right,
-                                   rgba(${rgb},1) 0%,
-                                   rgba(${rgb},1) ${percent}%,
-                                   rgba(${rgb},0) ${percent}%,
-                                   rgba(${rgb},0) 100%)`;
-                        ]]]
-                  name:
-                    - font-size: 1em
-                    - font-weight: 600
-                    - white-space: nowrap
-                    - overflow: hidden
-                    - text-overflow: ellipsis
-                  state:
-                    - font-size: 0.9em
-                    - opacity: 0.8
-                    - white-space: nowrap
-                    - overflow: hidden
-                    - text-overflow: ellipsis
-                  label:
-                    - font-size: 1em
-                    - font-weight: 600
-                    - white-space: nowrap
-                    - overflow: hidden
-                    - text-overflow: ellipsis
+                                const percent = Math.round((used * 100) / total);
+
+                                let rgb = '0,128,0';
+                                if (percent >= 90) rgb = '178,34,34';
+                                else if (percent >= 75) rgb = '255,165,0';
+                                else if (percent >= 66) rgb = '204,204,0';
+
+                                return `linear-gradient(to right,
+                                  rgba(${rgb},1) 0%,
+                                  rgba(${rgb},1) ${percent}%,
+                                  rgba(${rgb},0) ${percent}%,
+                                  rgba(${rgb},0) 100%)`;
+                              ]]]]
+                        name:
+                          - font-size: 1em
+                          - font-weight: 600
+                          - white-space: nowrap
+                          - overflow: hidden
+                          - text-overflow: ellipsis
+                        state:
+                          - font-size: 0.9em
+                          - opacity: 0.8
+                          - white-space: nowrap
+                          - overflow: hidden
+                          - text-overflow: ellipsis
+                        label:
+                          - font-size: 1em
+                          - font-weight: 600
+                          - white-space: nowrap
+                          - overflow: hidden
+                          - text-overflow: ellipsis
       - type: custom:button-card
         entity: none
         card_mod:
