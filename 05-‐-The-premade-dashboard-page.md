@@ -1199,7 +1199,6 @@ sections:
         styles:
           custom_fields:
             ugreen-entities:
-              - height: 55vh
               - max-height: 55vh
               - overflow-y: auto
               - margin: 0
