@@ -307,7 +307,8 @@ sections:
                     height: 3vh !important;
                     padding-top: 0 !important;
                     padding-bottom: 0 !important;
-                    background: transparent !important;
+                    background: #404040; !important;
+                    color: white !important;
                     border: none !important;
                     box-shadow: none !important;
                     outline: none !important;
@@ -400,6 +401,8 @@ sections:
                     style: |
                       ha-card {
                         background: transparent;
+                        color: white;
+                        border-color: #404040;
                         --ha-card-border-radius: 10px;
                       }
                 - type: custom:mini-graph-card
@@ -440,6 +443,8 @@ sections:
                     style: |
                       ha-card {
                         background: transparent;
+                        color: white;
+                        border-color: #404040;
                         --ha-card-border-radius: 10px;
                       }
                 - type: custom:mini-graph-card
@@ -482,6 +487,8 @@ sections:
                     style: |
                       ha-card {
                         background: transparent;
+                        color: white;
+                        border-color: #404040;
                         --ha-card-border-radius: 10px;
                       }
       - type: picture-elements
@@ -647,7 +654,7 @@ sections:
             - justify-self: end
             - text-align: right
             - white-space: nowrap
-            - color: var(--secondary-text-color)
+            - color: lightgrey
             - font-size: 1.5vh
             - line-height: 3
             - padding: 0
@@ -669,7 +676,6 @@ sections:
           grid:
             - grid-template-areas: "\"left right\""
             - grid-template-columns: 1fr 3vh
-            - grid-template-rows: 5vh
         custom_fields:
           left:
             card:
@@ -685,43 +691,23 @@ sections:
                           display: block;
                           border: none !important;
                           box-shadow: none !important;
+                          margin-top: 5px;
+                          margin-left: 10px;
                           --icon-primary-color: white;
+                          --ha-color-form-background: #404040 !important;
                         }
-                        "ha-textfield $": |
-                          md-outlined-text-field,
-                          md-filled-text-field,
-                          .mdc-text-field,
-                          .mdc-text-field--outlined,
-                          .mdc-text-field--filled {
-                            border: none !important;
-                            box-shadow: none !important;
-                            outline: none !important;
-
-                            --ha-input-border-width: 0px !important;
-                            --ha-input-border-color: transparent !important;
-                            --ha-input-fill-color: rgba(255, 255, 255, 0.06) !important;
-                            --md-filled-text-field-container-color: rgba(255, 255, 255, 0.06) !important;
-                          }
               card_mod:
                 style: |
                   ha-card {
                     background: transparent;
                     border-style: none;
-                    max-height: 5vh !important;
+                    border-radius: 0px !important;
                     overflow: hidden;
+                    width: 10vw;
                   }
                   #states {
-                    padding: 0;
-                    margin: 0;
-                  }
-                  hui-text-entity-row {
-                    display: flex;
-                    align-items: center;
-                    height: 3vh;
-                  }
-                  input {
-                    color: white !important;
-                    font-size: 2vh !important;
+                    padding: 0px;
+                    margin: -10px;
                   }
           right:
             card:
@@ -846,6 +832,7 @@ sections:
                                 return slug && entity?.entity_id?.startsWith(`sensor.${slug}`) ? 'block' : 'none';
                               ]]]]
                           - background-color: transparent
+                          - border-color: "#404040"
                           - border-radius: 12px
                           - padding: 8px
                           - height: 90px
@@ -855,9 +842,11 @@ sections:
                               128, 0)' : 'var(--error-color, #f44336)'; ]]]]
                         name:
                           - font-weight: 600
+                          - color: white
                         state:
                           - font-size: 0.7em
                           - opacity: 0.9
+                          - color: white
                   - attributes:
                       UGNAS_summary_entity_for: Cache Disk
                     options:
@@ -1012,6 +1001,8 @@ sections:
                           - overflow: hidden
                           - border-radius: 12px
                           - background-color: transparent
+                          - border-color: "#404040"
+                          - color: white;
                         img_cell:
                           - margin-left: 10px
                         name:
@@ -1143,6 +1134,8 @@ sections:
                           - border-radius: 12px
                           - background-color: transparent
                           - background-clip: padding-box
+                          - border-color: "#404040"
+                          - color: white;
                           - background-image: |
                               [[[[
                                 const attribs = entity?.attributes || {};
