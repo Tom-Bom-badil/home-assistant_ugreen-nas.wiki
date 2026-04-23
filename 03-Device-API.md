@@ -1,10 +1,8 @@
 <br/>This guide describes how to query the API of a device, and what the typical responses look like.
 
+<br/>
 
-## Authentication
-
-
-### How to get your token
+## Authentication - How to get your token
 
 To obtain a valid token from your NAS:
 
@@ -22,6 +20,7 @@ To obtain a valid token from your NAS:
 
 > _**Update**: Since **firmware 1.3 (06/2025)**, `static_token` no longer works. Always use `api_token`._
 
+<br/>
 
 ## Valid Endpoints and how to query them
 
