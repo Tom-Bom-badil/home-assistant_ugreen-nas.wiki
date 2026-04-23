@@ -2,19 +2,33 @@
 
 ## [Home](./Home)
 * [What is this project?](./Home#-what-is-this-project)
-...
-* [How you can help?](./Home#-how-you-can-help)
-<br/>
-
-
+* [What can I find here?](./Home#-what-youll-find-here)
+* [How can I help?](./Home#-how-you-can-help)
+* [Thanks for contributing!](./Home#-thanks-for-contributing)
 
 ## [How this works](./02-How-this-works)
-* [Got it](./02-How-this-works#-ok-got-it-and-then)
-* [Got it 2](./02-How-this-works#ok-got-it-and-then)
-
-
+* [Overview](./02-How-this-works#-the-main-components)
+* [What? T-O-K-E-N???](./02-How-this-works#-what-t-o-k-e-n)
+* [Got it, what's next?](./02-How-this-works#-ok-got-it-and-then)
 
 ## [The device API](./03-Device-API)
+* [How to obtain your token](./03-Device-API#authentication---how-to-get-your-token)
+* [The API endpoints](./03-Device-API#valid-endpoints-and-how-to-query-them)
+  * [System information](./03-Device-API#1-system-information)
+  * [System status](./03-Device-API#2-system-status)
+  * [Device monitoring](./03-Device-API#3-device-monitoring)
+  * [Temperature monitoring](./03-Device-API#4-temperature-monitoring)
+  * [Storage pools](./03-Device-API#5-storage-pools)
+  * [Disk list](./03-Device-API#6-disk-list)
+  * [Share your responses!](./03-Device-API#share-your-responses)
+
+
+
+
+2-system-status
+
+
+
 ## [Installation](./04-Installation-of-the-integration)
 ## [The example dashboard](./05-The-premade-dashboard-page)
 ## [Fine-tuning the dashboard](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one))
