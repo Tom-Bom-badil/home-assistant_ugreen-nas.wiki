@@ -4,7 +4,7 @@ UGOS has a built-in API that is utilized by e.g. the UGreen Mobile App and the U
 
 Every API request is only possible with a valid token, which the integration gathers and decrypts upon startup. During runtime, the token is automatically renewed as needed.
 
-<img width=100% alt="image1" src="https://github.com/user-attachments/assets/ee998f1b-9c8d-4d52-a1fa-b005c61da5a6" />
+<img width=90% alt="image1" src="images/02/schematic.png" />
 
 ## 📝 What? T-o-k-e-n?
 
@@ -14,7 +14,7 @@ Most API tokens are only valid for a limited period. Once expired, a new login i
 
 ## 🚀 Ok, got it. And then?
 
-After the integration has received a valid token, it can read data from the NAS by using a set of dedicated 'commands' (see [here](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/04-%E2%80%90-Device-API)).
+After the integration has received a valid token, it can read data from the NAS by using a set of dedicated 'commands' (see [here](./03-‐-Device-API.md)).
 
 Example command:
 `GET /ugreen/v1/sysinfo/machine/common?token=ABCDEF1234567890FEDCBA`
