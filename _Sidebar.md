@@ -1,12 +1,19 @@
 
 
 ## [Home](./Home)
+* [What is this project?](./Home#-what-is-this-project)
+...
+* [How you can help?](./Home##-how-you-can-help)
+<br/>
+
+
+
 ## [How this works](./02-How-this-works)
 ## [The device API](./03-Device-API)
 ## [Installation](./04-Installation-of-the-integration)
 ## [The example dashboard](./05-The-premade-dashboard-page)
 ## [Fine-tuning the dashboard](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one))
-## :fire: [Release notes](./Release-notes:-Beta--v2026.03.1.md)
+## :fire: [Release notes](./Release-notes:-Beta--v2026.03.1)
 
 <br/>
 
