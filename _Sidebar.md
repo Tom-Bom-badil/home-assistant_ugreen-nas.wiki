@@ -3,12 +3,17 @@
 ## [Home](./Home)
 * [What is this project?](./Home#-what-is-this-project)
 ...
-* [How you can help?](./Home##-how-you-can-help)
+* [How you can help?](./Home#-how-you-can-help)
 <br/>
 
 
 
 ## [How this works](./02-How-this-works)
+* [Got it](./02-How-this-works#-ok-got-it-and-then)
+* [Got it 2](./02-How-this-works#ok-got-it-and-then)
+
+
+
 ## [The device API](./03-Device-API)
 ## [Installation](./04-Installation-of-the-integration)
 ## [The example dashboard](./05-The-premade-dashboard-page)
