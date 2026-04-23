@@ -1,12 +1,16 @@
 
 
-* [Home](./Home)
-* [How this works](./02-How-this-works)
-
-
-## :fire: [Update: Weitere Anleitungen](https://github.com/Tom-Bom-badil/samson_trovis_557x/wiki/Nachtrag:-Weitere-von-mir-getestete-Adapter)
+## [Home](./Home)
+## [How this works](./02-How-this-works)
+## [The device API](./03-Device-API)
+## [Installation](./04-Installation-of-the-integration)
+## [The example dashboard](./05-The-premade-dashboard-page)
+## [Fine-tuning the dashboard](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one))
+## :fire: [Release notes](./Release-notes:-Beta--v2026.03.1.md)
 
 <br/>
+
+# [Revision in progress - ignore the below]
 
 ## Anhang: Info-Sammlung
 
