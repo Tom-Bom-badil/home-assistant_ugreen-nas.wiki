@@ -18,7 +18,7 @@
 
 **Automatic:**
 
-The integration is available on HACS as a default repository:
+The integration is available on HACS as a default repository - just click this button:
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=tom-bom-badil&repository=home-assistant_ugreen-nas&category=Integration)
 
@@ -38,6 +38,8 @@ The integration is available on HACS as a default repository:
 
 **Automatic:**
 
+Just click this button:
+
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ugreen)
 
 **Manual:**
@@ -46,6 +48,7 @@ The integration is available on HACS as a default repository:
 2. Search for **UGREEN NAS** and confirm.
 
 **Adopt the NAS (for both, automatic and manual installation):**
+
 1. Your NAS should be auto-detected by the integration's autodiscovery - just add it.
 2. Configuration:
    - NAS IP (same as shown in browser for UGOS web GUI)
