@@ -1,46 +1,45 @@
+<br/>This guide describes how to query the API of a device, and what the typical responses look like.
 
-# Device API
-
-This guide describes how to query the API of a device, which endpoints are required, and what the typical responses look like.
-
----
 
 ## Authentication
 
-**Every API call must include a valid token!**
 
 ### How to get your token
 
-Request a token with:  
-```
-GET http://{nas_ip}:4115/token?username={username}&password={password}
-```
+To obtain a valid token from your NAS:
 
-**Example response:**
-```json
-{
-  "code": 200,
-  "msg": "success",
-  "data": {
-    "token": "YOUR_TOKEN"
-  }
-}
-```
+- Open the NAS Web UI in your browser and log in.
+- Press `F12` to open Developer Tools.
+- Use `Ctrl + F` to search for `static_token` or `api_token`.
+<p align="center"><img src="images/02/manual_token_retrieval.png" width="75%"/></p>
 
-✅ **Important:** Add `&token={token}` to every URL!
+- Double-click the token, copy / paste it sowewhere (e.g. an editor).
+- ✅ **Important:** Add `&token={token}` to every URL below. **Every API call must include a valid token!**
 
----
+<br/>
 
-## Required Endpoints
+
+
+> _**Update**: Since **firmware 1.3 (06/2025)**, `static_token` no longer works. Always use `api_token`._
+
+
+## Valid Endpoints and how to query them
 
 Call these endpoints to get full system information:  
 
----
 
 ### 1. System Information  
+
+By using a `get` request:
 ```
-GET /ugreen/v1/sysinfo/machine/common?token={token}
+GET /ugreen/v1/sysinfo/machine/common?token=your_token
 ```
+
+Or alternatively in a browser:
+```
+http://192.168.178.9:9999/ugreen/v1/sysinfo/machine/common?token=your_token
+```
+
 
 **Example response (shortened):**
 ```json
@@ -64,11 +63,11 @@ GET /ugreen/v1/sysinfo/machine/common?token={token}
 }
 ```
 
----
 
-### 2. System Status Component  
+
+### 2. System Status
 ```
-GET /ugreen/v1/desktop/components/data?id=desktop.component.SystemStatus&token={token}
+GET /ugreen/v1/desktop/components/data?id=desktop.component.SystemStatus&token=your_token
 ```
 
 **Example response (shortened):**
@@ -86,11 +85,10 @@ GET /ugreen/v1/desktop/components/data?id=desktop.component.SystemStatus&token={
 }
 ```
 
----
 
 ### 3. Device Monitoring  
 ```
-GET /ugreen/v1/desktop/components/data?id=desktop.component.DeviceMonitoring&token={token}
+GET /ugreen/v1/desktop/components/data?id=desktop.component.DeviceMonitoring&token=your_token
 ```
 
 **Example response (shortened):**
@@ -106,11 +104,10 @@ GET /ugreen/v1/desktop/components/data?id=desktop.component.DeviceMonitoring&tok
 }
 ```
 
----
 
 ### 4. Temperature Monitoring  
 ```
-GET /ugreen/v1/desktop/components/data?id=desktop.component.TemperatureMonitoring&token={token}
+GET /ugreen/v1/desktop/components/data?id=desktop.component.TemperatureMonitoring&token=your_token
 ```
 
 **Example response (shortened):**
@@ -131,11 +128,10 @@ GET /ugreen/v1/desktop/components/data?id=desktop.component.TemperatureMonitorin
 }
 ```
 
----
 
 ### 5. Storage Pools  
 ```
-GET /ugreen/v1/storage/pool/list?token={token}
+GET /ugreen/v1/storage/pool/list?token=your_token
 ```
 
 **Example response (shortened):**
@@ -161,11 +157,10 @@ GET /ugreen/v1/storage/pool/list?token={token}
 }
 ```
 
----
 
 ### 6. Disk List  
 ```
-GET /ugreen/v2/storage/disk/list?token={token}
+GET /ugreen/v2/storage/disk/list?token=your_token
 ```
 
 **Example response (shortened):**
@@ -186,15 +181,15 @@ GET /ugreen/v2/storage/disk/list?token={token}
 }
 ```
 
----
+
 
 ## Important Notes
 
-- 🔑 All API requests require the **token** as a parameter.
-- ⏳ The token is valid for a limited time — generate a new one if needed.
+- 🔑 All API requests require **token=your_token** at the end.
+- ⏳ The token is valid for a limited time - generate a new one if needed.
 - 🔒 Keep sensitive data like serial numbers and MAC addresses private.
 
----
+
 
 ## Share your responses!
 

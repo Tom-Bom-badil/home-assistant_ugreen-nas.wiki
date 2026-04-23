@@ -14,7 +14,7 @@ Most API tokens are only valid for a limited period. Once expired, a new login i
 
 ## 🚀 Ok, got it. And then?
 
-After the integration has received a valid token, it can read data from the NAS by using a set of dedicated 'commands' (see [here](./03-Device-API) in the API description).
+After the integration has received a valid token, it can read data from the NAS by using a set of dedicated commands (see [here](./03-Device-API) in the API description).
 
 Example command:
 `GET /ugreen/v1/sysinfo/machine/common?token=ABCDEF1234567890FEDCBA`
@@ -24,30 +24,4 @@ The NAS will answer the request with a so-called _JSON_ string of keys and corre
 {"code":200,"msg":"success","data":{"common":{"nas_name":"NAS","nas_owner":"-","model":"DXP4800 Plus","serial":"▨▨▨▨▨▨▨","color":"gray","mac":["▨▨▨▨▨▨"],"system_version":"1.5.0.2628","run_time":2763634,"last_turn_on_time":"2025-06-05 20:51:06","last_turn_on_timestamp":1749149466,"repair_start_time":0,"repair_end_time":0},"hardware":{"cpu":[{"model":"Intel(R) Pentium(R) Gold 8505","ghz":4400,"core":5,"thread":6,"temperature":50}],"mem":[{"manufacturer":"Micron Technology","model":"CT32G48C40S5.M16A1","size":34359738368,"mhz":"4800 MHz"},{"manufacturer":"Micron Technology","model":"CT32G48C40S5.M16A1","size":34359738368,"mhz":"4800 MHz"}],"net":[{"model":"bridge0","ip":"192.168.178.9","mac":"deleted","speed":1000,"duplex":"","mtu":1500,"mask":"255.255.255.0"}],"ups":[{"model":"1","vendor":"noname","power_free""}],"usb":[{"model":"WDC WD50NDZW-11BCSS1","vendor":"Western Digital Technologies, Inc.","device_type":0}],"gpu":null}},"time":0.495011955}
 ```
 
-You can even test this yourself in any browser. Obtain a token (see below) and just use your NAS IP, port, request type, and token in a majual request:
-```
-http://IP:Port/request_type?token=ABCDEF1234567890FEDCBA
-```
-
-Example:
-```
-http://192.168.178.9:9999/ugreen/v1/sysinfo/machine/common?token=ABCDEF1234567890FEDCBA
-```
-<details>
-<summary>I want to try it - show me how to obtain a token</summary>
-  <br/>
-
-- Open the NAS Web UI in your browser and log in.
-- Press `F12` to open Developer Tools.
-- Use `Ctrl + F` to search for `static_token` or `api_token`.
-
-<p align="center">
-  <img src="images/02/manual_token_retrieval.png" width="600"/>
-</p>
-
-- Just double-click the token, copy, and paste it sowewhere (e.g. an editor).
-
-> **Important / Update**:  
-> Since **firmware 1.3 (06/2025)**, `static_token` no longer works. Always use `api_token`.
-
-</details>
+You can even check this out yourself yourself in any browser - see [here](./03-Device-API).
