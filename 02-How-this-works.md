@@ -14,7 +14,7 @@ Most API tokens are only valid for a limited period. Once expired, a new login i
 
 ## 🚀 Ok, got it. And then?
 
-After the integration has received a valid token, it can read data from the NAS by using a set of dedicated 'commands' (see [here](./03-Device-API.md)). [here](./03-Device-API)
+After the integration has received a valid token, it can read data from the NAS by using a set of dedicated 'commands' (see [here](./03-Device-API)).
 
 Example command:
 `GET /ugreen/v1/sysinfo/machine/common?token=ABCDEF1234567890FEDCBA`
