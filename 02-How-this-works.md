@@ -4,7 +4,7 @@ UGOS has a built-in API that is utilized by e.g. the UGreen Mobile App and the U
 
 Every API request is only possible with a valid token, which the integration gathers and decrypts upon startup. During runtime, the token is automatically renewed as needed.
 
-<img width=90% alt="image1" src="images/02/schematic.png" />
+<p align="center"><img width=90% alt="image1" src="images/02/schematic.png" /></p>
 
 ## 📝 What? T-o-k-e-n?
 

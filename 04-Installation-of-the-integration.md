@@ -1,6 +1,6 @@
 ## 📌 Background & Limitations
 
-- The UGreen API is currently undocumented to the public, so not all possibilities might be covered yet. However, the list of entities is growing release by release.
+- **The UGreen API is currently undocumented to the public**, so not all possibilities might be covered yet. However, the list of entities is growing release by release.
 - **All data stays entirely within your local network.** This integration is made just for you and doesn't serve any external sites.
 
 ---
@@ -8,8 +8,8 @@
 ## 🎈 Before you begin
 
 - **Dedicated admin user:** It is not required, but highly recommended to create a dedicated NAS admin user for this. Give it an long password (like 12...15 characters) that noone would ever be able to guess or brute-force. That way you don't interfere with any potentially incompatible user settings that UGOS updates might introduce in the future.
-- **Password policy (important!):** Based on [this discussion](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions/96#discussioncomment-14259316) (backed by a support ticket issued to and answered by UGreen), UGOS truncates passwords that contain certain special characters (e.g., `§` - likely others, too). If you’re getting 'Connection refused' or 'Unauthorized' errors, please check that the admin user's password doesn’t include such special characters.
 - **2-Factor-Authentication (also Important!):** Make sure your dedicated admin user has set 2-factor authentication (2FA) to _**OFF**_ (!!!). Activated 2FA is the main source of support requests here. Unless you want to confirm every 5s a new login to your NAS (this is the normal polling interval), 2FA is pointless for an integration that regularly polls from the UGOS API.
+- **Password policy (important!):** Based on [this discussion](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions/96#discussioncomment-14259316) (backed by a support ticket issued to and answered by UGreen), UGOS truncates passwords that contain certain special characters (e.g., `§` - likely others, too). If you’re getting 'Connection refused' or 'Unauthorized' errors, please check that the admin user's password doesn’t include such special characters.
 - **http to https redirect setting:** For the installation, this NAS setting should NOT be enabled. Just configure plain use of https when installing the integration.
 
 ---
@@ -44,14 +44,16 @@ The integration is available on HACS as a default repository:
 
 1. In Home Assistant, go to **Settings → Devices & Services → Add Integration**.
 2. Search for **UGREEN NAS** and confirm.
-3. Your NAS should be auto-detected by the integration's autodiscovery - just add it.
-3. Configuration:
+
+**Adopt the NAS (for both, automatic and manual installation):**
+1. Your NAS should be auto-detected by the integration's autodiscovery - just add it.
+2. Configuration:
    - NAS IP (same as shown in browser for UGOS web GUI)
    - API port (default: `9999` - same as shown in browser for UGOS web GUI)
    - Admin username & password (make sure 2FA is disabled for this user)
    - Optional: Individual NAS name / entities prefix (useful for Multi-NAS environments)
    - Optional: Enable HTTPS if needed (depends on the port you are using)<br/><img width=50% alt="image" src="images/04/nas_settings.png" /><br/>
-5. Click **Submit** – done! ✅
+3. Click **Submit** – done! ✅
 
 ---
 
