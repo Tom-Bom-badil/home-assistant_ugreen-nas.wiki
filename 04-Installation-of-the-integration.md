@@ -50,7 +50,7 @@ The integration is available on HACS as a default repository:
    - API port (default: `9999` - same as shown in browser for UGOS web GUI)
    - Admin username & password (make sure 2FA is disabled for this user)
    - Optional: Individual NAS name / entities prefix (useful for Multi-NAS environments)
-   - Optional: Enable HTTPS if needed (depends on the port you are using)<br/><img width=50% alt="image" src="https://github.com/user-attachments/assets/150e327d-03d3-4a50-aaf0-405af66d3fc6" /><br/>
+   - Optional: Enable HTTPS if needed (depends on the port you are using)<br/><img width=50% alt="image" src="images/04/nas_settings.png" /><br/>
 5. Click **Submit** – done! ✅
 
 ---
