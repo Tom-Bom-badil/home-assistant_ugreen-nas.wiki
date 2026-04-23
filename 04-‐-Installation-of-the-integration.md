@@ -44,18 +44,20 @@ The integration is available on HACS as a default repository:
 
 1. In Home Assistant, go to **Settings → Devices & Services → Add Integration**.
 2. Search for **UGREEN NAS** and confirm.
-3. Configuration: Enter your connection details:  
+3. Your NAS should be auto-detected by the integration's autodiscovery - just add it.
+3. Configuration:
    - NAS IP (same as shown in browser for UGOS web GUI)
    - API port (default: `9999` - same as shown in browser for UGOS web GUI)
    - Admin username & password (make sure 2FA is disabled for this user)
-   - Optional: Enable HTTPS if needed (depends on the port you are using)
-4. Click **Submit** – done! ✅
+   - Optional: Individual NAS name / entities prefix (useful for Multi-NAS environments)
+   - Optional: Enable HTTPS if needed (depends on the port you are using)<br/><img width=50% alt="image" src="https://github.com/user-attachments/assets/150e327d-03d3-4a50-aaf0-405af66d3fc6" /><br/>
+5. Click **Submit** – done! ✅
 
 ---
 
 ## 🐳 Optional step 3: Set up your dashboard
 
-You can either make your own dashboard by using any of the provided entities, add an entire device group like `Disk 1` or `Pool 1` from the UGreen summary page of HA's 'Devices' section, or use copy / paste to go for the example dashboard that we have prepared for you. The step-by-step instructions for the latter can be found [here](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/Example-Dashboard-Page) on the Project Wiki.
+You can either make your own dashboard by using any of the provided entities, add an entire device group like `Disk 1` or `Pool 1` from the UGreen summary page of HA's 'Devices' section, or use copy / paste to go for the example dashboard that we have prepared for you. The step-by-step instructions for the latter can be found [here](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/05-%E2%80%90-The-premade-dashboard-page).
 
 ---
 
