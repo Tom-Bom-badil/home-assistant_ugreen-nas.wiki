@@ -9,7 +9,7 @@ To obtain a valid token from your NAS:
 - Open the NAS Web UI in your browser and log in.
 - Press `F12` to open Developer Tools.
 - Use `Ctrl + F` to search for `static_token` or `api_token`.
-<p align="center"><img src="images/02/manual_token_retrieval.png" width="75%"/></p>
+<p align="center"><img src="images/03/manual_token_retrieval.png" width="75%"/></p>
 
 - Double-click the token, copy / paste it sowewhere (e.g. an editor).
 - ✅ **Important:** Add `&token={token}` to every URL below. **Every API call must include a valid token!**
