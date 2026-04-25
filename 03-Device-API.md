@@ -1,4 +1,4 @@
-<br/>This guide describes how to query the API of a device, and what the typical responses look like.
+<br/>This guide describes how to query the built-in UGS API, and the typical responses of the NAS.
 
 <br/>
 
@@ -102,7 +102,7 @@ GET /ugreen/v1/desktop/components/data?id=desktop.component.DeviceMonitoring&tok
 ```
 
 
-### 4. Temperature Monitoring  
+### 📌 Temperature Monitoring  
 ```
 GET /ugreen/v1/desktop/components/data?id=desktop.component.TemperatureMonitoring&token=your_token
 ```
