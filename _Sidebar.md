@@ -1,8 +1,20 @@
 ## [Home](./Home)
-* [What is this project?](./Home#-what-is-this-project)
-* [What can I find here?](./Home#-what-youll-find-here)
-* [How can I help?](./Home#-how-you-can-help)
-* [Thanks for contributing!](./Home#-thanks-for-contributing)
+
+## [Installation](./04-Installation-of-the-integration)
+* [Before you start](./04-Installation-of-the-integration#-before-you-begin-please-read)
+* [Adding the Integration to HA](./04-Installation-of-the-integration#-step-1-add-the-integration-to-home-assistant)
+* [Adopting your NAS(es)](./04-Installation-of-the-integration#-step-2-add-your-nas-to-home-assistant)
+* [Optional: The example dashboard](./04-Installation-of-the-integration#-optional-step-3-set-up-your-dashboard)
+* [Troubleshooting](./04-Installation-of-the-integration#%EF%B8%8F-troubleshooting)
+
+## [The example dashboard](./05-The-premade-dashboard-page)
+* [Preparations](./05-The-premade-dashboard-page#-preparations)
+* [The button-card template](./05-The-premade-dashboard-page#-installation-step-1-the-button-card-template)
+* [The dashboard view](./05-The-premade-dashboard-page#-installation-step-2-the-dashboard-page)
+* [Option: Fine-tuning](./05-The-premade-dashboard-page#-optional-step-3-fine-tuning-the-dashboard)
+* [Future Roadmap](./05-The-premade-dashboard-page#-roadmap--future-improvements)
+
+## [Fine-tuning the dashboard](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one))
 
 ## [How this works](./02-How-this-works)
 * [Overview](./02-How-this-works#-the-main-components)
@@ -20,21 +32,6 @@
   * [Disk list](./03-Device-API#6-disk-list)
 * [Share your responses!](./03-Device-API#share-your-responses)
 
-## [Installation](./04-Installation-of-the-integration)
-* [Background & Limitations](./04-Installation-of-the-integration#-background--limitations)
-* [Before you start](./04-Installation-of-the-integration#-before-you-begin)
-* [Adding the Integration to HA](./04-Installation-of-the-integration#-step-1-add-the-integration-to-home-assistant)
-* [Adopting your NAS(es)](./04-Installation-of-the-integration#-step-2-add-your-nas-to-home-assistant)
-* [Optional: The example dashboard](./04-Installation-of-the-integration#-optional-step-3-set-up-your-dashboard)
-* [Troubleshooting](./04-Installation-of-the-integration#%EF%B8%8F-troubleshooting)
 
-## [The example dashboard](./05-The-premade-dashboard-page)
-* [Preparations](./05-The-premade-dashboard-page#-preparations)
-* [The button-card template](./05-The-premade-dashboard-page#-installation-step-1-the-button-card-template)
-* [The dashboard view](./05-The-premade-dashboard-page#-installation-step-2-the-dashboard-page)
-* [Option: Fine-tuning](./05-The-premade-dashboard-page#-optional-step-3-fine-tuning-the-dashboard)
-* [Future Roadmap](./05-The-premade-dashboard-page#-roadmap--future-improvements)
-
-## [Fine-tuning your dashboard](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one))
 
 ## :fire: [Release notes](./Release-notes:-Beta--v2026.03.1)
