@@ -65,7 +65,13 @@ Just click this button:
 
 ## 🛠️ Optional step 3: Copy / pasting the example dashboard
 
-You can either make your own dashboard by using any of the provided entities, add an entire device group like `Disk 1` or `Pool 1` from the UGreen summary page of HA's 'Devices' section, or use copy / paste to go for the pre-made dashboard that we have prepared for you. The step-by-step instructions for the latter can be found [here](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/05-%E2%80%90-The-premade-dashboard-page).
+Once you have everthing up and running, you can now proceed with
+
+- creating your own dashboard by using the entities provided by the integration,
+- or auto-adding entire device groups like `Disk 1` or `Pool 1` from the UGreen summary page of HA's 'Devices' section,
+- or use copy / paste to go for the pre-made dashboard that we have prepared for you. 
+
+The step-by-step instructions for the latter can be found [here](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/05-%E2%80%90-The-premade-dashboard-page).
 
 <br/>
 
