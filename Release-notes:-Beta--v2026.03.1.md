@@ -47,4 +47,4 @@ The default dashboard is made for my DXP4800+. This will of course not fit all c
 
 Side note: I have designed the dashboard in a way that every element is a separate card. So it is easy to move, edit, delete or copy any card to suit your own ideas. [x]
 
-📚📌✅✔️🗣️❤️💯🐳🎈📝🛠️👉👈
+📚📌✅✔️🗣️❤️💯🐳🎈📝🛠️👉👈📃🪪
