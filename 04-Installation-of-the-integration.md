@@ -8,7 +8,9 @@
 
 <br/>
 
-This is a list of the major pitfalls during installation. If you are running into trouble during the basic installation steps, please make sure to read this before creating a post in the discussions. This will help us by to avoiding duplicate (and  therefore unnecessary) support questions:
+This is a list of suggested todo's and settings, based on the typical pitfalls during installation that integration users came across.
+
+If you are running into trouble during the basic installation steps, please make sure to read this before creating a post on the discussions. This will also help us by avoiding duplicate (and therefore unnecessary) support questions:
 
 - ✔️ **Create a dedicated admin user:** It is not required, but highly recommended to create a dedicated NAS admin user for this. Give it an long password (like 12...15 characters) that noone would ever be able to guess or brute-force. That way you don't interfere with any potentially incompatible user settings that UGOS updates might introduce in the future.
 - ✔️ **Switch off 2-Factor-Authentication for that admin:** Make sure your dedicated admin user has set 2-factor authentication (2FA) to _**OFF**_ (!!!). Activated 2FA is the main source of support requests here. Unless you want to confirm every 5s a new login to your NAS (this is the normal polling interval), 2FA is pointless for an integration that regularly polls from the UGOS API.
@@ -65,7 +67,7 @@ Just click this button:
 
 ## 🛠️ Optional step 3: Copy / pasting the example dashboard
 
-Once you have everthing up and running, you can now proceed with
+Once you have everything up and running, you can now proceed with
 
 - creating your own dashboard by using the entities provided by the integration,
 - or auto-adding entire device groups like `Disk 1` or `Pool 1` from the UGreen summary page of HA's 'Devices' section,
