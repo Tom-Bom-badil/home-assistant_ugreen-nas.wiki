@@ -31,7 +31,3 @@
   * [Storage pools](./03-Device-API#5-storage-pools)
   * [Disk list](./03-Device-API#6-disk-list)
 * [Share your API responses!](./03-Device-API#share-your-responses)
-
-
-
-## :fire: [Release notes](./Release-notes:-Beta--v2026.03.1)

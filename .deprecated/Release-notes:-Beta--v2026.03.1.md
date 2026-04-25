@@ -1,3 +1,6 @@
+## :fire: [Release notes](./Release-notes:-Beta--v2026.03.1)
+
+
 # 👉 [BETA VERSION ONLY] Installation & reverting back to the latest release
 
 Note: For those who experimented with the integration before and have more than one NAS adopted: please remove all NAS devices before proceeding. Single-NAS configurations _should_ be converted automatically during the update process, but if you want to be on the safe side, remove that one as well.
