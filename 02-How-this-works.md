@@ -1,4 +1,4 @@
-## 📚 The main components
+## 📝 The main components
 
 UGOS has a built-in API that is utilized by e.g. the UGreen Mobile App and the UGOS Web GUI. After receiving a valid end point request through http, the API will respond with the data of that endpoint. The integration will then process and forward those data to pre-defined entities in HA.
 
@@ -12,7 +12,7 @@ A token is a commonly used _digital key_ for accessing a web service. It tells t
 
 Most API tokens are only valid for a limited period. Once expired, a new login is required to obtain a fresh token. Based on current observations, tokens on Ugreen NAS devices appear to remain valid for up to one year _(unverified)_.
 
-## 🚀 Ok, got it. And then?
+## 📝 Ok, got it. And then?
 
 After the integration has received a valid token, it can read data from the NAS by using a set of dedicated commands (see [here](./03-Device-API) in the API description).
 

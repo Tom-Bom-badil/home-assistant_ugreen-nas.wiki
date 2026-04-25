@@ -2,7 +2,9 @@
 
 <br/>
 
-## Authentication - How to get your token
+## 📝 Authentication - How to get your token
+
+❗ **Important:** Add `&token={token}` to every URL below. **Every API call must include a valid token!** ❗
 
 To obtain a valid token from your NAS:
 
@@ -10,7 +12,6 @@ To obtain a valid token from your NAS:
 - Press `F12` to open Developer Tools.
 - Use `Ctrl + F` to search for `static_token` or `api_token`.<br/><img src="images/03/manual_token_retrieval.png" width="75%"/>
 - Double-click the token, copy / paste it sowewhere (e.g. an editor).
-- ✅ **Important:** Add `&token={token}` to every URL below. **Every API call must include a valid token!**
 
 <br/>
 
@@ -18,19 +19,19 @@ To obtain a valid token from your NAS:
 
 <br/>
 
-## Valid Endpoints and how to query them
+## 📝 Valid Endpoints and how to query them
 
 Call these endpoints to get full system information:  
 
 
-### 1. System Information  
+### 📌 System Information  
 
 By using a `get` request:
 ```
 GET /ugreen/v1/sysinfo/machine/common?token=your_token
 ```
 
-Or alternatively in a browser:
+Or alternatively in your browser:
 ```
 http://192.168.178.9:9999/ugreen/v1/sysinfo/machine/common?token=your_token
 ```
@@ -58,9 +59,9 @@ http://192.168.178.9:9999/ugreen/v1/sysinfo/machine/common?token=your_token
 }
 ```
 
+<br/>
 
-
-### 2. System Status
+### 📌 System Status
 ```
 GET /ugreen/v1/desktop/components/data?id=desktop.component.SystemStatus&token=your_token
 ```
@@ -80,8 +81,9 @@ GET /ugreen/v1/desktop/components/data?id=desktop.component.SystemStatus&token=y
 }
 ```
 
+<br/>
 
-### 3. Device Monitoring  
+### 📌 Device Monitoring  
 ```
 GET /ugreen/v1/desktop/components/data?id=desktop.component.DeviceMonitoring&token=your_token
 ```
@@ -123,8 +125,9 @@ GET /ugreen/v1/desktop/components/data?id=desktop.component.TemperatureMonitorin
 }
 ```
 
+<br/>
 
-### 5. Storage Pools  
+### 📌 Storage Pools  
 ```
 GET /ugreen/v1/storage/pool/list?token=your_token
 ```
@@ -152,8 +155,10 @@ GET /ugreen/v1/storage/pool/list?token=your_token
 }
 ```
 
+<br/>
 
-### 6. Disk List  
+
+### 📌 Disks
 ```
 GET /ugreen/v2/storage/disk/list?token=your_token
 ```
@@ -176,19 +181,17 @@ GET /ugreen/v2/storage/disk/list?token=your_token
 }
 ```
 
+<br/>
 
+## 📝 Important Notes
 
-## Important Notes
+- All API requests require **token=your_token** at the end.
+- The token is valid for a limited time - generate a new one if needed.
+- Keep sensitive data like serial numbers and MAC addresses private.
 
-- 🔑 All API requests require **token=your_token** at the end.
-- ⏳ The token is valid for a limited time - generate a new one if needed.
-- 🔒 Keep sensitive data like serial numbers and MAC addresses private.
+<br/>
 
+## 🗣️ Share your responses!
 
-
-## Share your responses!
-
-📌 **If you have responses that are not yet shared, please post them here:**  
-👉 [GitHub Discussion #43](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions/43)
-
-This helps with development and integration.
+**If you come across different API endpoints, please post them here:**  👉 [GitHub Discussion #43](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions/43)<br/>
+This helps with the development and imrpvement of this integration.
