@@ -4,7 +4,7 @@
 
 # 📚 Home Assistant Ugreen NAS Integration Wiki 📚
 
-Welcome to the **Home Assistant Ugreen NAS Integration** wiki! This project aims to make your Ugreen NAS fully usable and monitorable within Home Assistant. On this Wiki you’ll find all related background information, guides, and community templates to help you get started.<br/><br/>
+Welcome to the **Home Assistant Ugreen NAS Integration** Wiki! This project aims to make your Ugreen NAS fully usable and monitorable within Home Assistant. On this Wiki you’ll find all related background information, guides, and community templates to help you get started.<br/><br/>
 
 
 ## 👉 Your contributions are welcome! 👈

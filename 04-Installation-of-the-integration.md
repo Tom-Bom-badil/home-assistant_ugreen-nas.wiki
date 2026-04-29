@@ -1,21 +1,19 @@
 
 ## 📝 Before you begin (please read)
 
+Good to know:
+
+> - **All data stays strictly inside your local network.** The integration only communicates with your NAS and does not use any external services.
+> - **The UGreen API is not publicly documented.** Not all features are covered yet, but the list of entities grows with each release. If an important value / entity / feature is missing, please open a discussion - ideally including the endpoint and an example response, if available.
+
 <br/>
 
-> - **All data stay entirely within your local network.** This integration is made just for you and doesn't serve any external sites.
-> - **The UGreen API is currently undocumented to the public**, so not all possibilities are covered yet. The list of entities is growing release by release, and we still have a long list of known endpoints that are not included yet. If you feel that something really important is missing, please create a new discussion and request for it (ideally along with the specific endpoint to query, and an example response (if available)).
+This checklist covers the most common setup pitfalls reported by integration users. Please review it before opening a discussion, as it helps avoid duplicate support requests:
 
-<br/>
-
-This is a list of suggested todo's and settings, based on the typical pitfalls during installation that integration users came across.
-
-If you are running into trouble during the basic installation steps, please make sure to read this before creating a post on the discussions. This will also help us by avoiding duplicate (and therefore unnecessary) support questions:
-
-- ✔️ **Create a dedicated admin user:** It is not required, but highly recommended to create a dedicated NAS admin user for this. Give it an long password (like 12...15 characters) that noone would ever be able to guess or brute-force. That way you don't interfere with any potentially incompatible user settings that UGOS updates might introduce in the future.
-- ✔️ **Switch off 2-Factor-Authentication for that admin:** Make sure your dedicated admin user has set 2-factor authentication (2FA) to _**OFF**_ (!!!). Activated 2FA is the main source of support requests here. Unless you want to confirm every 5s a new login to your NAS (this is the normal polling interval), 2FA is pointless for an integration that regularly polls from the UGOS API.
-- ✔️ **Follow UGreen's password policy:** Based on [this discussion](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions/96#discussioncomment-14259316) (backed by a support ticket issued to and answered by UGreen), UGOS truncates passwords that contain certain special characters (e.g., `§` - likely others, too). If you’re getting 'Connection refused' or 'Unauthorized' errors, please ensure that your admin user's password doesn’t include such special characters.
-- ✔️ **Switch off 'http to https redirect' setting in UGOS:** If you are planning to use http instead of https, this NAS setting should _NOT_ be enabled, as request and response ports will be different by then. If you enable it anyways, make sure you are using https when setting up your NAS in the integration.
+- ✔️ **Create a dedicated NAS admin user:** This is not required, but highly recommended. Use a long, strong password to avoid conflicts with future UGOS user-setting changes.
+- ✔️ **Avoid special characters in the password:** UGOS may truncate passwords containing certain special characters, such as `§` ([see discussion](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions/96#discussioncomment-14259316)). If you see `Connection refused` or `Unauthorized`, try a password without special characters.
+- ✔️ **Disable 2FA for the user:** 2FA is the most common cause of setup issues. Automated integrations need to frequently (re-)log in, refresh tokens and poll the UGOS API, so 2FA is pointless here. Make sure 2FA is _**OFF**_ for the dedicated admin user.
+- ✔️ **Disable UGOS “HTTP to HTTPS redirect”:** If this setting is enabled, API request and response ports will differ. Either keep it disabled or configure the integration strictly with HTTPS.
 
 <br/>
 

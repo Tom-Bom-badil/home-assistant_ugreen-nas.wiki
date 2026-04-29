@@ -1,3 +1,6 @@
+[!Important]
+This page is currently undergoing a revision. Due to the recent major changes and additions to the integration, some of the descriptions might be outdated.
+
 ## 🚀 Fan speed buttons
 
 The entity `sensor.ugreen_nas_fans_system_mode` is containing the currently selected fan profile (quiet / default / full power). The integration also has 3 buttons for setting the profile, as shown on the main NAS device in `Settings > Devices and Services`. If you want to control the profile from the dashboard, you can add the buttons as follows (requires `button-card` installed):
