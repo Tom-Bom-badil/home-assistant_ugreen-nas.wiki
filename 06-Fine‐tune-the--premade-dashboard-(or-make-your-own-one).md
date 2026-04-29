@@ -1,5 +1,6 @@
-[!Important]
-This page is currently undergoing a revision. Due to the recent major changes and additions to the integration, some of the descriptions might be outdated.
+
+> [!IMPORTANT]
+> This page is currently undergoing a revision. Due to the recent major changes and additions to the integration, some of the descriptions might be outdated.
 
 ## 🚀 Fan speed buttons
 
