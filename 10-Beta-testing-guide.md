@@ -1,7 +1,7 @@
 ## 👉 Guide: Installation of beta versions & reverting back to releases
 
 > [!NOTE]
-> HACS will always replace the entire integration folder, so there will be no code leftovers from previous versions. The devices, entities recorded data etc will remain.
+> HACS will always replace the entire integration folder, so there will be no code leftovers from previous versions. All exisiting devices, entities, recorded data etc will remain, unless explicitely addressed by the new code.
 
 If you want to try out the latest beta, please proceed as follows:
 
