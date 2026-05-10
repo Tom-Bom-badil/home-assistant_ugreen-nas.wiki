@@ -9,9 +9,9 @@
 
 ## [📝 The example dashboard](./05-The-premade-dashboard-page)
 * [Preparations](./05-The-premade-dashboard-page#-preparations)
-* [The button-card template](./05-The-premade-dashboard-page#%EF%B8%8F-step-1-the-button-card-template)
-* [The dashboard view](./05-The-premade-dashboard-page#%EF%B8%8F-step-2-the-dashboard-page)
-* [Optional playground: Dashboard fine-tuning](./05-The-premade-dashboard-page#%EF%B8%8F-optional-step-3-fine-tuning-the-dashboard)
+* [Including the card template](./05-The-premade-dashboard-page#%EF%B8%8F-step-1-the-button-card-template)
+* [Creating the dashboard view](./05-The-premade-dashboard-page#%EF%B8%8F-step-2-the-dashboard-page)
+* [Playground/Option: Fine-tuning](./05-The-premade-dashboard-page#%EF%B8%8F-optional-step-3-fine-tuning-the-dashboard)
 * [Future Roadmap](./05-The-premade-dashboard-page#-roadmap--future-improvements)
 
 ## [👨‍💻 Fine-tuning the dashboard](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one))
