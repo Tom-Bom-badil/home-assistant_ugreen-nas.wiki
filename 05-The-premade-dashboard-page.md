@@ -1269,35 +1269,35 @@ _Example screens of the page ('view') creation:_
 </a><br/><br/>
 
 
-## 🛠️ UNDER REVISION // WORK IN PROGRESS BELOW THIS !!!
+## ❗❗❗ UNDER REVISION // WORK IN PROGRESS BELOW THIS POINT ❗❗❗
 
 ## 🛠️ Optional step 3: Fine-tuning the dashboard
 
-Most likely, the dashboard will _not_ fit to your individual NAS configuration. There is just too many NAS models, different NAS setups / configurations and end devices with different screen resolutions and aspect ratios out there to make a 'one-for-all' dashboard.
+Most likely, the dashboard will _not_ fit to your individual NAS configuration.
 
-But as the entire dashboard is built from separate cards, it is easy to modify it.
+Users of the integration have reported a wide range of different setups - from 2-bay NAS with just one basic disk up to fully equipped 8-bays with two NVMe's (=10 disks).
 
-For each NAS you can have individual settings like picture, number of disks / pools / volumes in one row etc.
+There is just too many NAS models, different NAS configurations and end devices with different screen resolutions and aspect ratios out there to make a 'one-for-all' dashboard.
+
+In the default configuration, the dashboard is specifically configured for my home setup: DXP4800Plus with 2 NVME's + 2 SSD's (4 disks, 2 pools, 2 volumes, no cache), displayed on a WQHD 16:9 PC screen. But as the entire dashboard is made of separate cards, it is easy to change and adjust this.
 
 ### Changing the picture
 
- To change the picture, go to `Settings > Devices and Services > UGreen` and click the gear icon to the right of the specific NAS (=main entry). The fill out the file name for the picture to display (unfortunately HA/Lovelace has no built-in function to just display a select here).
+ To change the picture, go to `Settings > Devices and Services > UGreen` and click the gear icon to the right of the specific NAS (=main entry). Then enter a file name + extension for the picture to display (unfortunately, HA/Lovelace has no built-in function to just display a `select` drop down here).
 
-Here is a list of the default pictures that are shipped with the integration, including the exact file names that you can put into the 'picture' text field when editing the NAS settings (watch out: must be exactly these names - no capital letters etc!):
+This is a list of the default pictures that are shipped with the integration, including their exact file names (watch out: use exactly these names - no capital letters etc!):
 
 <a href="images/05/default_model_pics.png">
   <img width="100%" alt="Default picture file names" src="images/05/default_model_pics.png" />
 </a>
 
- If you want to add your own pictures: Put it into HA's `www/community/ugreen` folder. This is the fixed path where the example dashboard will look for picture files.
+ If you want to add your own pictures: Put it into HA's `www/community/ugreen` folder. This is the path where the example dashboard will look for any picture files.
 
-_Note: After changing the pitcure file name and saving, you might need to clear the browser cache or even hard-reload the page to make your picture appear._
+_Note: After changing the picture, you might need to clear the browser cache or even hard-reload the page to make it appear._
 
 ### Changing the column count of disks / pools / volumes
 
-Users of the integration have reported a wide range of different configurations - from a 2-bay NAS with just one basic disk, up to fully equipped 8-bay NAS with 2 additional NVMe's (=10 disks). In the default configuration of the example dashboard, it is specifically configured to my DXP4800+ with 2 NVME's + 2 SSD's: 4 disks, 2 pools, 2 volumes, no cache disks.
-
-If you have a different setup (which is very likely), you can adjust the current card settings your specific needs / setup. The top-right section of the example dashboard consists of the 3 main cards A...C (the 'outer' cards), which have a defined number of columns each.
+The top-right section of the example dashboard consists of the 3 main cards A...C (the 'outer' cards), which have a pre-defined number of columns each.
 
 While the total width of the outer cards is a static global setting, the number of the inner columns is set _**per NAS**_ to cater for mixed environments (imagine running an 8-bay for day-to-day operations, plus a 4-bay for backups).
 
