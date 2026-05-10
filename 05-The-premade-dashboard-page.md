@@ -1269,13 +1269,73 @@ _Example screens of the page ('view') creation:_
 </a><br/><br/>
 
 
+## 🛠️ UNDER REVISION // WORK IN PROGRESS BELOW THIS !!!
+
 ## 🛠️ Optional step 3: Fine-tuning the dashboard
 
-Most likely, the dashboard will not fit to your individual NAS configuration. But as the dashboard is built from several separate cards, it is easy to modify it. Also, for each NAS you can have individual settings like picture, number of disks / pools / volumes in one row etc. To change these, go to `Settings > Devices and Services > UGreen`, click the gear icon on the right hand side of your NAS, and change the individual settings.
+Most likely, the dashboard will _not_ fit to your individual NAS configuration. There is just too many NAS models, different NAS setups / configurations and end devices with different screen resolutions and aspect ratios out there to make a 'one-for-all' dashboard.
 
-Here a list of the default pictures that are shipped with the integration, including their file names that you can put into the 'picture' text field when editing the NAS settings (watch out: no capital letters!). If you want to add your own pictures: Put it into the `www/community/ugreen` folder, that's where the dashboard is looking for the picture files.
+But as the entire dashboard is built from separate cards, it is easy to modify it.
 
-<img alt="image10" src="images/05/default_model_pics.png" />
+For each NAS you can have individual settings like picture, number of disks / pools / volumes in one row etc.
+
+### Changing the picture
+
+ To change the picture, go to `Settings > Devices and Services > UGreen` and click the gear icon to the right of the specific NAS (=main entry). The fill out the file name for the picture to display (unfortunately HA/Lovelace has no built-in function to just display a select here).
+
+Here is a list of the default pictures that are shipped with the integration, including the exact file names that you can put into the 'picture' text field when editing the NAS settings (watch out: must be exactly these names - no capital letters etc!):
+
+<a href="images/05/default_model_pics.png">
+  <img width="100%" alt="Default picture file names" src="images/05/default_model_pics.png" />
+</a>
+
+ If you want to add your own pictures: Put it into HA's `www/community/ugreen` folder. This is the fixed path where the example dashboard will look for picture files.
+
+_Note: After changing the pitcure file name and saving, you might need to clear the browser cache or even hard-reload the page to make your picture appear._
+
+### Changing the column count of disks / pools / volumes
+
+Users of the integration have reported a wide range of different configurations - from a 2-bay NAS with just one basic disk, up to fully equipped 8-bay NAS with 2 additional NVMe's (=10 disks). In the default configuration of the example dashboard, it is specifically configured to my DXP4800+ with 2 NVME's + 2 SSD's: 4 disks, 2 pools, 2 volumes, no cache disks.
+
+If you have a different setup (which is very likely), you can adjust the current card settings your specific needs / setup. The top-right section of the example dashboard consists of the 3 main cards A...C (the 'outer' cards), which have a defined number of columns each.
+
+While the total width of the outer cards is a static global setting, the number of the inner columns is set _**per NAS**_ to cater for mixed environments (imagine running an 8-bay for day-to-day operations, plus a 4-bay for backups).
+
+The inner cards are auto-distributed at same width, up to the maximum of columns per row you have specified for this NAS:
+
+<a href="images/05/column_layout.png">
+  <img width="100%" alt="Editing page YAML" src="images/05/column_layout.png" />
+</a>
+
+If the number of items (e.g. disks) exceeds the specified maximum, a new row of items will automatically be created.
+
+If you have less disks / pools / volumes than the current setting of cards A / B / C, this will result in empty spaces.
+Solution: Adjust the overall width of the cards to fill the gaps.
+If you have more disks / pools / volumes than the current setting of cards A / B / C, new rows are automatically created.
+The outer card becomes taller, possibly breaking the overall layout of your dashboard page.
+Solution: Adjust the number of columns inside the outer cards.
+Here is how to do it:
+
+Adjusting the overall width of an outer card A / B / C: Put your dashboard in edit mode, click the card, and change the overall card width to your liking. The 'inner' cards will be auto-adjusted; the number of columns ('inner cards') per row remains the same.
+
+
+Here are a few examples for optimizations:
+
+_The disks count of this NAS (8-bay model, fully equipped = 10 disks) is not optimal - the disks section is taking way more space than it should. This leads to a heavy 'shifting down' of the dashboard areas below:_
+<a href="images/05/optimization1.png">
+  <img width="100%" alt="Editing page YAML" src="images/05/optimization1.png" />
+</a>
+
+_Example (disk columns changed from 4 to 5 on the NAS settings):_
+<a href="images/05/optimization3.png">
+  <img width="100%" alt="Editing page YAML" src="images/05/optimization3.png" />
+</a>
+
+_Here the disks count is fine (8-bay model, fully equipped but no NVMe's = 8 disks), but the pools and the volumes count are not optimal. Both are set to '2' - set it to '1' to bring the cards to full widths without empty spaces:_
+<a href="images/05/optimization2.png">
+  <img width="100%" alt="Editing page YAML" src="images/05/optimization2.png" />
+</a>
+
 <br/><br/><br/>
 
 ## 📌 Roadmap / Future improvements
