@@ -9,7 +9,7 @@
 
 ## [📝 The example dashboard](./05-The-premade-dashboard-page)
 * [Preparations](./05-The-premade-dashboard-page#-preparations)
-* [The button-card template](./05-The-premade-dashboard-page#-installation-step-1-the-button-card-template)
+* [The button-card template](./05-The-premade-dashboard-page#%EF%B8%8F-step-2-the-dashboard-page)
 * [The dashboard view](./05-The-premade-dashboard-page#-installation-step-2-the-dashboard-page)
 * [Option: Fine-tuning](./05-The-premade-dashboard-page#-optional-step-3-fine-tuning-the-dashboard)
 * [Future Roadmap](./05-The-premade-dashboard-page#-roadmap--future-improvements)
