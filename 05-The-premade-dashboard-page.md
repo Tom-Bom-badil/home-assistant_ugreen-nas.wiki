@@ -1258,9 +1258,13 @@ sections:
 - ✅ save all windows
 - ✅ Done - enjoy your new page!
 
-_Example screens of page creation (unfortunately available in German language only)_
+_Example screens of the page ('view') creation:_
 
-<img width="30%" alt="image6" src="images/05/editing_page_yaml.png" />&nbsp;&nbsp;&nbsp;&nbsp;<img width="30%" alt="image7" src="images/05/pasting_the_page_code.png" /><br/><br/>
+<a href="images/05/editing_page_yaml.png">
+  <img width="30%" alt="Editing page YAML" src="images/05/editing_page_yaml.png" />
+</a>&nbsp;&nbsp;&nbsp;&nbsp;<a href="images/05/pasting_the_page_code.png">
+  <img width="30%" alt="Pasting the page code" src="images/05/pasting_the_page_code.png" />
+</a><br/><br/>
 
 
 ## 🛠️ Optional step 3: Fine-tuning the dashboard
