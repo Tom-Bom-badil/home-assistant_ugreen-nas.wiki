@@ -1,8 +1,8 @@
-Most likely, the pre-made dashboard will _not_ fit to your individual NAS configuration.
+Most likely, the pre-made dashboard will _not_ fit your individual NAS configuration.
 
-Users of the integration have reported a wide range of different setups - from 2-bay NAS with just one basic disk up to fully equipped 8-bays with two NVMe's (=10 disks).
+Users have reported a wide range of setups - from 2-bay NAS systems with a single basic disk to fully equipped 8-bay models with two NVMe SSDs (=10 disks total).
 
-There are just too many NAS models, NAS configurations and end device resolutions / aspect ratios out there to make a 'one-fits-all' dashboard.
+There are just too many NAS models, NAS configurations and end device resolutions / aspect ratios out there to make a 'one-size-fits-all' dashboard.
 
 In the default configuration, the dashboard is specifically configured for my own setup: A DXP4800+ with 2 NVME's and 2 SSD's (=4 disks in 2 pools with 2 volumes, no cache), usually displayed on my WQHD 16:9 PC screen. But as the entire dashboard is made of separate cards, it is easy to change and adjust this.
 
@@ -22,7 +22,7 @@ This is a list of the default pictures that are shipped with the integration, in
   <img width="100%" alt="Default picture file names" src="images/05/default_model_pics.png" />
 </a>
 
- If you want to add your own pictures: Put it into HA's `www/community/ugreen` folder. This is the path where the example dashboard will look for any picture files.
+ If you want to add your own pictures: Put your image into HA's `www/community/ugreen` folder. This is the path where the example dashboard will look for any picture files.
 
 _Note: After changing the picture, you might need to clear the browser cache or even hard-reload the page to make it appear._
 
@@ -34,7 +34,7 @@ _Note: After changing the picture, you might need to clear the browser cache or 
   <img width="100%" alt="Changing entities height" src="images/05/changing_entities_height.png" />
 </a>
 
-To change the height of the entities section, e.g. to make it fit to the bottom of the picture to the left, switch the dashboard to edit mode, click the card and change it's `max-height` in the YAML. Default is `48vh` (48% of viewport / screen height - you can also specify fractions like `45.75vh`):
+To change the height of the entities section, e.g. to make it fit to the bottom of the picture to the left, switch the dashboard to edit mode, click the card and change its `max-height` in the YAML. Default is `48vh` (48% of viewport / screen height - you can also specify fractions like `45.75vh`):
 
 <a href="images/05/changing_entities_height2.png">
   <img width="50%" alt="Changing entities height" src="images/05/changing_entities_height2.png" />
@@ -98,7 +98,7 @@ The integration comes with some button and select entities that can be used for 
 
 <br/>
 
-### 🛠️ Using the control entitites
+### 🛠️ Using the control entities
 
 This is an example how to use above mentioned entities for fan control (replace the `ugreen_nas` in the entity names with the name of your NAS):
 
@@ -153,7 +153,7 @@ cards:
         entity_id: button.ugreen_nas_fan_mode_full_power
 ```
 
-_Result - 3 buttons that control the systems fan settings:_
+_Result - 3 buttons that control the system's fan settings:_
 
 <a href="images/05/button_example.png">
   <img height="120" alt="Fan mode buttons" src="images/05/button_example.png"/>
@@ -165,13 +165,13 @@ _Result - 3 buttons that control the systems fan settings:_
 
 ### 🛠️ The pre-made summary entities
 
-In case you want to build an own visualization for NAS components, it is recommended to use the `summary` entities that come with the integration:
+In case you want to build your own visualization for NAS components, it is recommended to use the `summary` entities that come with the integration:
 
 <a href="images/05/summary_entities_overview.png">
   <img width="100%" alt="Fan mode buttons" src="images/05/summary_entities_overview.png"/>
 </a>
 
-Summary entities automatically collect all separate entities of a specific component, and save their states as own attributes:
+Summary entities automatically collect all separate entities of a specific component and expose their states as attributes:
 
 <a href="images/05/summary_entities_details.png">
   <img width="100%" alt="Fan mode buttons" src="images/05/summary_entities_details.png"/>
@@ -182,7 +182,7 @@ Any attribute will be updated immediately when the corresponding entity is updat
 There are many Lovelace cards around that can make use of entity attributes, like e.g. `custom:auto-entities` or the `custom:button-card`.
 
 > [NOTE]
-> Summary entities are excluded from the recorder, as this would log redundant data, highly increase system load and double the size of your database.
+> Summary entities are excluded from the recorder, as this would log redundant data, significantly increase system load, and unnecessarily grow your database (a lot!).
 
 ### 🛠️ Using the summary entities
 
@@ -206,7 +206,7 @@ filter:
         UGNAS_summary_entity_for: Volume
 ```
 
-This will filter / automatically populate all NAS volumes, because volumes (and only volumes) have a summary entitiy attribute `UGNAS_summary_entity_for` with the state `Volume`:
+This will automatically populate all NAS volumes, because only volume summary entities have a `UGNAS_summary_entity_for` attribute with the value `Volume`.
 
 <a href="images/05/summary_example1.png">
   <img width="50%" alt="Example, step 1" src="images/05/summary_example1.png"/>
@@ -242,7 +242,7 @@ filter:
           action: more-info
 ```
 
-And finally lets do some magic to those button-cards by using additional information from the summary attributes and adding some basic styles:
+And finally let's do some magic to those button-cards by using additional information from the summary attributes and adding some basic styles:
 
 <a href="images/05/summary_example3.png">
   <img width="50%" alt="Example, step 1" src="images/05/summary_example3.png"/>
@@ -343,6 +343,6 @@ This card:
 - turns yellow (warning) or red (defect) in case of volume errors,
 - shows used space by default by using a green, yellow (>75%) or red (>90%) gauge.
 
-Doing this with collecting all that information from single instead of summary entities would require way more code and references, with less flexibility in case of name changes or additional NAS coming in.
+Building the same card from individual entities instead of summary entities would require much more code and many more references, while also being less flexible when entity names change or additional NAS devices are added.
 
 Easy, isn't it?
