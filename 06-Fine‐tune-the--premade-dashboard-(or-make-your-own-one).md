@@ -1,8 +1,3 @@
-> [!IMPORTANT]
-> This page is currently undergoing a revision. Some features are only available in upcoming version v2026.05, which is currently in beta status.
-
-# Fine-tuning your dashboard
-
 Most likely, the pre-made dashboard will _not_ fit to your individual NAS configuration.
 
 Users of the integration have reported a wide range of different setups - from 2-bay NAS with just one basic disk up to fully equipped 8-bays with two NVMe's (=10 disks).
@@ -11,7 +6,7 @@ There are just too many NAS models, NAS configurations and end device resolution
 
 In the default configuration, the dashboard is specifically configured for my own setup: A DXP4800+ with 2 NVME's and 2 SSD's (=4 disks in 2 pools with 2 volumes, no cache), usually displayed on my WQHD 16:9 PC screen. But as the entire dashboard is made of separate cards, it is easy to change and adjust this.
 
-<br/><br/>
+<br/>
 
 ## 🛠️ Changing the picture
 
@@ -31,7 +26,7 @@ This is a list of the default pictures that are shipped with the integration, in
 
 _Note: After changing the picture, you might need to clear the browser cache or even hard-reload the page to make it appear._
 
-<br/><br/>
+<br/>
 
 ## 🛠️ Changing the height of the entities section
 
@@ -45,7 +40,7 @@ To change the height of the entities section, e.g. to make it fit to the bottom 
   <img width="50%" alt="Changing entities height" src="images/05/changing_entities_height2.png" />
 </a>
 
-<br/><br/>
+<br/>
 
 ## 🛠️ Changing the number of disks / pools / volumes per row
 
@@ -70,7 +65,7 @@ _Example (disk columns increased from 4 to 5 on the NAS settings):_
   <img width="100%" alt="Editing page YAML" src="images/05/optimization3.png" />
 </a>
 
-<br/><br/>
+<br/>
 
 ## 🛠️ Creating your own dashboard controls
 
@@ -101,7 +96,7 @@ The integration comes with some button and select entities that can be used for 
 - Others:
   - select.ugreen_nas_lovelace_device_select (Multi-NAS: holds all detected NAS; changes currently selected NAS for any actions and displaying)
 
-<br/><br/>
+<br/>
 
 ### 🛠️ Using the control entitites
 
@@ -186,7 +181,7 @@ Any attribute will be updated immediately when the corresponding entity is updat
 
 There are many Lovelace cards around that can make use of entity attributes, like e.g. `custom:auto-entities` or the `custom:button-card`.
 
-> [NOTE]]
+> [NOTE]
 > Summary entities are excluded from the recorder, as this would log redundant data, highly increase system load and double the size of your database.
 
 ### 🛠️ Using the summary entities
@@ -219,9 +214,11 @@ This will filter / automatically populate all NAS pools, because only pools have
 
  If you click any of the pools, the 'More info' dialogue will show up, and through the 'Detail' menu item of that dialogue you can lookup all states of a pool at once.
 
- ---
+ In the next step, we will tell auto-entities to use button-cards for output:
 
-In the next step, we will tell auto-entities to use button-cards for output:
+<a href="images/05/summary_example2.png">
+  <img width="50%" alt="Example, step 1" src="images/05/summary_example2.png"/>
+</a>
 
 ```yaml
 type: custom:auto-entities
@@ -245,25 +242,11 @@ filter:
           action: more-info
 ```
 
-<a href="images/05/summary_example2.png">
-  <img width="50%" alt="Example, step 1" src="images/05/summary_example2.png"/>
-</a>
-
----
-
 And finally lets do some magic to those button-cards by using additional information from the summary attributes and adding some basic styles:
 
 <a href="images/05/summary_example3.png">
   <img width="50%" alt="Example, step 1" src="images/05/summary_example3.png"/>
 </a>
-
-This card:
-- auto-populates all known volumes from any UGreen NAS in a 2-column table,
-- displays general information on each volume,
-- turns yellow (warning) or red (defect) in case of volume errors,
-- shows used space by default by using a green, yellow (>75%) or red (>90%) gauge.
-
-Easy, isn't it?
 
 <details>
 <summary>Click here to show / hide the final card code - use the button to the right to copy</summary>
@@ -353,3 +336,13 @@ filter:
             - font-size: 0.7em
 ```
 </details>
+
+This card:
+- auto-populates all known volumes from any UGreen NAS in a 2-column table,
+- displays general information on each volume,
+- turns yellow (warning) or red (defect) in case of volume errors,
+- shows used space by default by using a green, yellow (>75%) or red (>90%) gauge.
+
+Doing this with collecting all that information from single instead of summary entities would require way more code and references, with less flexibility in case of name changes or additional NAS coming in.
+
+Easy, isn't it?
