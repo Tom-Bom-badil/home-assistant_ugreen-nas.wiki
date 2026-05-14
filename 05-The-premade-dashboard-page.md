@@ -290,52 +290,105 @@ sections:
         grid_options:
           columns: 6
           rows: 1
-      - type: entities
-        entities:
-          - entity: select.ugreen_nas_lovelace_device_select
-            name: " "
-            icon: mdi:nas
-            card_mod:
-              style:
-                .: |
-                  :host {
-                    display: block;
-                    border: none !important;
-                    box-shadow: none !important;
-                    --icon-primary-color: white;
+      - type: custom:button-card
+        entity: none
+        tap_action:
+          action: none
+        hold_action:
+          action: none
+        double_tap_action:
+          action: none
+        triggers_update:
+          - select.ugreen_nas_lovelace_device_select
+        styles:
+          card:
+            - background: transparent
+            - box-shadow: none
+            - border: none
+            - padding: 0
+            - margin: 0
+            - border-radius: 0
+          grid:
+            - grid-template-areas: "\"nas_select\""
+            - grid-template-columns: 1fr
+            - grid-template-rows: 5.5vh
+            - align-items: center
+        custom_fields:
+          nas_select:
+            card:
+              type: entities
+              entities:
+                - entity: select.ugreen_nas_lovelace_device_select
+                  name: Select the NAS to show
+                  icon: mdi:nas
+                  card_mod:
+                    style:
+                      .: |
+                        :host {
+                          border: none !important;
+                          box-shadow: none !important;
+                        }
+                      hui-generic-entity-row $: |
+                        state-badge {
+                          display: none !important;
+                        }
+                      ha-select $ ha-picker-field $ ha-combo-box-item $: |
+                        md-item {
+                          min-height: 2em !important;
+                        }
+                      ha-select $ ha-picker-field $ ha-combo-box-item $ md-item $: |
+                        .text {
+                          text-align: left !important;
+                        }
+                      ha-select $ ha-picker-field $: |
+                        ha-combo-box-item > span[slot="overline"],
+                        ha-combo-box-item > span[slot="headline"] {
+                          display: block !important;
+                          max-width: calc(100% - 24px) !important;
+                          white-space: nowrap !important;
+                          overflow: hidden !important;
+                          text-overflow: ellipsis !important;
+                          color: lightgrey !important;
+                        }
+                        ha-svg-icon.arrow {
+                          margin-left: auto !important;
+                          margin-right: -10px !important;
+                          flex: 0 0 auto !important;
+                        }
+                      ha-select $: |
+                        ha-picker-field {
+                          background: transparent !important;
+                          --ha-color-form-background: transparent !important;
+                          --ha-color-form-background-hover: transparent !important;
+                          --ha-color-form-background-focus: transparent !important;
+                        }
+                        ha-dropdown-item .content {
+                          color: lightgrey !important;
+                        }
+                        ha-dropdown-item[selected] .content {
+                          color: green !important;
+                        }
+                        ha-dropdown-item,
+                        ha-dropdown-item .content {
+                          background: #283235 !important;
+                        }
+                      ha-select $ ha-dropdown $: |
+                        #menu {
+                          background: #283235 !important;
+                        }
+                        wa-popup::part(popup) {
+                          background: #283235 !important;
+                        }
+              card_mod:
+                style: |
+                  ha-card {
+                    background: transparent;
+                    border: none;
+                    box-shadow: none;
                   }
-                ha-select $ ha-picker-field $ ha-combo-box-item $: |
-                  button#item,
-                  .list-item,
-                  md-item {
-                    min-height: 3vh !important;
-                    height: 3vh !important;
-                    padding-top: 0 !important;
-                    padding-bottom: 0 !important;
-                    background: #404040; !important;
-                    color: white !important;
-                    border: none !important;
-                    box-shadow: none !important;
-                    outline: none !important;
+                  #states {
+                    padding: 0 !important;
                   }
-                  "hui-generic-entity-row $": |
-                    .row {
-                      width: 100%;
-                    }
-        card_mod:
-          style: |
-            ha-card {
-              background: transparent;
-              border-style: none;
-              max-height: 5vh !important;
-              overflow: hidden;
-              padding-top: 5px;
-            }
-            #states {
-              padding-top: 0 !important;
-              padding-bottom: 0 !important;
-              padding-right: 0px;
-            }
         grid_options:
           rows: 1
           columns: 6
@@ -599,7 +652,7 @@ sections:
         heading: Details
         heading_style: title
         grid_options:
-          columns: 4
+          columns: 6
           rows: 1
         card_mod:
           style: |
@@ -614,36 +667,14 @@ sections:
             }
       - type: custom:button-card
         entity: none
-        show_icon: false
-        show_name: false
-        show_state: false
-        show_label: true
-        label: |
-          [[[
-            const slug =
-              states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
-            if (!slug) return '';
-            const get = (suffix, fallback = '—') =>
-              hass.states[`sensor.${slug}_${suffix}`]?.state ?? fallback;
-            const formatRam = (value) => {
-              if (value === '—') return value;
-              return String(value).match(/[a-zA-Z]/) ? value : `${value} GB`;
-            };
-            const iconStyle = 'width:0.95em;height:0.95em;vertical-align:middle;margin-right:0.22em;margin-bottom:2.5em;color:currentColor;';
-            return [
-              `<ha-icon icon="mdi:cpu-64-bit" style="${iconStyle}"></ha-icon>${get('cpu_model')}`,
-              `<ha-icon icon="mdi:cpu-64-bit" style="${iconStyle}"></ha-icon>${get('cpu_cores')} Cores`,
-              `<ha-icon icon="mdi:cpu-64-bit" style="${iconStyle}"></ha-icon>${get('cpu_threads')} Threads`,
-              `<ha-icon icon="mdi:speedometer" style="${iconStyle}"></ha-icon>${get('cpu_speed')} MHz`,
-              `<ha-icon icon="mdi:memory" style="${iconStyle}"></ha-icon>${formatRam(get('ram_total_size'))}`,
-            ].join('&nbsp;&nbsp;&nbsp;');
-          ]]]
         tap_action:
           action: none
         hold_action:
           action: none
         double_tap_action:
           action: none
+        triggers_update:
+          - select.ugreen_nas_lovelace_device_select
         styles:
           card:
             - background: transparent
@@ -651,100 +682,356 @@ sections:
             - border: none
             - padding: 0
             - margin: 0
+            - border-radius: 0
           grid:
-            - grid-template-areas: "\"l\""
+            - grid-template-areas: "\"fan_mode\""
             - grid-template-columns: 1fr
-            - grid-template-rows: min-content
-          label:
-            - justify-self: end
-            - text-align: right
-            - white-space: nowrap
-            - color: lightgrey
-            - font-size: 1.5vh
-            - line-height: 3
-            - padding: 0
-            - margin: 0
-        grid_options:
-          columns: 14
-          rows: 1
-      - type: custom:button-card
-        entity: none
-        show_icon: false
-        show_name: false
-        styles:
-          card:
-            - background: transparent
-            - box-shadow: none
-            - border: none
-            - padding: 0
-            - margin: 0
-          grid:
-            - grid-template-areas: "\"left right\""
-            - grid-template-columns: 1fr 3vh
+            - grid-template-rows: 5.5vh
+            - align-items: center
+            - margin-right: 20px
         custom_fields:
-          left:
+          fan_mode:
             card:
               type: entities
               entities:
-                - entity: text.ugreen_nas_lovelace_entity_filter
-                  name: Filter text
-                  icon: mdi:filter-variant
+                - name: Fan Mode
+                  entity: |
+                    [[[
+                      const slug =
+                        states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || 'ugreen_nas';
+                      return `select.${slug}_fan_mode`;
+                    ]]]
                   card_mod:
                     style:
                       .: |
                         :host {
-                          display: block;
                           border: none !important;
                           box-shadow: none !important;
-                          margin-top: 5px;
-                          margin-left: 10px;
-                          --icon-primary-color: white;
-                          --ha-color-form-background: #404040 !important;
+                        }
+                      hui-generic-entity-row $: |
+                        state-badge {
+                          display: none !important;
+                        }
+                      ha-select $ ha-picker-field $ ha-combo-box-item $: |
+                        md-item {
+                          min-height: 2em !important;
+                        }
+                      ha-select $ ha-picker-field $ ha-combo-box-item $ md-item $: |
+                        .text {
+                          text-align: left !important;
+                        }
+                      ha-select $ ha-picker-field $: |
+                        ha-combo-box-item > span[slot="overline"],
+                        ha-combo-box-item > span[slot="headline"] {
+                          display: block !important;
+                          max-width: calc(100% - 24px) !important;
+                          white-space: nowrap !important;
+                          overflow: hidden !important;
+                          text-overflow: ellipsis !important;
+                          color: lightgrey !important;
+                        }
+                        ha-svg-icon.arrow {
+                          margin-left: auto !important;
+                          margin-right: -10px !important;
+                          flex: 0 0 auto !important;
+                        }
+                      ha-select $: |
+                        ha-picker-field {
+                          background: transparent !important;
+                          --ha-color-form-background: transparent !important;
+                          --ha-color-form-background-hover: transparent !important;
+                          --ha-color-form-background-focus: transparent !important;
+                        }
+                        ha-dropdown-item .content {
+                          color: lightgrey !important;
+                        }
+                        ha-dropdown-item[selected] .content {
+                          color: green !important;
+                        }
+                        ha-dropdown-item,
+                        ha-dropdown-item .content {
+                          background: #283235 !important;
+                        }
+                      ha-select $ ha-dropdown $: |
+                        #menu {
+                          background: #283235 !important;
+                        }
+                        wa-popup::part(popup) {
+                          background: #283235 !important;
                         }
               card_mod:
                 style: |
                   ha-card {
                     background: transparent;
-                    border-style: none;
-                    border-radius: 0px !important;
-                    overflow: hidden;
-                    width: 10vw;
+                    border: none;
+                    box-shadow: none;
                   }
                   #states {
-                    padding: 0px;
-                    margin: -10px;
+                    padding: 0 !important;
                   }
-          right:
-            card:
-              type: custom:button-card
-              entity: text.ugreen_nas_lovelace_entity_filter
-              icon: mdi:close-circle
-              tap_action:
-                action: call-service
-                service: text.set_value
-                target:
-                  entity_id: text.ugreen_nas_lovelace_entity_filter
-                data:
-                  value: ""
-              show_state: false
-              show_name: false
-              styles:
-                card:
-                  - background: transparent
-                  - box-shadow: none
-                  - border: none
-                  - padding: 0
-                  - margin: 0
-                  - width: 3vh
-                  - height: 3vh
-                  - border-radius: 50%
-                icon:
-                  - color: white
-                  - width: 100%
-                  - height: 100%
         grid_options:
           rows: 1
-          columns: 6
+          columns: 5
+      - type: custom:button-card
+        entity: none
+        tap_action:
+          action: none
+        hold_action:
+          action: none
+        double_tap_action:
+          action: none
+        triggers_update:
+          - select.ugreen_nas_lovelace_device_select
+        styles:
+          card:
+            - background: transparent
+            - box-shadow: none
+            - border: none
+            - padding: 0
+            - margin: 0
+            - border-radius: 0
+          grid:
+            - grid-template-areas: "\"power_mode\""
+            - grid-template-columns: 1fr
+            - grid-template-rows: 5.5vh
+            - align-items: center
+            - align-items: center
+            - margin-right: 20px
+        custom_fields:
+          power_mode:
+            card:
+              type: entities
+              entities:
+                - name: Power Mode
+                  entity: |
+                    [[[
+                      const slug =
+                        states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || 'ugreen_nas';
+                      return `select.${slug}_power_mode`;
+                    ]]]
+                  card_mod:
+                    style:
+                      .: |
+                        :host {
+                          border: none !important;
+                          box-shadow: none !important;
+                        }
+                      hui-generic-entity-row $: |
+                        state-badge {
+                          display: none !important;
+                        }
+                      ha-select $ ha-picker-field $ ha-combo-box-item $: |
+                        md-item {
+                          min-height: 2em !important;
+                        }
+                      ha-select $ ha-picker-field $ ha-combo-box-item $ md-item $: |
+                        .text {
+                          text-align: left !important;
+                        }
+                      ha-select $ ha-picker-field $: |
+                        ha-combo-box-item > span[slot="overline"],
+                        ha-combo-box-item > span[slot="headline"] {
+                          display: block !important;
+                          max-width: calc(100% - 24px) !important;
+                          white-space: nowrap !important;
+                          overflow: hidden !important;
+                          text-overflow: ellipsis !important;
+                          color: lightgrey !important;
+                        }
+                        ha-svg-icon.arrow {
+                          margin-left: auto !important;
+                          margin-right: -10px !important;
+                          flex: 0 0 auto !important;
+                        }
+                      ha-select $: |
+                        ha-picker-field {
+                          background: transparent !important;
+                          --ha-color-form-background: transparent !important;
+                          --ha-color-form-background-hover: transparent !important;
+                          --ha-color-form-background-focus: transparent !important;
+                        }
+                        ha-dropdown-item .content {
+                          color: lightgrey !important;
+                        }
+                        ha-dropdown-item[selected] .content {
+                          color: green !important;
+                        }
+                        ha-dropdown-item,
+                        ha-dropdown-item .content {
+                          background: #283235 !important;
+                        }
+                      ha-select $ ha-dropdown $: |
+                        #menu {
+                          background: #283235 !important;
+                        }
+                        wa-popup::part(popup) {
+                          background: #283235 !important;
+                        }
+              card_mod:
+                style: |
+                  ha-card {
+                    background: transparent;
+                    border: none;
+                    box-shadow: none;
+                  }
+                  #states {
+                    padding: 0 !important;
+                  }
+        grid_options:
+          rows: 1
+          columns: 5
+      - type: custom:button-card
+        entity: none
+        grid_options:
+          rows: 1
+          columns: 8
+        show_icon: false
+        show_name: false
+        show_state: false
+        styles:
+          card:
+            - height: 5.5vh
+            - background: transparent
+            - border: none
+            - box-shadow: none
+            - padding: 0
+            - margin: 0
+          grid:
+            - grid-template-areas: "\"wakeup shutdown restart\""
+            - grid-template-columns: 1fr 1fr 1fr
+            - grid-template-rows: 5.5vh
+            - column-gap: 0.3vw
+            - align-items: center
+        custom_fields:
+          wakeup:
+            card:
+              type: custom:button-card
+              name: Wake Up
+              icon: mdi:power
+              show_icon: true
+              show_name: true
+              styles:
+                card:
+                  - min-height: 2em
+                  - height: 2.75em !important;
+                  - padding: 0 0.6vw
+                  - overflow: hidden
+                  - border-radius: 12px
+                  - background-color: transparent
+                  - border-color: "#808080"
+                  - border-style: solid
+                  - border-width: 2px
+                  - color: white
+                grid:
+                  - grid-template-areas: "\"i n\""
+                  - grid-template-columns: 1vh 1fr
+                  - column-gap: 0.3vw
+                  - align-items: start
+                icon:
+                  - width: 1.62vh
+                  - color: green
+                name:
+                  - font-size: 1.25vh
+                  - font-weight: 300
+                  - justify-self: center
+              tap_action:
+                action: call-service
+                service: button.press
+                confirmation:
+                  text: Wake up the NAS?
+                target:
+                  entity_id: |
+                    [[[
+                      const slug =
+                        states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || 'ugreen_nas';
+                      return `button.${slug}_power_action_wake_up`;
+                    ]]]
+          shutdown:
+            card:
+              type: custom:button-card
+              name: Shutdown
+              icon: mdi:power
+              show_icon: true
+              show_name: true
+              styles:
+                card:
+                  - min-height: 2em
+                  - height: 2.75em !important;
+                  - padding: 0 0.6vw
+                  - overflow: hidden
+                  - border-radius: 12px
+                  - background-color: transparent
+                  - border-color: "#808080"
+                  - border-style: solid
+                  - border-width: 2px
+                  - color: white
+                grid:
+                  - grid-template-areas: "\"i n\""
+                  - grid-template-columns: 1vh 1fr
+                  - column-gap: 0.3vw
+                  - align-items: center
+                icon:
+                  - width: 1.62vh
+                  - color: var(--error-color)
+                name:
+                  - font-size: 1.25vh
+                  - font-weight: 300
+                  - justify-self: center
+              tap_action:
+                action: call-service
+                service: button.press
+                confirmation:
+                  text: Shutdown the NAS?
+                target:
+                  entity_id: |
+                    [[[
+                      const slug =
+                        states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || 'ugreen_nas';
+                      return `button.${slug}_power_action_shutdown`;
+                    ]]]
+          restart:
+            card:
+              type: custom:button-card
+              name: Restart
+              icon: mdi:restart
+              show_icon: true
+              show_name: true
+              styles:
+                card:
+                  - min-height: 2em
+                  - height: 2.75em !important;
+                  - padding: 0 0.6vw
+                  - overflow: hidden
+                  - border-radius: 12px
+                  - background-color: transparent
+                  - border-color: "#808080"
+                  - border-style: solid
+                  - border-width: 2px
+                  - color: white
+                grid:
+                  - grid-template-areas: "\"i n\""
+                  - grid-template-columns: 1vh 1fr
+                  - column-gap: 0.3vw
+                  - align-items: center
+                icon:
+                  - width: 1.62vh
+                  - color: var(--warning-color)
+                name:
+                  - font-size: 1.25vh
+                  - font-weight: 300
+                  - justify-self: center
+              tap_action:
+                action: call-service
+                service: button.press
+                confirmation:
+                  text: Restart the NAS?
+                target:
+                  entity_id: |
+                    [[[
+                      const slug =
+                        states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || 'ugreen_nas';
+                      return `button.${slug}_power_action_reboot`;
+                    ]]]
       - type: custom:button-card
         entity: none
         show_icon: false
@@ -792,7 +1079,7 @@ sections:
                     for (const [entityId, st] of Object.entries(states)) {
                       const kind = st?.attributes?.UGNAS_summary_entity_for;
                       if (
-                        entityId.startsWith(`sensor.${slug}`) &&
+                        entityId.startsWith(`sensor.${slug}_`) &&
                         (kind === 'Disk' || kind === 'Cache Disk')
                       ) {
                         visibleDiskCount += 1;
@@ -806,7 +1093,13 @@ sections:
                 attribute: Slot
               filter:
                 include:
-                  - attributes:
+                  - entity_id: |
+                      [[[
+                        const slug =
+                          states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+                        return slug ? `sensor.${slug}_*` : 'sensor.none_*';
+                      ]]]
+                    attributes:
                       UGNAS_summary_entity_for: Disk
                     options:
                       type: custom:button-card
@@ -831,11 +1124,6 @@ sections:
                         (entity?.attributes?.Temperature || ''); ]]]]
                       styles:
                         card:
-                          - display: |
-                              [[[[
-                                const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
-                                return slug && entity?.entity_id?.startsWith(`sensor.${slug}`) ? 'block' : 'none';
-                              ]]]]
                           - background-color: transparent
                           - border-color: "#404040"
                           - border-radius: 12px
@@ -852,7 +1140,13 @@ sections:
                           - font-size: 0.7em
                           - opacity: 0.9
                           - color: white
-                  - attributes:
+                  - entity_id: |
+                      [[[
+                        const slug =
+                          states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+                        return slug ? `sensor.${slug}_*` : 'sensor.none_*';
+                      ]]]
+                    attributes:
                       UGNAS_summary_entity_for: Cache Disk
                     options:
                       type: custom:button-card
@@ -877,11 +1171,6 @@ sections:
                         (entity?.attributes?.Temperature || ''); ]]]]
                       styles:
                         card:
-                          - display: |
-                              [[[[
-                                const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
-                                return slug && entity?.entity_id?.startsWith(`sensor.${slug}`) ? 'block' : 'none';
-                              ]]]]
                           - background-color: transparent
                           - border-radius: 12px
                           - padding: 8px
@@ -929,7 +1218,7 @@ sections:
           pools:
             card:
               type: custom:auto-entities
-              show_empty: true
+              show_empty: false
               card_param: cards
               card:
                 type: grid
@@ -958,7 +1247,13 @@ sections:
                 attribute: pool_index
               filter:
                 include:
-                  - attributes:
+                  - entity_id: |
+                      [[[
+                        const slug =
+                          states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+                        return slug ? `sensor.${slug}_*` : 'sensor.none_*';
+                      ]]]
+                    attributes:
                       UGNAS_summary_entity_for: Pool
                     options:
                       type: custom:button-card
@@ -997,11 +1292,6 @@ sections:
                           - grid-template-columns: 50px 1fr
                           - grid-template-rows: auto
                         card:
-                          - display: |
-                              [[[[
-                                const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
-                                return slug && entity?.entity_id?.startsWith(`sensor.${slug}`) ? 'block' : 'none';
-                              ]]]]
                           - height: 90px
                           - overflow: hidden
                           - border-radius: 12px
@@ -1066,7 +1356,7 @@ sections:
           volumes:
             card:
               type: custom:auto-entities
-              show_empty: true
+              show_empty: false
               card_param: cards
               card:
                 type: grid
@@ -1092,7 +1382,13 @@ sections:
                 attribute: volume_index
               filter:
                 include:
-                  - attributes:
+                  - entity_id: |
+                      [[[
+                        const slug =
+                          states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+                        return slug ? `sensor.${slug}_*` : 'sensor.none_*';
+                      ]]]
+                    attributes:
                       UGNAS_summary_entity_for: Volume
                     options:
                       type: custom:button-card
@@ -1130,11 +1426,6 @@ sections:
                         ]]]]
                       styles:
                         card:
-                          - display: |
-                              [[[[
-                                const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
-                                return slug && entity?.entity_id?.startsWith(`sensor.${slug}`) ? 'block' : 'none';
-                              ]]]]
                           - height: 90px
                           - border-radius: 12px
                           - background-color: transparent
@@ -1188,6 +1479,175 @@ sections:
                           - text-overflow: ellipsis
       - type: custom:button-card
         entity: none
+        show_icon: false
+        show_name: false
+        show_state: false
+        show_label: true
+        styles:
+          card:
+            - background: transparent
+            - box-shadow: none
+            - border: none
+            - padding: 0
+            - margin: 0
+          label:
+            - justify-self: left
+            - white-space: nowrap
+            - color: lightgrey
+            - font-size: 1.5vh
+            - line-height: 3
+            - padding: 0
+            - margin: 0
+        label: |
+          [[[
+            const slug =
+              states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+            if (!slug) return '';
+
+            const get = (suffix, fallback = '—') =>
+              hass.states[`sensor.${slug}_${suffix}`]?.state ?? fallback;
+
+            const ramNumber = (value) => {
+              if (value === '—') return value;
+              return String(value).replace(/\s*GB/i, '').trim();
+            };
+            
+            const formatRamUsage = () => {
+              const used = Math.round(ramNumber(get('ram_usage_used_gb')));
+              const total = ramNumber(get('ram_total_size'));
+              if (used === '—' && total === '—') return '—';
+              if (used === '—') return `${total} GB`;
+              if (total === '—') return `${used} GB`;
+              return `${used} / ${total} GB RAM`;
+            };
+
+            const iconStyle = 'width:0.95em;height:0.95em;vertical-align:middle;margin-right:0.22em;margin-bottom:2.5em;color:currentColor;';
+            return [
+              `<ha-icon icon="mdi:cpu-64-bit" style="${iconStyle}"></ha-icon>${get('cpu_model')}`,
+              `<ha-icon icon="mdi:cpu-64-bit" style="${iconStyle}"></ha-icon>${get('cpu_cores')} Cores`,
+              `<ha-icon icon="mdi:cpu-64-bit" style="${iconStyle}"></ha-icon>${get('cpu_threads')} Threads`,
+              `<ha-icon icon="mdi:speedometer" style="${iconStyle}"></ha-icon>${get('cpu_speed')} MHz`,
+              `<ha-icon icon="mdi:memory" style="${iconStyle}"></ha-icon>${formatRamUsage()}`,
+            ].join('&nbsp;&nbsp;&nbsp;');
+          ]]]
+        tap_action:
+          action: none
+        hold_action:
+          action: none
+        double_tap_action:
+          action: none
+        grid_options:
+          columns: 18
+          rows: 1
+      - type: custom:button-card
+        entity: none
+        show_icon: false
+        show_name: false
+        show_state: false
+        triggers_update:
+          - text.ugreen_nas_lovelace_entity_filter
+        styles:
+          card:
+            - background: transparent
+            - box-shadow: none
+            - border: none
+            - padding: 0
+            - margin: 0
+            - border-radius: 0
+          grid:
+            - grid-template-areas: "\"left right\""
+            - grid-template-columns: 1fr
+            - grid-template-rows: 4.6vh
+            - column-gap: 0.4vw
+            - align-items: center
+        custom_fields:
+          left:
+            card:
+              type: entities
+              entities:
+                - entity: text.ugreen_nas_lovelace_entity_filter
+                  name: Filter text
+                  icon: mdi:filter-variant
+                  card_mod:
+                    style:
+                      .: |
+                        :host {
+                          border: none !important;
+                          box-shadow: none !important;
+                        }
+
+                        :host {
+                          --ha-color-form-background: transparent !important;
+                          --ha-color-form-background-hover: transparent !important;
+                          --ha-color-form-background-focus: transparent !important;
+                        }
+                      hui-generic-entity-row $: |
+                        state-badge {
+                          display: none !important;
+                        }
+                      ha-textfield $: |
+                        ha-input {
+                          background: transparent !important;
+                          --ha-color-form-background: transparent !important;
+                          --ha-color-form-background-hover: transparent !important;
+                          --ha-color-form-background-focus: transparent !important;
+                        }
+                      ha-input $: |
+                        wa-input::part(base) {
+                          background: transparent !important;
+                          box-shadow: none !important;
+                          border: none !important;
+                        }
+                        input {
+                          text-align: left !important;
+                          white-space: nowrap !important;
+                          overflow: hidden !important;
+                          text-overflow: ellipsis !important;
+                        }
+              card_mod:
+                style: |
+                  ha-card {
+                    background: transparent;
+                    border: none;
+                    box-shadow: none;
+                    border-radius: 0;
+                    overflow: hidden;
+                  }
+                  #states {
+                    padding: 0 !important;
+                  }
+          right:
+            card:
+              type: custom:button-card
+              entity: text.ugreen_nas_lovelace_entity_filter
+              icon: mdi:close-circle
+              show_state: false
+              show_name: false
+              tap_action:
+                action: call-service
+                service: text.set_value
+                target:
+                  entity_id: text.ugreen_nas_lovelace_entity_filter
+                data:
+                  value: ""
+              styles:
+                card:
+                  - background: transparent
+                  - box-shadow: none
+                  - border: none
+                  - padding: 0
+                  - margin: 0
+                  - width: 3vh
+                  - border-radius: 50%
+                icon:
+                  - color: "#808080"
+                  - width: 100%
+                  - height: 100%
+        grid_options:
+          rows: 1
+          columns: 6
+      - type: custom:button-card
+        entity: none
         card_mod:
           style: |
             ha-card {
@@ -1204,7 +1664,7 @@ sections:
         styles:
           custom_fields:
             ugreen-entities:
-              - max-height: 55vh
+              - max-height: 48vh
               - overflow-y: auto
               - margin: 0
               - background-color: transparent
