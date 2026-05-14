@@ -74,7 +74,7 @@ _Example (disk columns increased from 4 to 5 on the NAS settings):_
 
 ## 🛠️ Creating your own dashboard controls
 
-### Pre-made entitites for controls
+### The pre-made entities for controls
 
 The integration comes with some button and select entities that can be used for your own controls and actions:
 
@@ -103,9 +103,9 @@ The integration comes with some button and select entities that can be used for 
 
 <br/><br/>
 
-### 🛠️ Using the pre-made entitites
+### 🛠️ Using the control entitites
 
-For a device named `UGREEN NAS`, you could use the controls as follows (requires `button-card` installed):
+This is an example how to use above mentioned entities for fan control (replace the `ugreen_nas` in the entity names with the name of your NAS):
 
 ```yaml
 type: horizontal-stack
@@ -158,7 +158,7 @@ cards:
         entity_id: button.ugreen_nas_fan_mode_full_power
 ```
 
-_Result:_
+_Result - 3 buttons that control the systems fan settings:_
 
 <a href="images/05/button_example.png">
   <img height="120" alt="Fan mode buttons" src="images/05/button_example.png"/>
@@ -168,26 +168,188 @@ _Result:_
 
 ---
 
-### 🛠️ Pre-made summary entities
+### 🛠️ The pre-made summary entities
 
-In case you want to build an own visualization for NAS components, it is recommended to use the automatically generated `summary` entities:
+In case you want to build an own visualization for NAS components, it is recommended to use the `summary` entities that come with the integration:
 
 <a href="images/05/summary_entities_overview.png">
   <img width="100%" alt="Fan mode buttons" src="images/05/summary_entities_overview.png"/>
 </a>
 
-Summary entities collect all entities of a specific component, and save them as own attributes:
+Summary entities automatically collect all separate entities of a specific component, and save their states as own attributes:
 
 <a href="images/05/summary_entities_details.png">
   <img width="100%" alt="Fan mode buttons" src="images/05/summary_entities_details.png"/>
 </a>
 
-All attributes are updated immediately when the corresponding entity is updated. That makes accessing all information on a specific NAS component pretty easy, as everything is stored at a central location.
+Any attribute will be updated immediately when the corresponding entity is updated. That makes accessing all information of a specific NAS component pretty easy, as everything is stored in one single place.
 
-> Note:
-> Summary entities are excluded from the recorder, as this would log redundant data, increasing system load and doubling the size of your database.
+There are many Lovelace cards around that can make use of entity attributes, like e.g. `custom:auto-entities` or the `custom:button-card`.
 
-There are many Lovelace cards around that can make use of entity attributes, like e.g. `custom:auto-entities` or the `custom:button-card` that are also used on the example dashboard.
+> [NOTE]]
+> Summary entities are excluded from the recorder, as this would log redundant data, highly increase system load and double the size of your database.
 
 ### 🛠️ Using the summary entities
 
+Before we start, it is important to know that the entities of this integration always have some additional attributes, like e.g.:
+
+- `UGNAS_global_id`: Always contains 'UGREEN NAS'. Used to identify all UGreen NAS entities in the system for filtering or sorting.
+- `UGNAS_device_id`: Contains the NAS name this entity is for. Used to identify all entities of a specific NAS for filtering or sorting.
+- `UGNAS_summary_entity_for`: Only available on summary entities. Contains the device category: disk, pool, volume. Can also be used for filtering or sorting.
+
+```yaml
+type: custom:auto-entities
+card:
+  type: entities
+  title: NAS Volumes
+sort:
+  method: attribute
+  attribute: UGNAS_volume_index
+filter:
+  include:
+    - attributes:
+        UGNAS_summary_entity_for: Volume
+```
+
+This will filter / automatically populate all NAS pools, because only pools have an summary entitiy attribute `UGNAS_summary_entity_for` with the state `Pool`:
+
+<a href="images/05/summary_example1.png">
+  <img width="50%" alt="Example, step 1" src="images/05/summary_example1.png"/>
+</a>
+
+ If you click any of the pools, the 'More info' dialogue will show up, and through the 'Detail' menu item of that dialogue you can lookup all states of a pool at once.
+
+ ---
+
+In the next step, we will tell auto-entities to use button-cards for output:
+
+```yaml
+type: custom:auto-entities
+card_param: cards
+card:
+  title: NAS Volumes
+  type: grid
+sort:
+  method: attribute
+  attribute: UGNAS_volume_index
+filter:
+  include:
+    - attributes:
+        UGNAS_summary_entity_for: Volume
+      options:
+        type: custom:button-card
+        entity: this.entity_id
+        show_state: true
+        show_label: true
+        tap_action:
+          action: more-info
+```
+
+<a href="images/05/summary_example2.png">
+  <img width="50%" alt="Example, step 1" src="images/05/summary_example2.png"/>
+</a>
+
+---
+
+And finally lets do some magic to those button-cards by using additional information from the summary attributes and adding some basic styles:
+
+<a href="images/05/summary_example3.png">
+  <img width="50%" alt="Example, step 1" src="images/05/summary_example3.png"/>
+</a>
+
+This card:
+- auto-populates all known volumes from any UGreen NAS in a 2-column table,
+- displays general information on each volume,
+- turns yellow (warning) or red (defect) in case of volume errors,
+- shows used space by default by using a green, yellow (>75%) or red (>90%) gauge.
+
+Easy, isn't it?
+
+<details>
+<summary>Click here to show / hide the final card code - use the button to the right to copy</summary>
+
+```yaml
+type: custom:auto-entities
+card_param: cards
+card:
+  type: grid
+  columns: 2
+sort:
+  method: attribute
+  attribute: volume_index
+filter:
+  include:
+    - attributes:
+        UGNAS_summary_entity_for: Volume
+      options:
+        type: custom:button-card
+        entity: this.entity_id
+        aspect_ratio: 1/0.9
+        show_icon: false
+        show_state: true
+        show_label: true
+        tap_action:
+          action: more-info
+        name: |
+          [[[
+            return entity.attributes.Label.toUpperCase();
+          ]]]
+        state_display: |
+          [[[
+            const a = entity.attributes;
+            return `${a['Used Size']} of ${a['Total Size']}`;
+          ]]]
+        label: |
+          [[[
+            return entity.attributes.Filesystem.toUpperCase();
+          ]]]
+        custom_fields:
+          gauge: |
+            [[[
+              const used = parseFloat(entity?.attributes['Used Size (raw)']) ?? 0;
+              const total = parseFloat(entity?.attributes['Total Size (raw)']) ?? 1;
+              let percent = Math.round(used * 100 / total);
+
+              const gaugeColor =
+                percent > 90 ? 'red' :
+                percent > 75 ? 'yellow' :
+                'green';
+
+              return `
+                <div style="
+                  width: 7em; height: 7em; border-radius: 50%;
+                  position: relative; margin-right: 10px;
+                  background: conic-gradient(
+                    ${gaugeColor} 0 ${percent}%,
+                    rgba(0,0,0,0.10) ${percent}% 100%
+                  );
+                ">
+                  <div style="
+                    position: absolute; inset: 20px; border-radius: 50%;
+                    background: var(--card-background-color);
+                  "></div>
+                  <div style="
+                    position: absolute; inset: 0; display: grid;
+                    place-items: center; font-weight: 600; font-size: 12px;
+                    color: var(--primary-text-color);
+                  ">
+                    ${percent}%
+                  </div>
+                </div>`;
+            ]]]
+        styles:
+          card:
+            - background-color: |
+                [[[
+                  if (entity.state === 'Normal') return 'rgba(0, 128, 0, 0.25)';
+                  if (entity.state === 'Warning') return 'rgba(255, 165, 0, 0.25)';
+                  return 'rgba(178, 34, 34, 0.25)';
+                ]]]
+          name:
+            - font-weight: 600
+          state:
+            - font-size: 0.7em
+          label:
+            - font-size: 0.7em
+```
+</details>
