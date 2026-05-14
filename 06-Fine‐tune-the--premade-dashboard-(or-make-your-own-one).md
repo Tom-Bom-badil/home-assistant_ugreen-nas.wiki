@@ -170,7 +170,24 @@ _Result:_
 
 ### 🛠️ Pre-made summary entities
 
+In case you want to build an own visualization for NAS components, it is recommended to use the automatically generated `summary` entities:
 
+<a href="images/05/summary_entities_overview.png">
+  <img width="100%" alt="Fan mode buttons" src="images/05/summary_entities_overview.png"/>
+</a>
+
+Summary entities collect all entities of a specific component, and save them as own attributes:
+
+<a href="images/05/summary_entities_details.png">
+  <img width="100%" alt="Fan mode buttons" src="images/05/summary_entities_details.png"/>
+</a>
+
+All attributes are updated immediately when the corresponding entity is updated. That makes accessing all information on a specific NAS component pretty easy, as everything is stored at a central location.
+
+> Note:
+> Summary entities are excluded from the recorder, as this would log redundant data, increasing system load and doubling the size of your database.
+
+There are many Lovelace cards around that can make use of entity attributes, like e.g. `custom:auto-entities` or the `custom:button-card` that are also used on the example dashboard.
 
 ### 🛠️ Using the summary entities
 
