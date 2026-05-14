@@ -26,7 +26,7 @@ If you use custom dashboards or automations, please update these entity IDs manu
 Three new buttons have been added to allow changing the NAS power settings (High Performance, Balanced, Energy Saving).
 
 - Either use `Settings > Devices and Services > Ugreen NAS > [Your NAS]` and add the entire block to your dashboard:<br/><br/><img width="200" alt="image" src="https://github.com/user-attachments/assets/b4ecc6c2-53aa-416b-89da-8061d004bb9d" />
-- ... or add your individual buttons as shown [here](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/06-Fine%E2%80%90tune-the--premade-dashboard-(or-make-your-own-one)#-fan-speed-buttons) as an example for the fanspeeds (it's working the same way, just use the new power mode buttons instead).
+- ... or add your individual buttons as shown [here](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one)#%EF%B8%8F-using-the-control-entities) as an example for the fanspeeds (it's working the same way, just use the new power mode buttons instead).
 
 
 ### Statistics have arrived (see discussion #216)
