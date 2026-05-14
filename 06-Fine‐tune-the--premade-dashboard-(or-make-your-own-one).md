@@ -190,7 +190,7 @@ Before we start, it is important to know that the entities of this integration a
 
 - `UGNAS_global_id`: Always contains 'UGREEN NAS'. Used to identify all UGreen NAS entities in the system for filtering or sorting.
 - `UGNAS_device_id`: Contains the NAS name this entity is for. Used to identify all entities of a specific NAS for filtering or sorting.
-- `UGNAS_summary_entity_for`: Only available on summary entities. Contains the device category: disk, pool, volume. Can also be used for filtering or sorting.
+- `UGNAS_summary_entity_for`: Only available on summary entities. Contains the device category: Disk, Pool, Volume. Can also be used for filtering or sorting.
 
 ```yaml
 type: custom:auto-entities
@@ -206,13 +206,13 @@ filter:
         UGNAS_summary_entity_for: Volume
 ```
 
-This will filter / automatically populate all NAS pools, because only pools have an summary entitiy attribute `UGNAS_summary_entity_for` with the state `Pool`:
+This will filter / automatically populate all NAS volumes, because volumes (and only volumes) have a summary entitiy attribute `UGNAS_summary_entity_for` with the state `Volume`:
 
 <a href="images/05/summary_example1.png">
   <img width="50%" alt="Example, step 1" src="images/05/summary_example1.png"/>
 </a>
 
- If you click any of the pools, the 'More info' dialogue will show up, and through the 'Detail' menu item of that dialogue you can lookup all states of a pool at once.
+ If you click any of the volumes, the 'More info' dialogue will show up, and through the 'Detail' menu item of that dialogue you can lookup all states of a volume at once.
 
  In the next step, we will tell auto-entities to use button-cards for output:
 
