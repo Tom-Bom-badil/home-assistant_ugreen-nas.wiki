@@ -14,12 +14,15 @@
 * [Dashboard fine-tuning](./05-The-premade-dashboard-page#%EF%B8%8F-optional-step-3-fine-tuning-the-dashboard)
 * [Future Roadmap](./05-The-premade-dashboard-page#-roadmap--future-improvements)
 
-## [👨‍💻 Advanced: Dashboard finetuning](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one))
-*
-*
-*
-*
-*
+## [👨‍💻 Dashboard finetuning](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one))
+* [Changing the picture](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one)#%EF%B8%8F-changing-the-picture)
+* [Changing entities height](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one)#%EF%B8%8F-changing-the-height-of-the-entities-section)
+* [Changing column counts](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one)#%EF%B8%8F-changing-the-number-of-disks--pools--volumes-per-row)
+* [Creating your own controls](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one)#%EF%B8%8F-creating-your-own-dashboard-controls)
+  * [Pre-made entitites](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one)#pre-made-entitites-for-controls)
+  * [Example for use](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one)#%EF%B8%8F-using-the-pre-made-entitites)
+  * [Pre-made summaries](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one)#%EF%B8%8F-pre-made-summary-entities)
+  * [Example for use](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one)#%EF%B8%8F-using-the-summary-entities)
 
 ## [💡 How this works](./02-How-this-works)
 * [Overview](./02-How-this-works#-the-main-components)
