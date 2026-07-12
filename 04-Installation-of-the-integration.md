@@ -71,7 +71,7 @@ Once you have everything up and running, you can now proceed with
 - or auto-adding entire device groups like `Disk 1` or `Pool 1` from the UGreen summary page of HA's 'Devices' section,
 - or use copy / paste to go for the pre-made dashboard that we have prepared for you. 
 
-The step-by-step instructions for the latter can be found [here](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/05-%E2%80%90-The-premade-dashboard-page).
+The step-by-step instructions for the latter can be found [here](./05-The-premade-dashboard-page).
 
 <br/>
 
