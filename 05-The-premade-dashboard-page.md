@@ -254,7 +254,7 @@ _**Important to know**_: Yes - in this step we _WANT_ to replace every single li
 
 ```yaml
 title: UGreen NAS
-path: ugreen-nas
+path: ugreen-nas-2026-08-1
 type: sections
 max_columns: 3
 top_margin: false
@@ -1269,15 +1269,29 @@ sections:
                         action: more-info
                       label: |
                         [[[[
-                          const a = entity?.attributes?.['Available Size'];
-                          return '➠ ' + (a ?? '—');
+                          const free =
+                            entity?.attributes?.Free ??
+                            entity?.attributes?.['Available Size'];
+
+                          const formatted = String(free ?? '—')
+                            .replace(/\.00(?=\s|$)/, '');
+
+                          return '➠ ' + formatted;
                         ]]]]
                       icon: |
                         [[[[ return 'mdi:database'; ]]]]
                       state_display: |
                         [[[[
-                          const used = entity?.attributes?.['Used Size'] ?? '—';
-                          const disks = entity?.attributes?.['Disk Count'] ?? '—';
+                          const used =
+                            entity?.attributes?.Used ??
+                            entity?.attributes?.['Used Size'] ??
+                            '—';
+
+                          const disks =
+                            entity?.attributes?.['Disk Count'] ??
+                            entity?.attributes?.['Member Disks']?.length ??
+                            '—';
+
                           return `${used} on ${disks} Disks`;
                         ]]]]
                       name: |
@@ -1408,24 +1422,48 @@ sections:
                         ]]]]
                       label: |
                         [[[[
-                          return '➠ ' + (entity?.attributes?.['Available Size'] ?? '—');
+                          const attribs = entity?.attributes || {};
+                          const free = attribs.Free ?? attribs['Available Size'];
+                          const formatted = String(free ?? '—').replace(/\.00(?=\s|$)/, '');
+                          return `➠ ${formatted}`;
                         ]]]]
                       state_display: |
                         [[[[
                           const attribs = entity?.attributes || {};
+                          const formatSize = value =>
+                            String(value ?? '—').replace(/\.00(?=\s|$)/, '');
+
+                          const usedDisplay = formatSize(
+                            attribs.Used ?? attribs['Used Size']
+                          );
+                          const sizeDisplay = formatSize(
+                            attribs.Size ?? attribs['Total Size']
+                          );
+
                           const pool = attribs.UGNAS_pool_index;
                           const vol = attribs.UGNAS_volume_index;
-                          const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+                          const slug =
+                            states['select.ugreen_nas_lovelace_device_select']
+                              ?.attributes?.selected_slug || '';
                           const base = `sensor.${slug}_pool_${pool}_volume_${vol}`;
-                          const used = Number(hass.states[`${base}_used_size_raw`]?.state);
-                          const total = Number(hass.states[`${base}_total_size_raw`]?.state);
 
-                          if (!Number.isFinite(used) || !Number.isFinite(total) || total <= 0) {
-                            return `<small>${attribs['Used Size'] ?? '—'} of ${attribs['Total Size'] ?? '—'}</small>`;
+                          const summaryUsed = Number.parseFloat(attribs['Used (raw)']);
+                          const summarySize = Number.parseFloat(attribs['Size (raw)']);
+
+                          const used = Number.isFinite(summaryUsed)
+                            ? summaryUsed
+                            : Number(hass.states[`${base}_used_size_raw`]?.state);
+
+                          const size = Number.isFinite(summarySize)
+                            ? summarySize
+                            : Number(hass.states[`${base}_total_size_raw`]?.state);
+
+                          if (!Number.isFinite(used) || !Number.isFinite(size) || size <= 0) {
+                            return `<small>${usedDisplay} of ${sizeDisplay}</small>`;
                           }
 
-                          const percent = Math.round((used * 100) / total);
-                          return `<small>${attribs['Used Size'] ?? '—'} of ${attribs['Total Size'] ?? '—'} (${percent}%)</small>`;
+                          const percent = Math.round((used * 100) / size);
+                          return `<small>${usedDisplay} of ${sizeDisplay} (${percent}%)</small>`;
                         ]]]]
                       styles:
                         card:
@@ -1440,21 +1478,32 @@ sections:
                                 const attribs = entity?.attributes || {};
                                 const pool = attribs.UGNAS_pool_index;
                                 const vol = attribs.UGNAS_volume_index;
-                                const slug = states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+                                const slug =
+                                  states['select.ugreen_nas_lovelace_device_select']
+                                    ?.attributes?.selected_slug || '';
                                 const base = `sensor.${slug}_pool_${pool}_volume_${vol}`;
-                                const used = Number(hass.states[`${base}_used_size_raw`]?.state);
-                                const total = Number(hass.states[`${base}_total_size_raw`]?.state);
 
-                                if (!Number.isFinite(used) || !Number.isFinite(total) || total <= 0) {
+                                const summaryUsed = Number.parseFloat(attribs['Used (raw)']);
+                                const summarySize = Number.parseFloat(attribs['Size (raw)']);
+
+                                const used = Number.isFinite(summaryUsed)
+                                  ? summaryUsed
+                                  : Number(hass.states[`${base}_used_size_raw`]?.state);
+
+                                const size = Number.isFinite(summarySize)
+                                  ? summarySize
+                                  : Number(hass.states[`${base}_total_size_raw`]?.state);
+
+                                if (!Number.isFinite(used) || !Number.isFinite(size) || size <= 0) {
                                   return 'transparent';
                                 }
 
-                                const percent = Math.round((used * 100) / total);
+                                const percent = Math.round((used * 100) / size);
 
                                 let rgb = '0,128,0';
                                 if (percent >= 90) rgb = '178,34,34';
-                                else if (percent >= 75) rgb = '255,165,0';
-                                else if (percent >= 66) rgb = '204,204,0';
+                                else if (percent >= 75) rgb = '255,115,0';
+                                else if (percent >= 66) rgb = '227,176,0';
 
                                 return `linear-gradient(to right,
                                   rgba(${rgb},1) 0%,
@@ -1569,8 +1618,40 @@ sections:
               type: entities
               entities:
                 - entity: text.ugreen_nas_lovelace_entity_filter
-                  name: Filter text
                   icon: mdi:filter-variant
+                  name: |
+                    [[[
+                      const search =
+                        (states['text.ugreen_nas_lovelace_entity_filter']?.state || '').toLowerCase();
+
+                      const selectedSlug =
+                        states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || '';
+
+                      if (!selectedSlug) return 'Filter 0 entities (0)';
+
+                      let total = 0;
+                      let visible = 0;
+
+                      for (const entity of Object.values(states)) {
+                        if (
+                          !entity.entity_id.startsWith(`sensor.${selectedSlug}`) ||
+                          entity.entity_id.endsWith('_raw')
+                        ) {
+                          continue;
+                        }
+
+                        total += 1;
+
+                        if (
+                          search === '' ||
+                          (entity.attributes.friendly_name || '').toLowerCase().includes(search)
+                        ) {
+                          visible += 1;
+                        }
+                      }
+
+                      return `Filter text (${visible}/${total} entities)`;
+                    ]]]
                   card_mod:
                     style:
                       .: |
@@ -1601,11 +1682,17 @@ sections:
                           box-shadow: none !important;
                           border: none !important;
                         }
-                        input {
+
+                        wa-input::part(input) {
                           text-align: left !important;
                           white-space: nowrap !important;
                           overflow: hidden !important;
                           text-overflow: ellipsis !important;
+                        }
+
+                        wa-input::part(input)::placeholder {
+                          color: transparent !important;
+                          opacity: 0 !important;
                         }
               card_mod:
                 style: |
@@ -1716,6 +1803,7 @@ sections:
               grid_options:
                 columns: 24
                 rows: auto
+
 ```
 </details>
 
