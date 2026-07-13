@@ -90,6 +90,8 @@ button_card_templates:
                   return '#5DADE2';
                 case 'Cache':
                   return '#708090';
+                case 'Backup':
+                  return '#8c8c73';
                 default:
                   return '#8B0000';
               }
@@ -126,14 +128,14 @@ button_card_templates:
         - white-space: normal
         - word-break: break-word
         - overflow-wrap: break-word
-        - margin-top: '-1.75vh'
+        - margin-top: "-1.75vh"
         - width: 100%
         - padding: 0 4px
         - height: 7vh
         - overflow: hidden
         - text-overflow: ellipsis
-        - '-webkit-line-clamp': 2
-        - '-webkit-box-orient': vertical
+        - "-webkit-line-clamp": 2
+        - "-webkit-box-orient": vertical
         - font-size: |
             [[[
               const len = entity.state.length;
@@ -205,6 +207,7 @@ button_card_templates:
             `;
           }
         ]]]
+
 ```
 </details>
 
