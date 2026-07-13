@@ -27,7 +27,7 @@ You can revert back to the latest official release version the same way. Just pi
 ### List of changes
 
 - added per-disk firmware version and power-on count entities<br/>
-  ´usage:` filter entities for 'firm' or 'count'
+  `usage:` filter entities for 'firm' or 'count'
 - added per-disk S.M.A.R.T. entities: last run, last result, next run<br/>
   `usage:` filter entities for 'smart'
 - added per-disk and per-pool IOPS and Utilization 0...100% (so far, we only had read / write rates)<br/>
