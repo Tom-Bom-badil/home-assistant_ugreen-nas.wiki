@@ -26,20 +26,21 @@ You can revert back to the latest official release version the same way. Just pi
 
 ### List of changes
 
-- added per-disk firmware version and power-on count entities
-- added per-disk S.M.A.R.T. entities: last run, last result, next run
+- added per-disk firmware version and power-on count entities<br/>
+  usage: filter entities for 'firm' or 'count'
+- added per-disk S.M.A.R.T. entities: last run, last result, next run<br/>
   usage: filter entities for 'smart'
-- added per-disk and per-pool IOPS and Utilization 0...100% (so far, we only had read / write rates)
-  usage: filter entities for 'iops' or 'util'
+- added per-disk and per-pool IOPS and Utilization 0...100% (so far, we only had read / write rates)<br/>
+  usage: filter entities for 'iops' or 'util'<br/>
   reference / credits: #239 / @WyriHaximus
-- added per-job backup entities: one central entity with last result as state and a bunch of additional, very detailed attributes
-  usage: filter entities for 'backup'; also see below
+- added per-job backup entities: one central entity with last result as state and a bunch of additional, very detailed attributes<br/>
+  usage: filter entities for 'backup'; also see below<br/>
   reference / credits: #223 / @mattbue
-- added per-disk support for stand-alone disks (now handled like any other disk)
-  usage: go to 'devices and services', click the NAS configuration, then the new 'adopt' button; use the 'forget' button to remove those disks if you ever decide to put them into a pool / RAID
+- added per-disk support for stand-alone disks (now handled like any other disk)<br/>
+  usage: go to 'devices and services', click the NAS configuration, then the new 'adopt' button; use the 'forget' button to remove those disks if you ever decide to put them into a pool / RAID<br/>
   reference / credits: #227 / @LainX84
 - adjusted dashboard and button_card_templates for the new entities
-- reworked text on entity filter on the example dashobard - now showing total entities and filtered entities counts
+- reworked text on entity filter box on the example dashboard - now showing total entities and filtered entities counts
 
 <img alt="image1" src="images/10/2026-08-01_dashboard.png" />
 
