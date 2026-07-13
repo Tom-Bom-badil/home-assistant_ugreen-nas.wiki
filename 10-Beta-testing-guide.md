@@ -26,17 +26,19 @@ You can revert back to the latest official release version the same way. Just pi
 
 ### List of changes
 
+- added per-disk firmware version and power-on count entities
 - added per-disk S.M.A.R.T. entities: last run, last result, next run
   usage: filter entities for 'smart'
 - added per-job backup entities: one central entity with last result as state and a bunch of additional, very detailed attributes
-  usage: filter for entities 'backup'; also see below
+  usage: filter entities for 'backup'; also see below
 - added per-disk support for stand-alone disks (now handled like any other disk)
-  usage: go to 'devices and services', click the NAS and click the new 'adopt' button; use the 'forget' button to remove those disks
+  usage: go to 'devices and services', click the NAS configuration, then the new 'adopt' button; use the 'forget' button to remove those disks if you ever decide to put them into a pool / RAID
 - adjusted dashboard and button_card_templates for the new entities
 - reworked text on entity filter on the example dashobard - now showing total entities and filtered entities counts
 
+<img alt="image1" src="images/10/2026-08-01_dashboard.png" />
 
-### Userful: Backup overview
+### Useful: Backup overview
 
 The new _backup_ management feature comes with one entity per configured backup (click it, choose 'details' in the menu to see the attributes). Also, a new select has been added to select from all auto-detected backups, along with a 'start' and a 'stop' button.
 
