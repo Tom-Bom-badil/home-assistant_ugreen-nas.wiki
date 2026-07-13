@@ -19,7 +19,7 @@ You can revert back to the latest official release version the same way. Just pi
 > After installing the beta, HA will probably show you an update note on the integration. If you want to continue with the beta, don't install the offered 'update', as it will automatically revert back to the latest release version:<br/><p align="center"><img width=90% alt="image1" src="images/10/update_note.png" /></p>
 
 
-## Current beta: v2026.08.1-beta1
+## Upcoming beta: v2026.08.1-beta1
 
 > [!NOTE]
 > This version comes with some changes to the dashboard. Please make sure you walk through the dashboard installation procedure again and replace both the code for the dashboard page as well as the code for the button_card_templates. Sorry for that, but as long as HA doesn't provide a mechanism for automatic dashboard updating, this is the only way how to do this.
@@ -29,10 +29,15 @@ You can revert back to the latest official release version the same way. Just pi
 - added per-disk firmware version and power-on count entities
 - added per-disk S.M.A.R.T. entities: last run, last result, next run
   usage: filter entities for 'smart'
+- added per-disk and per-pool IOPS and Utilization 0...100% (so far, we only had read / write rates)
+  usage: filter entities for 'iops' or 'util'
+  reference / credits: #239 / @WyriHaximus
 - added per-job backup entities: one central entity with last result as state and a bunch of additional, very detailed attributes
   usage: filter entities for 'backup'; also see below
+  reference / credits: #223 / @mattbue
 - added per-disk support for stand-alone disks (now handled like any other disk)
   usage: go to 'devices and services', click the NAS configuration, then the new 'adopt' button; use the 'forget' button to remove those disks if you ever decide to put them into a pool / RAID
+  reference / credits: #227 / @LainX84
 - adjusted dashboard and button_card_templates for the new entities
 - reworked text on entity filter on the example dashobard - now showing total entities and filtered entities counts
 
