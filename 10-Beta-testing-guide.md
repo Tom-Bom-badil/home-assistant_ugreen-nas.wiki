@@ -45,7 +45,7 @@ You can revert back to the latest official release version the same way. Just pi
 
 <img alt="image1" src="images/10/2026-08-01_dashboard.png" />
 
-### Useful: Backup overview
+### Useful: Card code for backup overview
 
 The new _backup_ management feature comes with one entity per configured backup (click it, choose 'details' in the menu to see the attributes). Also, a new select has been added to select from all auto-detected backups, along with a 'start' and a 'stop' button.
 
