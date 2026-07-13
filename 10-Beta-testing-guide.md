@@ -56,7 +56,7 @@ As the current layout of the example dashboard is pretty much filled up, here a 
 **Installation:**
 - make a new card on any dashboard
 - choose 'Show code editor' (bottom left)
-- delet the auto-generated code
+- delete the auto-generated code
 - copy/paste the following code into the editor
 - save, done
 
