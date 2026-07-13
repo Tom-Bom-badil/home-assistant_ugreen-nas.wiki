@@ -39,7 +39,7 @@ You can revert back to the latest official release version the same way. Just pi
 - added per-disk support for stand-alone disks (now handled like any other disk)<br/>
   `usage:` go to 'devices and services', click the NAS configuration, then the new 'adopt' button; use the 'forget' button to remove those disks if you ever decide to put them into a pool / RAID<br/>
   `reference / credits:` #227 / @LainX84
-- adjusted dashboard and button_card_templates for the new entities
+- adjusted dashboard and button_card_templates for the new entities<br/>
   `usage:` make sure you update both page/view and button_card_templates:
 - reworked text on entity filter box on the example dashboard - now showing total entities and filtered entities counts
 
