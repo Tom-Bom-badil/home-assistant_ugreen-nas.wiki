@@ -40,6 +40,4 @@
   * [Disk list](./03-Device-API#6-disk-list)
 * [Share your API responses!](./03-Device-API#share-your-responses)
 
-## [🔥 Recent changes](./09-Change-log)
-
 ## [🔥 Beta testing guide](./10-Beta-testing-guide)
