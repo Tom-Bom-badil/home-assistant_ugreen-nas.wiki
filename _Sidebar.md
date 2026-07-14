@@ -1,5 +1,7 @@
 ## [📚 Home](./Home)
 
+## [🔥 Beta testing guide](./10-Beta-testing-guide)
+
 ## [🛠️ Installation](./04-Installation-of-the-integration)
 * [Before you start](./04-Installation-of-the-integration#-before-you-begin-please-read)
 * [Adding the Integration to HA](./04-Installation-of-the-integration#-step-1-add-the-integration-to-home-assistant)
@@ -39,5 +41,3 @@
   * [Storage pools](./03-Device-API#5-storage-pools)
   * [Disk list](./03-Device-API#6-disk-list)
 * [Share your API responses!](./03-Device-API#share-your-responses)
-
-## [🔥 Beta testing guide](./10-Beta-testing-guide)
