@@ -48,7 +48,7 @@ You can revert back to the latest official release version the same way. Just pi
 - reworked text on entity filter box on the example dashboard - now showing total entities and filtered entities counts
 
 > [!NOTE]
-> **Update on the backup job entities:** As per [this](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions/223) feature request and following discussion, it seems to be that only backup jobs of the current user are listed. So, if you want to manage backup jobs from within HA, you will need to log on the the NAS with your dedicated HA-User and define the backup jobs by using this user account. Not sure if this is a bug or a feature of UGOS - if you want to test this on your own: Define a backup job in the Web GUI as one user, then logon with another account. The backup list will be empty for that other account.
+> **Update on the backup job entities:** As per [this](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/discussions/223) feature request and following discussion, it seems to be that only backup jobs of the current user are listed. So, if you want to manage backup jobs from within HA, you will need to log on to the NAS with your dedicated HA-User and define the backup jobs by using this user account (not sure if this is a bug or a feature of UGOS). If you want to test this on your own: Define a backup job in the Web GUI as one user, log off, log on with another user account. The backup list will be empty for that other account.
 
 <img alt="image1" src="images/10/2026-08-01_dashboard.png" />
 
