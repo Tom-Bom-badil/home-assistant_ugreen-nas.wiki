@@ -1,6 +1,12 @@
 ## [📚 Home](./Home)
 
-## [🔥 Beta testing guide](./10-Beta-testing-guide)
+* [🔥 For beta testers](./10-Beta-testing-guide)
+* [🧑‍💻 For developers](./08-Contributions-workflow)
+
+## [💡 How this works](./02-How-this-works)
+* [Overview](./02-How-this-works#-the-main-components)
+* [What? T-O-K-E-N???](./02-How-this-works#-what-t-o-k-e-n)
+* [Got it, what's next?](./02-How-this-works#-ok-got-it-and-then)
 
 ## [🛠️ Installation](./04-Installation-of-the-integration)
 * [Before you start](./04-Installation-of-the-integration#-before-you-begin-please-read)
@@ -26,12 +32,7 @@
   * [Pre-made summaries](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one)#%EF%B8%8F-the-pre-made-summary-entities)
   * [Example for use](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one)#%EF%B8%8F-using-the-summary-entities)
 
-## [💡 How this works](./02-How-this-works)
-* [Overview](./02-How-this-works#-the-main-components)
-* [What? T-O-K-E-N???](./02-How-this-works#-what-t-o-k-e-n)
-* [Got it, what's next?](./02-How-this-works#-ok-got-it-and-then)
-
-## [🖥️ The device API](./03-Device-API)
+## [🖥️ Appendix: The device API](./03-Device-API)
 * [How to obtain your token](./03-Device-API#authentication---how-to-get-your-token)
 * [The API endpoints](./03-Device-API#valid-endpoints-and-how-to-query-them)
   * [System information](./03-Device-API#1-system-information)
