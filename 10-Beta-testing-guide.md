@@ -38,7 +38,7 @@ You can revert back to the latest official release version the same way. Just pi
 - added per-job backup entities: one central entity with last result as state and a bunch of additional, very detailed attributes<br/>
   `usage:` filter entities for 'backup'; also see below<br/>
   `reference / credits:` #223 / @mattbue
-- added "Visit" button on device page
+- added 'Visit' button on device page<br/>
   `usage:` go to the HA device page (settings menu) and click the button to open the UGOS Web GUI<br/>
   `reference / credits:` #241 / @mattbue
 - added new entity category `backup` to enable easier filtering for backup entities
