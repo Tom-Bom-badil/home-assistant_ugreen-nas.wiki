@@ -1,9 +1,13 @@
 
 <br/>
 
-Most likely, the pre-made dashboard will _not_ fit your individual NAS configuration and design needs.
+Most likely, the pre-made dashboard will _not_ fit your individual NAS configuration and design needs:
 
-There are just too many NAS models, NAS configurations and display resolutions / aspect ratios out there to make a 'one-size-fits-all' dashboard.
+<a href="images/05/example_dashboard.png">
+  <img alt="Example dashboard" src="images/05/example_dashboard.png" />
+</a>
+
+<br/>There are just too many NAS models, NAS configurations and display resolutions / aspect ratios out there to make a 'one-size-fits-all' dashboard.
 
 Users have reported a wide range of setups - from 2-bay NAS systems with a single basic disk to fully equipped 8-bay models with two additional NVMe SSDs (=10 disks total) plus UPS, external HDD for backups and GPU connection. Some use 4:3 screens, some 16:9, some wide screens. Some just want to work on their smartphone.
 
