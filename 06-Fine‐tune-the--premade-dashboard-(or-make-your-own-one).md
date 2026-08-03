@@ -10,7 +10,9 @@ In the default configuration, the dashboard is specifically configured for my ow
 
 ## 🛠️ Changing the picture
 
- To change the picture, go to `Settings > Devices and Services > UGREEN NAS > Your NAS > ⚙️`. In the bottom field, just enter a valid file name + extension for the picture to display (unfortunately, HA/Lovelace has no built-in function to just display a `select` drop down here):
+<br/>
+
+To change the picture, go to `Settings > Devices and Services > UGREEN NAS > Your NAS > ⚙️`. In the bottom field, just enter a valid file name + extension for the picture to display (unfortunately, HA/Lovelace has no built-in function to just display a `select` drop down here):
 
 <a href="images/05/changing_picture.png">
   <img width="50%" alt="Changing the picture" src="images/05/changing_picture.png" />
@@ -22,13 +24,15 @@ This is a list of the default pictures that are shipped with the integration, in
   <img width="100%" alt="Default picture file names" src="images/05/default_model_pics.png" />
 </a>
 
- If you want to add your own pictures: Put your image into HA's `www/community/ugreen` folder. This is the path where the example dashboard will look for any picture files.
+If you want to add your own pictures: Put your image into HA's `www/community/ugreen` folder. This is the path where the example dashboard will look for any picture files.
 
 _Note: After changing the picture, you might need to clear the browser cache or even hard-reload the page to make it appear._
 
 <br/>
 
 ## 🛠️ Changing the height of the entities section
+
+<br/>
 
 <a href="images/05/changing_entities_height.png">
   <img width="100%" alt="Changing entities height" src="images/05/changing_entities_height.png" />
@@ -43,6 +47,8 @@ To change the height of the entities section, e.g. to make it fit to the bottom 
 <br/>
 
 ## 🛠️ Changing the number of disks / pools / volumes per row
+
+<br/>
 
 The top-right section of the example dashboard consists of the 3 main cards A...C (the 'outer' cards), which have a pre-defined number of columns each.
 
@@ -68,6 +74,8 @@ _Example (disk columns increased from 4 to 5 on the NAS settings):_
 <br/>
 
 ## 🛠️ Creating your own dashboard controls
+
+<br/>
 
 ### The pre-made entities for controls
 
@@ -99,6 +107,8 @@ The integration comes with some button and select entities that can be used for 
 <br/>
 
 ### 🛠️ Using the control entities
+
+<br/>
 
 **Example 1: Displaying fan mode buttons**
 
@@ -172,9 +182,11 @@ _Result - 3 buttons that control the system's fan settings:_
   <img height="120" alt="Fan mode buttons" src="images/05/button_example.png"/>
 </a>
 
-<br/><br/>
+<br/>
 
 ---
+
+<br/>
 
 **Example 2: Displaying backup overview and control entities**
 
@@ -783,14 +795,18 @@ backup_history:
 _Result - a backup control card:_
 
 <a href="images/10/2026-08-01_new_backup_jobs.png">
-  <img height="120" alt="Fan mode buttons" src="images/10/2026-08-01_new_backup_jobs.png"/>
+  <img alt="Backup Control" src="images/10/2026-08-01_new_backup_jobs.png"/>
 </a>
 
-<br/><br/>
+<br/>
 
 ---
 
+<br/>
+
 ### 🛠️ The pre-made summary entities
+
+<br/>
 
 In case you want to build your own visualization for NAS components, it is recommended to use the `summary` entities that come with the integration:
 
