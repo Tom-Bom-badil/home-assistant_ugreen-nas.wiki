@@ -28,7 +28,7 @@
 * [Changing column counts](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one)#%EF%B8%8F-changing-the-number-of-disks--pools--volumes-per-row)
 * [Creating your own controls](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one)#%EF%B8%8F-creating-your-own-dashboard-controls)
   * [Pre-made regular entitites](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one)#the-pre-made-entities-for-controls)
-  * [Example: Fan mode buttons, backup control](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one)#%EF%B8%8F-using-the-control-entities)
+  * [Examples: Fan mode buttons, backup control](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one)#%EF%B8%8F-using-the-control-entities)
   * [Pre-made summary entities](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one)#%EF%B8%8F-the-pre-made-summary-entities)
   * [Example: Auto-generated disk buttons](./06-Fine‐tune-the--premade-dashboard-(or-make-your-own-one)#%EF%B8%8F-using-the-summary-entities)
 
