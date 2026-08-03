@@ -49,6 +49,8 @@ Special thanks for ideas, feature requests and testing go out to: @WyriHaximus (
 
   <img alt="image1" src="https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/images/10/2026-08-01_new_backup_jobs.png" />
 
+You can find the code for the above card [here](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/06-Fine%E2%80%90tune-the--premade-dashboard-(or-make-your-own-one)#%EF%B8%8F-using-the-control-entities).
+
 > [!NOTE]
 > The UGOS API limits the reported backup tasks to the currently logged on user only. There is no known way (not even in the UGOS Web GUI or the UGOS app made by Ugreen) to display _all_ configured backups of _all_ users.
 
