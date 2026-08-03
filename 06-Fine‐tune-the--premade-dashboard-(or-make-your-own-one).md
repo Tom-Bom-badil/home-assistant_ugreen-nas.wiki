@@ -823,7 +823,7 @@ In case you want to build your own visualization for NAS components, it is recom
   <img width="100%" alt="Fan mode buttons" src="images/05/summary_entities_overview.png"/>
 </a>
 
-Summary entities automatically collect all separate entities of a specific component and expose their states as attributes:
+Summary entities automatically collect all separate entities of a specific component and expose their states as own attributes at a single place. So, you don't have to filter and iterate over dozens of entities to collect all information about a specific component:
 
 <a href="images/05/summary_entities_details.png">
   <img width="100%" alt="Fan mode buttons" src="images/05/summary_entities_details.png"/>
