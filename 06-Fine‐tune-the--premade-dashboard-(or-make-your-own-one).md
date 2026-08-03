@@ -1,10 +1,13 @@
-Most likely, the pre-made dashboard will _not_ fit your individual NAS configuration.
 
-Users have reported a wide range of setups - from 2-bay NAS systems with a single basic disk to fully equipped 8-bay models with two NVMe SSDs (=10 disks total).
+<br/>
 
-There are just too many NAS models, NAS configurations and end device resolutions / aspect ratios out there to make a 'one-size-fits-all' dashboard.
+Most likely, the pre-made dashboard will _not_ fit your individual NAS configuration and design needs.
 
-In the default configuration, the dashboard is specifically configured for my own setup: A DXP4800+ with 2 NVME's and 2 SSD's (=4 disks in 2 pools with 2 volumes, no cache), usually displayed on my WQHD 16:9 PC screen. But as the entire dashboard is made of separate cards, it is easy to change and adjust this.
+There are just too many NAS models, NAS configurations and display resolutions / aspect ratios out there to make a 'one-size-fits-all' dashboard.
+
+Users have reported a wide range of setups - from 2-bay NAS systems with a single basic disk to fully equipped 8-bay models with two additional NVMe SSDs (=10 disks total) plus UPS, external HDD for backups and GPU connection. Some use 4:3 screens, some 16:9, some wide screens. Some just want to work on their smartphone.
+
+In the default configuration, the pre-made example dashboard is specifically configured for my own setup: A DXP4800+ with 2 NVME's and 2 SSD's (=4 disks in 2 pools with 2 volumes, no cache), usually displayed on my WQHD 16:9 PC screen. But as the entire dashboard is made of separate cards, it is easy to change and adjust this configuration to your needs.
 
 <br/>
 
