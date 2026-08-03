@@ -1,5 +1,6 @@
 ## [📚 Home](./Home)
 
+* [🎈 List of recent changes](./09-Change-log)
 * [🔥 For beta testers](./10-Beta-testing-guide)
 * [🧑‍💻 For developers](./08-Contributions-workflow)
 
