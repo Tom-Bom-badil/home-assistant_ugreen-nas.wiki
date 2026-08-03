@@ -1,7 +1,7 @@
 # Changes in v2026.08
 
 > [!IMPORTANT]
-> If you are using the premade example dashboard, please replace your existing code of both the Dasboard YAML and the Page YAML after updating the integration with the [latest code](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/05-The-premade-dashboard-page#%EF%B8%8F-step-1-the-button-card-template). Just copy/paste the new code over the existing one.
+> If you are using the premade / example dashboard, please replace your existing code of both the Dasboard YAML and the Page YAML after updating the integration with the [latest code](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/05-The-premade-dashboard-page#%EF%B8%8F-step-1-the-button-card-template). Just copy/paste the new code over the existing one.
 
 <img alt="image1" src="https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/images/10/2026-08-01_dashboard.png" />
 
