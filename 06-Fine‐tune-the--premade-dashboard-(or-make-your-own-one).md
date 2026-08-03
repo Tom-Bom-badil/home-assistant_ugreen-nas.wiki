@@ -102,10 +102,17 @@ The integration comes with some button and select entities that can be used for 
 
 **Example 1: Displaying fan mode buttons**
 
-This is an example how to use above mentioned entities for fan control (replace the `ugreen_nas` in the entity names with the name of your NAS):
+This is an example how to use above mentioned entities for fan control (replace the `ugreen_nas` in the entity names with the name of your NAS, this particular (small) example doesn't auto-discover it).
+
+<br/>**Installation:**
+- make a new card on any dashboard
+- choose 'Show code editor' (bottom left)
+- delete the auto-generated code
+- copy/paste the following code into the editor
+- save, done
 
 <details>
-<summary>Click here to show / hide the card code - use the button to copy all at once</summary>
+<summary>Click here to show / hide the final card code - use the button to the right to copy all at once</summary>
 
 ```yaml
 type: horizontal-stack
@@ -181,7 +188,7 @@ The new _backup management_ feature comes with one entity per configured backup 
 - save, done
 
 <details>
-<summary>Click here to show / hide the card code - use the button to copy all at once</summary>
+<summary>Click here to show / hide the final card code - use the button to the right to copy all at once</summary>
 
 ```yaml
 type: custom:button-card
@@ -775,7 +782,11 @@ backup_history:
 
 _Result - a backup control card:_
 
-<img alt="image1" src="images/10/2026-08-01_new_backup_jobs.png" />
+<a href="images/10/2026-08-01_new_backup_jobs.png">
+  <img height="120" alt="Fan mode buttons" src="images/10/2026-08-01_new_backup_jobs.png"/>
+</a>
+
+<br/><br/>
 
 ---
 
