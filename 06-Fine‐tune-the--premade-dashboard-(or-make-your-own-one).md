@@ -171,11 +171,7 @@ _Result - 3 buttons that control the system's fan settings:_
 
 **Example 2: Displaying backup overview and control entities**
 
-The new _backup_ management feature comes with one entity per configured backup (click it, choose 'details' in the menu to see the attributes). Also, a new select has been added to select from all auto-detected backups, along with a 'start' and a 'stop' button.
-
-As the current layout of the example dashboard is pretty much filled up, here a separate card that you can use on any other dashboard (yes, again it's quite a lot of code; I'll optimize it at a later stage):
-
-<img alt="image1" src="images/10/2026-08-01_new_backup_jobs.png" />
+The new _backup management_ feature comes with one entity per configured backup (click it, choose 'details' in the menu to see the attributes). Also, a new select has been added to select from all auto-detected backups, along with a 'start' and a 'stop' button.
 
 <br/>**Installation:**
 - make a new card on any dashboard
@@ -777,7 +773,9 @@ backup_history:
 
 </details>
 
-<br/>I'm currently developing an idea on how to place this on the example dashboard, too - but this will require a little more time, as it requires a major rework of the dashboard.
+_Result - a backup control card:_
+
+<img alt="image1" src="images/10/2026-08-01_new_backup_jobs.png" />
 
 ---
 
