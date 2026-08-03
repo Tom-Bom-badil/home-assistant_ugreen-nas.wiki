@@ -1,3 +1,123 @@
+# Changes in v2026.08
+
+> [!IMPORTANT]
+> If you are using the premade example dashboard, please replace your existing code of both the Dasboard YAML and the Page YAML after updating the integration with the [latest code](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/05-The-premade-dashboard-page#%EF%B8%8F-step-1-the-button-card-template). Just copy/paste the new code over the existing one.
+
+<img alt="image1" src="https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/images/10/2026-08-01_dashboard.png" />
+
+## Credits
+
+Special thanks for ideas, feature requests and testing go out to: @WyriHaximus (#239), @mattbue (#223 and #241) and @LainX84 (#227).
+
+## New features
+
+### 👉 Stand-alone disk support
+
+* Added support for disks that are installed in the NAS but are not assigned to a storage pool or SSD cache.
+* Added a **Stand-alone disks: Adopt** button to detect and add currently unassigned disks.
+* Adopted disks are represented as separate Home Assistant devices with their own configuration, status, performance and S.M.A.R.T. entities.
+* Manufacturer, model and serial number are added to the device information where available.
+* Added an individual **Forget** button for every adopted stand-alone disk.
+* Forgetting a disk also removes its associated entities and device-registry entry.
+
+### 👉 Backup task monitoring and control
+
+* Added automatic discovery of configured UGOS **Sync & Backup** tasks.
+* Added one sensor for every discovered backup task.
+* Backup task sensors report the following states:
+
+  * `running`
+  * `successful`
+  * `failed`
+  * `disabled`
+  * `never_run`
+* Backup task sensors provide additional information including:
+
+  * current progress
+  * source and destination
+  * protocol and backup type
+  * configured schedule
+  * last and next backup
+  * duration and message of the latest run
+  * history of the five most recent completed runs
+* Added a **Backup Task** select entity for choosing a backup task.
+* Added global **Backup: Start** and **Backup: Stop** buttons for the selected task.
+* Starting a backup task that is already running is now ignored.
+* Added a **Show Connections of All Users** sensor reflecting the corresponding UGOS administrator-mode setting.
+* Added the new entity category `Backup` for all backup-related entities.
+* Added a dedicated color for backup entities to the supplied dashboard button-card template.
+
+  <img alt="image1" src="https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/images/10/2026-08-01_new_backup_jobs.png" />
+
+> [!NOTE]
+> The UGOS API limits the reported backup tasks to the currently logged on user only. There is no known way (not even in the UGOS Web GUI or the UGOS app made by Ugreen) to display _all_ configured backups of _all_ users.
+
+### 👉 Extended disk and volume monitoring
+
+* Added **Read IOPS**, **Write IOPS** and **Utilization** sensors for disks.
+* Added **Read IOPS**, **Write IOPS** and **Utilization** sensors for volumes.
+* Added additional disk information and S.M.A.R.T. entities:
+
+  * firmware version
+  * power-on count
+  * result of the latest S.M.A.R.T. test
+  * date of the latest S.M.A.R.T. test
+  * date of the next scheduled S.M.A.R.T. test
+
+## Improvements
+
+###  👉 Storage discovery and disk mapping
+
+* Improved matching of disks across the different UGOS API responses.
+* Storage discovery now supports systems without storage pools instead of stopping when no pool is returned.
+* Pool disks, cache disks and stand-alone disks now use a shared and more robust discovery implementation.
+* Added better handling for incomplete or unavailable pool and disk API responses.
+* Disk status and S.M.A.R.T. result codes are now mapped to more descriptive states.
+
+###  👉 Storage summary sensors
+
+* Disk summary names are now derived from their physical SATA or NVMe slots where possible.
+* Pool summaries now include:
+
+  * member disk names
+  * physical member slots
+* Capacity information is presented more consistently as:
+
+  * Size
+  * Used
+  * Free
+* Raw capacity values in bytes are retained as additional attributes.
+* Frequently changing performance values such as transfer rates, IOPS and utilization are no longer duplicated in summary attributes.
+* Improved handling of missing, unknown and unavailable child entities.
+
+###  👉 Home Assistant device pages
+
+* Added the NAS web interface as the device configuration URL.
+* Home Assistant now displays a **Visit** link on the main NAS device page.
+
+### 👉 Naming corrections
+
+* Renamed LAN `Model` to `Mode`.
+* Renamed disk `Pool Name` to `On Pool`.
+* Renamed disk `Used For` to `Used In`.
+
+## Internal improvements
+
+* Consolidated backup polling into the existing configuration coordinator.
+* Centralized backup task discovery and shared backup data handling.
+* Added dynamic entity descriptions for backup task sensors, selection and controls.
+* Removed temporary diagnostic logging used during backup implementation.
+* Improved entity and device cleanup when removing stand-alone disks.
+* Refactored and formatted several integration modules for improved readability and maintainability.
+
+## Version
+
+* Updated integration version from `v2026.07.1` to `v2026.08.1`.
+
+
+---
+
+
 # Changes in v2026.05
 
 
