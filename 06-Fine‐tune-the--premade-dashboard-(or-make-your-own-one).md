@@ -44,7 +44,7 @@ To change the height of the entities section, e.g. to make it fit to the bottom 
   <img width="50%" alt="Changing entities height" src="images/05/changing_entities_height2.png" />
 </a>
 
-<br/>
+<br/><br/>
 
 ## 🛠️ Changing the number of disks / pools / volumes per row
 
@@ -109,6 +109,8 @@ The integration comes with some button and select entities that can be used for 
 ### 🛠️ Using the control entities
 
 <br/>
+
+---
 
 **Example 1: Displaying fan mode buttons**
 
@@ -190,7 +192,7 @@ _Result - 3 buttons that control the system's fan settings:_
 
 **Example 2: Displaying backup overview and control entities**
 
-The new _backup management_ feature comes with one entity per configured backup (click it, choose 'details' in the menu to see the attributes). Also, a new select has been added to select from all auto-detected backups, along with a 'start' and a 'stop' button.
+The new _backup management_ feature introduced with v2026.08 comes with one entity per configured backup (click it, choose 'details' in the menu to see the attributes). Also, a new select has been added to select from all auto-detected backups, along with a 'start' and a 'stop' button.
 
 <br/>**Installation:**
 - make a new card on any dashboard
