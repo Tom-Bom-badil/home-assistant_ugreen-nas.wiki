@@ -113,7 +113,7 @@ The integration comes with some button and select entities that can be used for 
 
 <br/>
 
-### 🛠️ Using the control entities
+### 🛠️ Example: Using the control entities
 
 <br/>
 
@@ -833,10 +833,11 @@ Any attribute will be updated immediately when the corresponding entity is updat
 
 There are many Lovelace cards around that can make use of entity attributes, like e.g. `custom:auto-entities` or the `custom:button-card`.
 
-> [NOTE]
-> Summary entities are excluded from the recorder, as this would log redundant data, significantly increase system load, and unnecessarily grow your database (a lot!).
+<br/>
 
-### 🛠️ Using the summary entities
+### 🛠️ Example: Using the summary entities
+
+<br/>
 
 Before we start, it is important to know that the entities of this integration always have some additional attributes, like e.g.:
 
