@@ -254,7 +254,7 @@ _**Important to know**_: Yes - in this step we _WANT_ to replace every single li
 
 ```yaml
 title: UGreen NAS
-path: ugreen-nas-2026-08-1
+path: ugreen-nas-2026-08-2
 type: sections
 max_columns: 3
 top_margin: false
@@ -701,8 +701,18 @@ sections:
                   entity: |
                     [[[
                       const slug =
-                        states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || 'ugreen_nas';
-                      return `select.${slug}_fan_mode`;
+                        states['select.ugreen_nas_lovelace_device_select']
+                          ?.attributes?.selected_slug || 'ugreen_nas';
+
+                      const exact = `select.${slug}_fan_mode`;
+
+                      return states[exact]
+                        ? exact
+                        : Object.keys(states).find(
+                            entityId =>
+                              entityId.startsWith('select.') &&
+                              entityId.endsWith(`_${slug}_fan_mode`)
+                          ) || exact;
                     ]]]
                   card_mod:
                     style:
@@ -809,8 +819,18 @@ sections:
                   entity: |
                     [[[
                       const slug =
-                        states['select.ugreen_nas_lovelace_device_select']?.attributes?.selected_slug || 'ugreen_nas';
-                      return `select.${slug}_power_mode`;
+                        states['select.ugreen_nas_lovelace_device_select']
+                          ?.attributes?.selected_slug || 'ugreen_nas';
+
+                      const exact = `select.${slug}_power_mode`;
+
+                      return states[exact]
+                        ? exact
+                        : Object.keys(states).find(
+                            entityId =>
+                              entityId.startsWith('select.') &&
+                              entityId.endsWith(`_${slug}_power_mode`)
+                          ) || exact;
                     ]]]
                   card_mod:
                     style:
@@ -1831,6 +1851,6 @@ As more and more information has been added to this section, this has been moved
 <img width="30%" alt="image8" src="https://github.com/user-attachments/assets/f9f964e2-0d8f-4190-8cc8-6d1bf7eecdd2" />&nbsp;&nbsp;&nbsp;&nbsp;<img width="30%" alt="image7" src="https://github.com/user-attachments/assets/56856170-ef04-41f2-ba7e-ce4d74df854f" /><br/><br/>
 - **✅ Feature:** Disks statuses and temperatures not yet implemented as separate card (Status: Planned for implementation. There will be an auto-entity element, replacing the top right text with a list disc-by-disc with colorized status icon + text + current temperature).<br/><br/>
 - **✅ Feature:** Picture to be replaced with picture-elements card (Status: Planned for implementation. This will allow for moving the current status texts top-right onto the picture, making room for above disks status card).<br/><br/>
-- **💯 Design:** Card colors still to be 'optimized' - I picked the first colors that came into my mind when grouping the cards by new attribute `nas_part_category`.<br/><br/>
-- **💯 Design/Feature:** From it's beginning I was closely monitoring the development of [Benjamin's Gauge Card Pro](https://github.com/benjamin-dcs/gauge-card-pro) for some of my other projects. This card will provides a real gradient in gauges, plus the possibility to display additional information. It's tempting me to utilize it within this project; however, this would one more dependency to be installed.<br/><br/>
+- **✅ Design:** Card colors still to be 'optimized' - I picked the first colors that came into my mind when grouping the cards by new attribute `nas_part_category`.<br/><br/>
+- ~~**💯 Design/Feature:** From it's beginning I was closely monitoring the development of [Benjamin's Gauge Card Pro](https://github.com/benjamin-dcs/gauge-card-pro) for some of my other projects. This card will provides a real gradient in gauges, plus the possibility to display additional information. It's tempting me to utilize it within this project; however, this would one more dependency to be installed.~~<br/><br/>
 - **💯 Design:** In the end, all current elements would need a final polishing, and probably also code optimization. Help is always appreciated - any takers / volunteers? ;)
