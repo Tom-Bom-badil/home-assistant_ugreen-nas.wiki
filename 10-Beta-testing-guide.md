@@ -20,6 +20,37 @@ You can revert back to the latest official release version the same way. Just pi
 
 <br/>
 
+## List of changes: v2026.09.1-beta2
+
+### Bug fixes
+- removed S.M.A.R.T. entities introduced in v2026.08, as they are preventing disk sleep (please delete obsolete SMART entities that become unavailable after this)
+- improve API error logging even when the returned error is empty
+
+
+## List of changes: v2026.09.1-beta2
+
+### Added
+- optional two-factor authentication support using authenticator app codes.
+- trusted-device registration for UGOS accounts with 2FA enabled.
+- a separate Advanced settings step to the integration options flow.
+- new languages for setup & options flow: ja (jp), ko, zh-Hans (cn), zh-Hant (cn), nl, pt, sv, da, nb (no), fi.
+
+### Changed
+- unified normal login and 2FA enrollment to use the same internal authentication mechanism.
+- moved polling intervals and example-dashboard settings out of the main options page.
+- updated all included translations for the revised options flow.
+
+### Fixed
+- stabilized entity IDs for the Fan Mode and Power Mode selects.
+- fixed example-dashboard compatibility with newly created mode-select entities.
+- fixed cache-pool and cache-disk key parsing.
+- fixed incorrect assignment of cache disks to the wrong pool or cache device.
+- fixed incorrect cache-device names, metadata, and device hierarchy caused by the parsing error.
+
+### Notes
+- two-factor authentication currently supports authenticator app codes only, Email-based 2FA codes are not supported.
+
+
 ## List of changes: v2026.08.1-beta1
 
 > [!NOTE]
