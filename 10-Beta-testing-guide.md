@@ -27,7 +27,7 @@ You can revert back to the latest official release version the same way. Just pi
 - improve API error logging even when the returned error is empty
 
 
-## List of changes: v2026.09.1-beta2
+## List of changes: v2026.09.1-beta1
 
 ### Added
 - optional two-factor authentication support using authenticator app codes.
