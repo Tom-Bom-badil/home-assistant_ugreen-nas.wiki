@@ -219,15 +219,15 @@ show_name: false
 show_state: false
 show_label: false
 tap_action:
-action: none
+  action: none
 hold_action:
-action: none
+  action: none
 double_tap_action:
-action: none
+  action: none
 triggers_update: all
 styles:
-card:
-    - background: "#283235"
+  card:
+    - background: '#283235'
     - border: 1px solid "#808080"
     - border-radius: 12px
     - box-shadow: none
@@ -235,15 +235,15 @@ card:
     - overflow: hidden
     - display: |
         [[[
-        const slug =
+          const slug =
             states['select.ugreen_nas_lovelace_device_select']
-            ?.attributes?.selected_slug || 'ugreen_nas';
+              ?.attributes?.selected_slug || 'ugreen_nas';
 
-        return states[`select.${slug}_backup_task`]
+          return states[`select.${slug}_backup_task`]
             ? 'block'
             : 'none';
         ]]]
-grid:
+  grid:
     - grid-template-areas: |
         "backup_select backup_action"
         "backup_history backup_history"
@@ -253,364 +253,364 @@ grid:
     - row-gap: 0.6vh
     - align-items: stretch
 custom_fields:
-backup_select:
+  backup_select:
     card:
-    type: custom:button-card
-    entity: none
-    tap_action:
+      type: custom:button-card
+      entity: none
+      tap_action:
         action: none
-    hold_action:
+      hold_action:
         action: none
-    double_tap_action:
+      double_tap_action:
         action: none
-    styles:
+      styles:
         card:
-        - height: 5.5vh
-        - background: transparent
-        - box-shadow: none
-        - border: none
-        - padding: 0
-        - margin: 0
-        - border-radius: 0
+          - height: 5.5vh
+          - background: transparent
+          - box-shadow: none
+          - border: none
+          - padding: 0
+          - margin: 0
+          - border-radius: 0
         grid:
-        - grid-template-areas: "\"backup_task\""
-        - grid-template-columns: 1fr
-        - grid-template-rows: 5.5vh
-        - align-items: center
-    custom_fields:
+          - grid-template-areas: '"backup_task"'
+          - grid-template-columns: 1fr
+          - grid-template-rows: 5.5vh
+          - align-items: center
+      custom_fields:
         backup_task:
-        card:
+          card:
             type: entities
             entities:
-            - name: Backup Task
+              - name: Backup Task
                 entity: |
-                [[[
+                  [[[
                     const slug =
-                    states['select.ugreen_nas_lovelace_device_select']
+                      states['select.ugreen_nas_lovelace_device_select']
                         ?.attributes?.selected_slug || 'ugreen_nas';
 
                     return `select.${slug}_backup_task`;
-                ]]]
+                  ]]]
                 card_mod:
-                style:
+                  style:
                     .: |
-                    :host {
+                      :host {
                         border: none !important;
                         box-shadow: none !important;
-                    }
+                      }
                     hui-generic-entity-row $: |
-                    state-badge {
+                      state-badge {
                         display: none !important;
-                    }
+                      }
                     ha-select $ ha-picker-field $ ha-combo-box-item $: |
-                    md-item {
+                      md-item {
                         min-height: 2em !important;
-                    }
+                      }
                     ha-select $ ha-picker-field $ ha-combo-box-item $ md-item $: |
-                    .text {
+                      .text {
                         text-align: left !important;
-                    }
+                      }
                     ha-select $ ha-picker-field $: |
-                    ha-combo-box-item > span[slot="overline"],
-                    ha-combo-box-item > span[slot="headline"] {
+                      ha-combo-box-item > span[slot="overline"],
+                      ha-combo-box-item > span[slot="headline"] {
                         display: block !important;
                         max-width: calc(100% - 24px) !important;
                         white-space: nowrap !important;
                         overflow: hidden !important;
                         text-overflow: ellipsis !important;
                         color: lightgrey !important;
-                    }
+                      }
 
-                    ha-svg-icon.arrow {
+                      ha-svg-icon.arrow {
                         margin-left: auto !important;
                         margin-right: -10px !important;
                         flex: 0 0 auto !important;
-                    }
+                      }
                     ha-select $: |
-                    ha-picker-field {
+                      ha-picker-field {
                         background: transparent !important;
                         --ha-color-form-background: transparent !important;
                         --ha-color-form-background-hover: transparent !important;
                         --ha-color-form-background-focus: transparent !important;
-                    }
+                      }
 
-                    ha-dropdown-item .content {
+                      ha-dropdown-item .content {
                         color: lightgrey !important;
-                    }
+                      }
 
-                    ha-dropdown-item[selected] .content {
+                      ha-dropdown-item[selected] .content {
                         color: green !important;
-                    }
+                      }
 
-                    ha-dropdown-item,
-                    ha-dropdown-item .content {
+                      ha-dropdown-item,
+                      ha-dropdown-item .content {
                         background: #283235 !important;
-                    }
+                      }
                     ha-select $ ha-dropdown $: |
-                    #menu {
+                      #menu {
                         background: #283235 !important;
-                    }
+                      }
 
-                    wa-popup::part(popup) {
+                      wa-popup::part(popup) {
                         background: #283235 !important;
-                    }
+                      }
             card_mod:
-            style: |
+              style: |
                 ha-card {
-                height: 5.5vh;
-                background: transparent;
-                border: none;
-                box-shadow: none;
+                  height: 5.5vh;
+                  background: transparent;
+                  border: none;
+                  box-shadow: none;
                 }
 
                 #states {
-                padding: 0 !important;
+                  padding: 0 !important;
                 }
-backup_action:
+  backup_action:
     card:
-    type: custom:button-card
-    entity: none
-    show_icon: true
-    show_name: true
-    triggers_update: all
-    name: |
+      type: custom:button-card
+      entity: none
+      show_icon: true
+      show_name: true
+      triggers_update: all
+      name: |
         [[[
-        const slug =
+          const slug =
             states['select.ugreen_nas_lovelace_device_select']
-            ?.attributes?.selected_slug || 'ugreen_nas';
+              ?.attributes?.selected_slug || 'ugreen_nas';
 
-        const taskSelect = states[`select.${slug}_backup_task`];
-        const taskId = String(
+          const taskSelect = states[`select.${slug}_backup_task`];
+          const taskId = String(
             taskSelect?.attributes?.selected_task_id ?? ''
-        );
-        const protocol = String(
+          );
+          const protocol = String(
             taskSelect?.attributes?.selected_protocol ?? ''
-        );
+          );
 
-        const sensor = Object.values(states).find((state) =>
+          const sensor = Object.values(states).find((state) =>
             state.entity_id.startsWith(`sensor.${slug}_`) &&
             state.attributes?.UGNAS_part_category === 'Backup' &&
             String(state.attributes?.task_id ?? '') === taskId &&
             (
-            !protocol ||
-            String(state.attributes?.protocol ?? '') === protocol
+              !protocol ||
+              String(state.attributes?.protocol ?? '') === protocol
             )
-        );
+          );
 
-        return sensor?.state === 'running'
+          return sensor?.state === 'running'
             ? 'Stop'
             : 'Start';
         ]]]
-    icon: |
+      icon: |
         [[[
-        const slug =
+          const slug =
             states['select.ugreen_nas_lovelace_device_select']
-            ?.attributes?.selected_slug || 'ugreen_nas';
+              ?.attributes?.selected_slug || 'ugreen_nas';
 
-        const taskSelect = states[`select.${slug}_backup_task`];
-        const taskId = String(
+          const taskSelect = states[`select.${slug}_backup_task`];
+          const taskId = String(
             taskSelect?.attributes?.selected_task_id ?? ''
-        );
-        const protocol = String(
+          );
+          const protocol = String(
             taskSelect?.attributes?.selected_protocol ?? ''
-        );
+          );
 
-        const sensor = Object.values(states).find((state) =>
+          const sensor = Object.values(states).find((state) =>
             state.entity_id.startsWith(`sensor.${slug}_`) &&
             state.attributes?.UGNAS_part_category === 'Backup' &&
             String(state.attributes?.task_id ?? '') === taskId &&
             (
-            !protocol ||
-            String(state.attributes?.protocol ?? '') === protocol
+              !protocol ||
+              String(state.attributes?.protocol ?? '') === protocol
             )
-        );
+          );
 
-        return sensor?.state === 'running'
+          return sensor?.state === 'running'
             ? 'mdi:stop-circle'
             : 'mdi:play-circle';
         ]]]
-    styles:
+      styles:
         card:
-        - min-height: 2em
-        - height: 2.75em
-        - padding: 0 0.6vw
-        - margin-top: 0.8vh
-        - overflow: hidden
-        - border-radius: 12px
-        - background-color: transparent
-        - border-color: "#808080"
-        - border-style: solid
-        - border-width: 2px
-        - color: white
+          - min-height: 2em
+          - height: 2.75em
+          - padding: 0 0.6vw
+          - margin-top: 0.8vh
+          - overflow: hidden
+          - border-radius: 12px
+          - background-color: transparent
+          - border-color: '#808080'
+          - border-style: solid
+          - border-width: 2px
+          - color: white
         grid:
-        - grid-template-areas: "\"i n\""
-        - grid-template-columns: 1.2vh 1fr
-        - column-gap: 0.4vw
-        - align-items: center
+          - grid-template-areas: '"i n"'
+          - grid-template-columns: 1.2vh 1fr
+          - column-gap: 0.4vw
+          - align-items: center
         icon:
-        - width: 1.62vh
-        - color: |
-            [[[
+          - width: 1.62vh
+          - color: |
+              [[[
                 const slug =
-                states['select.ugreen_nas_lovelace_device_select']
+                  states['select.ugreen_nas_lovelace_device_select']
                     ?.attributes?.selected_slug || 'ugreen_nas';
 
                 const taskSelect =
-                states[`select.${slug}_backup_task`];
+                  states[`select.${slug}_backup_task`];
 
                 const taskId = String(
-                taskSelect?.attributes?.selected_task_id ?? ''
+                  taskSelect?.attributes?.selected_task_id ?? ''
                 );
                 const protocol = String(
-                taskSelect?.attributes?.selected_protocol ?? ''
+                  taskSelect?.attributes?.selected_protocol ?? ''
                 );
 
                 const sensor = Object.values(states).find((state) =>
-                state.entity_id.startsWith(`sensor.${slug}_`) &&
-                state.attributes?.UGNAS_part_category === 'Backup' &&
-                String(state.attributes?.task_id ?? '') === taskId &&
-                (
+                  state.entity_id.startsWith(`sensor.${slug}_`) &&
+                  state.attributes?.UGNAS_part_category === 'Backup' &&
+                  String(state.attributes?.task_id ?? '') === taskId &&
+                  (
                     !protocol ||
                     String(state.attributes?.protocol ?? '') === protocol
-                )
+                  )
                 );
 
                 return sensor?.state === 'running'
-                ? 'var(--error-color)'
-                : 'green';
-            ]]]
+                  ? 'var(--error-color)'
+                  : 'green';
+              ]]]
         name:
-        - font-size: 1.25vh
-        - font-weight: 300
-        - justify-self: center
-    tap_action:
+          - font-size: 1.25vh
+          - font-weight: 300
+          - justify-self: center
+      tap_action:
         action: call-service
         service: button.press
         confirmation:
-        text: |
+          text: |
             [[[
-            const slug =
+              const slug =
                 states['select.ugreen_nas_lovelace_device_select']
-                ?.attributes?.selected_slug || 'ugreen_nas';
+                  ?.attributes?.selected_slug || 'ugreen_nas';
 
-            const taskSelect =
+              const taskSelect =
                 states[`select.${slug}_backup_task`];
 
-            const taskId = String(
+              const taskId = String(
                 taskSelect?.attributes?.selected_task_id ?? ''
-            );
-            const protocol = String(
+              );
+              const protocol = String(
                 taskSelect?.attributes?.selected_protocol ?? ''
-            );
+              );
 
-            const sensor = Object.values(states).find((state) =>
+              const sensor = Object.values(states).find((state) =>
                 state.entity_id.startsWith(`sensor.${slug}_`) &&
                 state.attributes?.UGNAS_part_category === 'Backup' &&
                 String(state.attributes?.task_id ?? '') === taskId &&
                 (
-                !protocol ||
-                String(state.attributes?.protocol ?? '') === protocol
+                  !protocol ||
+                  String(state.attributes?.protocol ?? '') === protocol
                 )
-            );
+              );
 
-            return sensor?.state === 'running'
+              return sensor?.state === 'running'
                 ? 'Stop the selected backup task?'
                 : 'Start the selected backup task?';
             ]]]
         target:
-        entity_id: |
+          entity_id: |
             [[[
-            const slug =
+              const slug =
                 states['select.ugreen_nas_lovelace_device_select']
-                ?.attributes?.selected_slug || 'ugreen_nas';
+                  ?.attributes?.selected_slug || 'ugreen_nas';
 
-            const taskSelect =
+              const taskSelect =
                 states[`select.${slug}_backup_task`];
 
-            const taskId = String(
+              const taskId = String(
                 taskSelect?.attributes?.selected_task_id ?? ''
-            );
-            const protocol = String(
+              );
+              const protocol = String(
                 taskSelect?.attributes?.selected_protocol ?? ''
-            );
+              );
 
-            const sensor = Object.values(states).find((state) =>
+              const sensor = Object.values(states).find((state) =>
                 state.entity_id.startsWith(`sensor.${slug}_`) &&
                 state.attributes?.UGNAS_part_category === 'Backup' &&
                 String(state.attributes?.task_id ?? '') === taskId &&
                 (
-                !protocol ||
-                String(state.attributes?.protocol ?? '') === protocol
+                  !protocol ||
+                  String(state.attributes?.protocol ?? '') === protocol
                 )
-            );
+              );
 
-            const action =
+              const action =
                 sensor?.state === 'running'
-                ? 'stop'
-                : 'start';
+                  ? 'stop'
+                  : 'start';
 
-            return `button.${slug}_backup_${action}`;
+              return `button.${slug}_backup_${action}`;
             ]]]
-backup_history:
+  backup_history:
     card:
-    type: markdown
-    content: |
+      type: markdown
+      content: |
         [[[
-        const locale =
+          const locale =
             hass.locale?.language ||
             navigator.language ||
             'en-US';
 
-        const sampleDate = new Date(2001, 10, 22);
+          const sampleDate = new Date(2001, 10, 22);
 
-        const dateFormat = new Intl.DateTimeFormat(locale, {
+          const dateFormat = new Intl.DateTimeFormat(locale, {
             day: '2-digit',
             month: '2-digit',
-        })
+          })
             .formatToParts(sampleDate)
             .map((part) => {
-            if (part.type === 'day') {
+              if (part.type === 'day') {
                 return '%d';
-            }
+              }
 
-            if (part.type === 'month') {
+              if (part.type === 'month') {
                 return '%m';
-            }
+              }
 
-            return part.value;
+              return part.value;
             })
             .join('');
 
-        const datetimeFormat = `${dateFormat} %H:%M`;
+          const datetimeFormat = `${dateFormat} %H:%M`;
 
-        return String.raw`
+          return String.raw`
         {% set datetime_format = ${JSON.stringify(datetimeFormat)} %}
 
         {% macro backup_status(value) -%}
-        {%- set status = value | string | lower -%}
-        {%- if status in ['successful', 'success'] -%}
+          {%- set status = value | string | lower -%}
+          {%- if status in ['successful', 'success'] -%}
             <ins>success</ins>
-        {%- elif status == 'running' -%}
+          {%- elif status == 'running' -%}
             <mark>running</mark>
-        {%- elif status in [
+          {%- elif status in [
             'failed',
             'error',
             'aborted',
             'cancelled',
             'canceled',
             'stopped'
-        ] -%}
+          ] -%}
             <del>{{ status }}</del>
-        {%- else -%}
+          {%- else -%}
             <em>{{ status }}</em>
-        {%- endif -%}
+          {%- endif -%}
         {%- endmacro %}
 
         {%- set slug =
-        state_attr(
+          state_attr(
             'select.ugreen_nas_lovelace_device_select',
             'selected_slug'
-        ) or 'ugreen_nas'
+          ) or 'ugreen_nas'
         -%}
 
         {%- set task_select = 'select.' ~ slug ~ '_backup_task' -%}
@@ -619,183 +619,184 @@ backup_history:
         {%- set job = namespace(name=states(task_select)) -%}
 
         {%- for task in state_attr(task_select, 'available_tasks') or [] -%}
-        {%- if
+          {%- if
             task.get('task_id') | string == task_id | string and
             (
-            protocol is none or
-            task.get('protocol') | string == protocol | string
+              protocol is none or
+              task.get('protocol') | string == protocol | string
             )
-        -%}
+          -%}
             {%- set job.name = task.get('name') -%}
-        {%- endif -%}
+          {%- endif -%}
         {%- endfor -%}
 
         {%- set selected = namespace(sensor=none) -%}
 
         {%- for item in states.sensor -%}
-        {%- if
+          {%- if
             item.attributes.get('UGNAS_device_id') == slug and
             item.attributes.get('UGNAS_part_category') == 'Backup' and
             item.attributes.get('task_id') | string == task_id | string and
             (
-            protocol is none or
-            item.attributes.get('protocol') | string == protocol | string
+              protocol is none or
+              item.attributes.get('protocol') | string == protocol | string
             )
-        -%}
+          -%}
             {%- set selected.sensor = item -%}
-        {%- endif -%}
+          {%- endif -%}
         {%- endfor -%}
 
         {%- set table = namespace(rows=[
-        '| Date / Time | Backup Task | Status |',
-        '|:---:|:---|:---:|'
+          '| Date / Time | Backup Task | Status |',
+          '|:---:|:---|:---:|'
         ]) -%}
 
         {%- if selected.sensor is none -%}
-        {%- set table.rows = table.rows + [
+          {%- set table.rows = table.rows + [
             '| -- | No backup task available | '
             ~ backup_status('unavailable') ~ ' |'
-        ] -%}
+          ] -%}
         {%- else -%}
-        {%- set history =
+          {%- set history =
             selected.sensor.attributes.get('history', [])
-        -%}
-        {%- set running = selected.sensor.state == 'running' -%}
-        {%- set history_limit = 4 if running else 5 -%}
+          -%}
+          {%- set running = selected.sensor.state == 'running' -%}
+          {%- set history_limit = 4 if running else 5 -%}
 
-        {%- if running -%}
+          {%- if running -%}
             {%- set running_time =
-            as_local(selected.sensor.last_changed)
+              as_local(selected.sensor.last_changed)
             -%}
             {%- set table.rows = table.rows + [
-            '| ' ~ running_time.strftime(datetime_format)
-            ~ ' | ' ~ job.name
-            ~ ' | ' ~ backup_status('running') ~ ' |'
+              '| ' ~ running_time.strftime(datetime_format)
+              ~ ' | ' ~ job.name
+              ~ ' | ' ~ backup_status('running') ~ ' |'
             ] -%}
-        {%- endif -%}
+          {%- endif -%}
 
-        {%- for run in history[:history_limit] -%}
+          {%- for run in history[:history_limit] -%}
             {%- set raw_time =
-            run.get('finished')
-            | default(run.get('started'), true)
+              run.get('finished')
+              | default(run.get('started'), true)
             -%}
             {%- set run_time =
-            as_local(as_datetime(raw_time))
-            if raw_time
-            else none
+              as_local(as_datetime(raw_time))
+              if raw_time
+              else none
             -%}
             {%- set formatted_time =
-            run_time.strftime(datetime_format)
-            if run_time
-            else '--'
+              run_time.strftime(datetime_format)
+              if run_time
+              else '--'
             -%}
             {%- set table.rows = table.rows + [
-            '| ' ~ formatted_time
-            ~ ' | ' ~ job.name
-            ~ ' | ' ~ backup_status(run.get('result')) ~ ' |'
+              '| ' ~ formatted_time
+              ~ ' | ' ~ job.name
+              ~ ' | ' ~ backup_status(run.get('result')) ~ ' |'
             ] -%}
-        {%- endfor -%}
+          {%- endfor -%}
 
-        {%- if not running and history | count == 0 -%}
+          {%- if not running and history | count == 0 -%}
             {%- set table.rows = table.rows + [
-            '| -- | ' ~ job.name
-            ~ ' | ' ~ backup_status(selected.sensor.state) ~ ' |'
+              '| -- | ' ~ job.name
+              ~ ' | ' ~ backup_status(selected.sensor.state) ~ ' |'
             ] -%}
-        {%- endif -%}
+          {%- endif -%}
         {%- endif -%}
 
         {{ table.rows | join('\n') }}
         `;
         ]]]
-    card_mod:
+      card_mod:
         style:
-        .: |
+          .: |
             ha-card {
-            height: 13em;
-            background: transparent;
-            border: none;
-            box-shadow: none;
-            overflow: hidden;
-            padding: 0;
+              height: 13em;
+              background: transparent;
+              border: none;
+              box-shadow: none;
+              overflow: hidden;
+              padding: 0;
             }
 
             ha-markdown {
-            display: block;
-            height: 100%;
-            overflow-y: auto;
-            overflow-x: hidden;
-            scrollbar-width: thin;
+              display: block;
+              height: 100%;
+              overflow-y: auto;
+              overflow-x: hidden;
+              scrollbar-width: thin;
             }
-        ha-markdown $: |
+          ha-markdown $: |
             table {
-            width: 100%;
-            table-layout: fixed;
-            border-collapse: collapse;
-            margin: 0;
-            font-size: 1.15vh;
-            color: lightgrey;
+              width: 100%;
+              table-layout: fixed;
+              border-collapse: collapse;
+              margin: 0;
+              font-size: 1.15vh;
+              color: lightgrey;
             }
 
             th,
             td {
-            height: 2em;
-            padding: 0.25em 0.5em;
-            border: 1px solid rgba(128, 128, 128, 0.35);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+              height: 2em;
+              padding: 0.25em 0.5em;
+              border: 1px solid rgba(128, 128, 128, 0.35);
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
             }
 
             th {
-            position: sticky;
-            top: 0;
-            z-index: 1;
-            background: #283235;
-            color: white;
-            font-weight: 500;
+              position: sticky;
+              top: 0;
+              z-index: 1;
+              background: #283235;
+              color: white;
+              font-weight: 500;
             }
 
             th:nth-child(1),
             td:nth-child(1) {
-            width: 25%;
-            text-align: center;
+              width: 25%;
+              text-align: center;
             }
 
             th:nth-child(2),
             td:nth-child(2) {
-            width: 55%;
-            text-align: left;
+              width: 55%;
+              text-align: left;
             }
 
             th:nth-child(3),
             td:nth-child(3) {
-            width: 20%;
-            text-align: center;
+              width: 20%;
+              text-align: center;
             }
 
             td:nth-child(3) ins {
-            color: #4caf50;
-            font-weight: 600;
-            text-decoration: none;
+              color: #4caf50;
+              font-weight: 600;
+              text-decoration: none;
             }
 
             td:nth-child(3) mark {
-            color: #f2c94c;
-            background: transparent;
-            font-weight: 600;
+              color: #f2c94c;
+              background: transparent;
+              font-weight: 600;
             }
 
             td:nth-child(3) del {
-            color: #ff5252;
-            font-weight: 600;
-            text-decoration: none;
+              color: #ff5252;
+              font-weight: 600;
+              text-decoration: none;
             }
 
             td:nth-child(3) em {
-            color: #f2c94c;
-            font-weight: 600;
-            font-style: normal;
+              color: #f2c94c;
+              font-weight: 600;
+              font-style: normal;
             }
+
 
 ```
 
