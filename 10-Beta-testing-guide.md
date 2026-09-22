@@ -20,12 +20,17 @@ You can revert back to the latest official release version the same way. Just pi
 
 <br/>
 
+## List of changes: v2026.10.1-beta1
+
+### Fixed
+- Fixed a bug where sensors wouldn't be created if HA Core version is <2026.9 (#280).
+- Now hiding single 404's on startup when the UGOS Backup App is not installed (addendum to #256).
+
 ## List of changes: v2026.09.1-beta2
 
 ### Bug fixes
 - removed S.M.A.R.T. entities introduced in v2026.08, as they are preventing disk sleep (please delete obsolete SMART entities that become unavailable after this)
 - improve API error logging even when the returned error is empty
-
 
 ## List of changes: v2026.09.1-beta1
 
