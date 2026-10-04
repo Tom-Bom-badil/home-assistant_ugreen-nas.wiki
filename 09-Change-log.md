@@ -1,4 +1,68 @@
-# Changes in v2026.08
+
+# Changes in v2026.10: Bug fixes, lower log noise, new 'UGOS update available' entity
+
+## 👉 Added
+- Added a new `UGOS Update Available` sensor to indicate whether a newer UGOS firmware version is available. Includes installed version, available version, release date, and localized release notes as attributes. Returns `unknown` if the update check cannot be completed (e.g., NAS internet access is blocked).
+
+## 👉 Changed
+- Renamed the `NAS UGOS Version` sensor to `UGOS Version`.
+- Reduced log noise when the UGOS Backup app is not installed: expected 404 responses from specific backup endpoints are now logged at debug level instead of warning level.
+
+## 👉 Fixed
+- Fixed device hierarchy compatibility with older Home Assistant Core versions by supporting both `via_device` and `via_device_id`.
+
+## 👉 Credits
+- Many thanks for bug reports, feature requests and testing go out to @LilithSuccubus, @avlemos and @MarceloDomoticaHA!
+
+
+---
+
+# Changes in v2026.09: 2FA has arrived, several bugs fixed (including disk wakeup), more languages
+
+> [!IMPORTANT]
+> This update contains changes that affect the example dashboard. If you are a example dashboard user, please go through the [installation procedure](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/05-The-premade-dashboard-page) again and replace your existing code.
+
+## 👉 Added
+- added optional two-factor authentication support using authenticator app codes: trusted-device registration for UGOS accounts with 2FA enabled.
+- added a separate `Advanced settings` step to the integration options flow.
+- added new languages for setup & options flow: bg, ja (jp), ko, zh-Hans (cn), zh-Hant (cn), nl, pt, sv, da, nb (no), fi.
+
+## 👉 Changed
+- unified normal login and 2FA enrollment to use the same internal authentication mechanism.
+- moved polling intervals and example-dashboard settings out of the main options page.
+- updated all included translations for the revised options flow.
+- skipped disabled entities when creating polling groups on startup.
+- excluded endpoints that have returned a 404 HTTP error from active polling until next integration reload.
+
+## 👉 Fixed
+- stabilized entity IDs for the `Fan Mode` and `Power Mode` selects.
+- fixed example-dashboard compatibility with newly created mode-select entities.
+- fixed `cache-pool` and `cache-disk` key parsing.
+- fixed incorrect assignment of cache disks to the wrong pool or cache device.
+- fixed incorrect cache-device names, metadata, and device hierarchy caused by the parsing error.
+- removed those S.M.A.R.T. entities introduced in v2026.08.1 that would prevent disk sleep.
+- improved API error logging even when the returned error is empty.
+- do not create `show connections of all users` entity if no backup job exists.
+- only poll backup entities if a backup job exists (disks also did wake up from sleep here).
+
+## 👉 Internal changes
+- added `_local_dev_overrides/` and make it work like in my other integrations.
+- prevent API tokens and passwords from being exposed in debug and error logs.
+- updated device hierarchy handling for Home Assistant 2026.9 by replacing the deprecated via_device implementation with via_device_id.
+
+## 👉 Notes
+- two-factor authentication currently supports authenticator app codes only, Email-based 2FA codes are not supported.
+
+## 👉 Credits
+Many thanks for reporting bugs, requesting features and testing fixes go out to @CharlesBronson72, @c0zm0, @EscuelaMahatmaGandhi, @CryptoKnight360, @sPioT, @HARVONOCK, @lochnessopensource, @rmnp30, @Luke2105-Loft59, @stefanodeg and many others (my apologies if I missed your name here - there were _a lot_ of reports since v2026.08.1).
+
+Special thanks go out to @naaraxi and @LZ2ISI for the PR's on 2FA and translations! :)
+
+
+---
+
+
+# Changes in v2026.08: Stand-alone disks, backup control, S.M.A.R.T. entities
 
 > [!IMPORTANT]
 > If you are using the premade / example dashboard, please replace your existing code of both the Dasboard YAML and the Page YAML after updating the integration with the [latest code](https://github.com/Tom-Bom-badil/home-assistant_ugreen-nas/wiki/05-The-premade-dashboard-page#%EF%B8%8F-step-1-the-button-card-template). Just copy/paste the new code over the existing one.
@@ -120,7 +184,7 @@ You can find the code for the above card [here](https://github.com/Tom-Bom-badil
 ---
 
 
-# Changes in v2026.05
+# Changes in v2026.05: New dashboard controls and entity statistics
 
 
 ## 👉 Breaking changes
