@@ -22,6 +22,9 @@ You can revert back to the latest official release version the same way. Just pi
 
 ## List of changes: v2026.11.1-beta1
 
+> [!NOTE]
+> This version comes with some changes to the templates of the example dashboard.
+
 ## Changed
 - mapped full pool status code set (0-14) and fixed mislabeled codes - see #286, thanks for the Pull Request @jvilhuber,
 - assigned battery device class to 'UPS Power Remaining' - see #289, thanks for the  Feature Request @Grabuck,
