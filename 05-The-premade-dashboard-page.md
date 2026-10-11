@@ -60,6 +60,12 @@ button_card_templates:
     show_icon: false
     show_state: true
     show_name: true
+    state_display: |
+      [[[
+        return hass.formatEntityState(entity)
+          .replace(/([.,]\d*?[1-9])0+(?=\D|$)|([.,])0+(?=\D|$)/g,
+            (_, decimals, separator) => decimals || '');
+      ]]]
     tap_action:
       action: more-info
     styles:
@@ -128,14 +134,14 @@ button_card_templates:
         - white-space: normal
         - word-break: break-word
         - overflow-wrap: break-word
-        - margin-top: "-1.75vh"
+        - margin-top: -1.75vh
         - width: 100%
         - padding: 0 4px
         - height: 7vh
         - overflow: hidden
         - text-overflow: ellipsis
-        - "-webkit-line-clamp": 2
-        - "-webkit-box-orient": vertical
+        - -webkit-line-clamp: 2
+        - -webkit-box-orient: vertical
         - font-size: |
             [[[
               const len = entity.state.length;
@@ -254,7 +260,7 @@ _**Important to know**_: Yes - in this step we _WANT_ to replace every single li
 
 ```yaml
 title: UGreen NAS
-path: ugreen-nas-2026-08-2
+path: ugreen-nas-2026-11-1
 type: sections
 max_columns: 3
 top_margin: false
@@ -312,7 +318,7 @@ sections:
             - margin: 0
             - border-radius: 0
           grid:
-            - grid-template-areas: "\"nas_select\""
+            - grid-template-areas: '"nas_select"'
             - grid-template-columns: 1fr
             - grid-template-rows: 5.5vh
             - align-items: center
@@ -414,7 +420,7 @@ sections:
             - padding: 0
             - margin: 0
           grid:
-            - grid-template-areas: "\"plots\""
+            - grid-template-areas: '"plots"'
             - grid-template-columns: 1fr
             - grid-template-rows: 100%
         custom_fields:
@@ -441,19 +447,19 @@ sections:
                   state_adaptive_color: true
                   show_state: true
                   name: CPU Load
-                  line_color: "#00ff26"
+                  line_color: '#00ff26'
                   line_width: 7
                   color_thresholds:
                     - value: 20
-                      color: "#00ff26"
+                      color: '#00ff26'
                     - value: 50
-                      color: "#ddff00"
+                      color: '#ddff00'
                     - value: 60
-                      color: "#ff8c00"
+                      color: '#ff8c00'
                     - value: 80
-                      color: "#ff5900"
+                      color: '#ff5900'
                     - value: 90
-                      color: "#ff0000"
+                      color: '#ff0000'
                   show:
                     extrema: true
                     name_adaptive_color: true
@@ -483,19 +489,19 @@ sections:
                   state_adaptive_color: true
                   show_state: true
                   name: CPU Temp
-                  line_color: "#00ff26"
+                  line_color: '#00ff26'
                   line_width: 7
                   color_thresholds:
                     - value: 20
-                      color: "#00ff26"
+                      color: '#00ff26'
                     - value: 50
-                      color: "#ddff00"
+                      color: '#ddff00'
                     - value: 60
-                      color: "#ff8c00"
+                      color: '#ff8c00'
                     - value: 80
-                      color: "#ff5900"
+                      color: '#ff5900'
                     - value: 90
-                      color: "#ff0000"
+                      color: '#ff0000'
                   show:
                     extrema: true
                     name_adaptive_color: true
@@ -527,19 +533,19 @@ sections:
                   icon: mdi:memory
                   state_adaptive_color: true
                   show_state: true
-                  line_color: "#00ff26"
+                  line_color: '#00ff26'
                   line_width: 7
                   color_thresholds:
                     - value: 20
-                      color: "#00ff26"
+                      color: '#00ff26'
                     - value: 50
-                      color: "#ddff00"
+                      color: '#ddff00'
                     - value: 60
-                      color: "#ff8c00"
+                      color: '#ff8c00'
                     - value: 80
-                      color: "#ff5900"
+                      color: '#ff5900'
                     - value: 90
-                      color: "#ff0000"
+                      color: '#ff0000'
                   show:
                     extrema: true
                     name_adaptive_color: true
@@ -592,7 +598,64 @@ sections:
                 ].join('&nbsp;&nbsp;&nbsp;');
               ]]]
             tap_action:
-              action: none
+              action: javascript
+              javascript: |
+                [[[
+                  const slug = hass.states['select.ugreen_nas_lovelace_device_select']
+                    ?.attributes?.selected_slug;
+                  const update = hass.states[`sensor.${slug}_nas_ugos_update_available`];
+                  if (!slug || update?.state !== 'True') return;
+
+                  const a = update.attributes;
+                  const text = [
+                    `Aktuelle Version: ${a.installed_version || '—'}`,
+                    `Neue Version: ${a.available_version || '—'}`,
+                    `Release-Datum: ${a.release_date || '—'}`,
+                    `Updatetext:\n${a.release_notes || '—'}`,
+                  ].join('\n\n');
+
+                  const dialog = document.createElement('dialog');
+                  const theme = getComputedStyle(this);
+                  Object.assign(dialog.style, {
+                    width: 'min(90vw, 750px)',
+                    maxHeight: '85vh',
+                    boxSizing: 'border-box',
+                    padding: '20px',
+                    border: 'none',
+                    borderRadius: '12px',
+                    background: theme.getPropertyValue('--card-background-color') || '#fff',
+                    color: theme.getPropertyValue('--primary-text-color') || '#222',
+                    boxShadow: '0 8px 30px #0006',
+                  });
+
+                  const title = document.createElement('h3');
+                  title.textContent = 'UGOS Update';
+                  title.style.margin = '0 0 16px';
+
+                  const content = document.createElement('div');
+                  content.textContent = text;
+                  Object.assign(content.style, {
+                    maxHeight: 'calc(85vh - 130px)',
+                    overflowY: 'auto',
+                    overflowWrap: 'anywhere',
+                    whiteSpace: 'pre-wrap',
+                    lineHeight: '1.5',
+                  });
+
+                  const footer = document.createElement('div');
+                  footer.style.cssText = 'text-align:right;margin-top:20px';
+
+                  const close = document.createElement('button');
+                  close.textContent = 'Schließen';
+                  close.style.cssText = 'padding:8px 18px;cursor:pointer';
+                  close.onclick = () => dialog.close();
+
+                  footer.append(close);
+                  dialog.append(title, content, footer);
+                  dialog.addEventListener('close', () => dialog.remove(), {once: true});
+                  document.body.append(dialog);
+                  dialog.showModal();
+                ]]]
             hold_action:
               action: none
             double_tap_action:
@@ -602,9 +665,15 @@ sections:
                 - background: transparent
                 - border: 0
               grid:
-                - grid-template-areas: "\"l\""
+                - grid-template-areas: '"l"'
               label:
-                - color: white
+                - color: |
+                    [[[
+                      const slug = states['select.ugreen_nas_lovelace_device_select']
+                        ?.attributes?.selected_slug;
+                      return states[`sensor.${slug}_nas_ugos_update_available`]?.state === 'True'
+                        ? 'red' : 'white';
+                    ]]]
                 - font-size: 1.3vh
                 - line-height: 3
                 - padding: 0
@@ -640,7 +709,7 @@ sections:
                 - box-shadow: none
                 - border: none
               grid:
-                - grid-template-areas: "\"l\""
+                - grid-template-areas: '"l"'
               label:
                 - color: white
                 - font-size: 1.3vh
@@ -687,7 +756,7 @@ sections:
             - margin: 0
             - border-radius: 0
           grid:
-            - grid-template-areas: "\"fan_mode\""
+            - grid-template-areas: '"fan_mode"'
             - grid-template-columns: 1fr
             - grid-template-rows: 5.5vh
             - align-items: center
@@ -804,7 +873,7 @@ sections:
             - margin: 0
             - border-radius: 0
           grid:
-            - grid-template-areas: "\"power_mode\""
+            - grid-template-areas: '"power_mode"'
             - grid-template-columns: 1fr
             - grid-template-rows: 5.5vh
             - align-items: center
@@ -920,7 +989,7 @@ sections:
             - padding: 0
             - margin: 0
           grid:
-            - grid-template-areas: "\"wakeup shutdown restart\""
+            - grid-template-areas: '"wakeup shutdown restart"'
             - grid-template-columns: 1fr 1fr 1fr
             - grid-template-rows: 5.5vh
             - column-gap: 0.3vw
@@ -941,12 +1010,12 @@ sections:
                   - overflow: hidden
                   - border-radius: 12px
                   - background-color: transparent
-                  - border-color: "#808080"
+                  - border-color: '#808080'
                   - border-style: solid
                   - border-width: 2px
                   - color: white
                 grid:
-                  - grid-template-areas: "\"i n\""
+                  - grid-template-areas: '"i n"'
                   - grid-template-columns: 1vh 1fr
                   - column-gap: 0.3vw
                   - align-items: start
@@ -984,12 +1053,12 @@ sections:
                   - overflow: hidden
                   - border-radius: 12px
                   - background-color: transparent
-                  - border-color: "#808080"
+                  - border-color: '#808080'
                   - border-style: solid
                   - border-width: 2px
                   - color: white
                 grid:
-                  - grid-template-areas: "\"i n\""
+                  - grid-template-areas: '"i n"'
                   - grid-template-columns: 1vh 1fr
                   - column-gap: 0.3vw
                   - align-items: center
@@ -1027,12 +1096,12 @@ sections:
                   - overflow: hidden
                   - border-radius: 12px
                   - background-color: transparent
-                  - border-color: "#808080"
+                  - border-color: '#808080'
                   - border-style: solid
                   - border-width: 2px
                   - color: white
                 grid:
-                  - grid-template-areas: "\"i n\""
+                  - grid-template-areas: '"i n"'
                   - grid-template-columns: 1vh 1fr
                   - column-gap: 0.3vw
                   - align-items: center
@@ -1079,7 +1148,7 @@ sections:
             - padding: 0
             - margin: 0
           grid:
-            - grid-template-areas: "\"disks\""
+            - grid-template-areas: '"disks"'
             - grid-template-columns: 1fr
             - grid-template-rows: 1fr
           custom_fields:
@@ -1148,7 +1217,7 @@ sections:
                       styles:
                         card:
                           - background-color: transparent
-                          - border-color: "#404040"
+                          - border-color: '#404040'
                           - border-radius: 12px
                           - padding: 8px
                           - height: 90px
@@ -1231,7 +1300,7 @@ sections:
             - padding: 0
             - margin: 0
           grid:
-            - grid-template-areas: "\"pools\""
+            - grid-template-areas: '"pools"'
             - grid-template-columns: 1fr
             - grid-template-rows: 1fr
           custom_fields:
@@ -1325,7 +1394,7 @@ sections:
                       size: 50px
                       styles:
                         grid:
-                          - grid-template-areas: "'i n' 'i s' 'i l'"
+                          - grid-template-areas: '''i n'' ''i s'' ''i l'''
                           - grid-template-columns: 50px 1fr
                           - grid-template-rows: auto
                         card:
@@ -1333,7 +1402,7 @@ sections:
                           - overflow: hidden
                           - border-radius: 12px
                           - background-color: transparent
-                          - border-color: "#404040"
+                          - border-color: '#404040'
                           - color: white;
                         img_cell:
                           - margin-left: 10px
@@ -1349,7 +1418,7 @@ sections:
                           - text-overflow: ellipsis
                         label:
                           - opacity: 0.85
-                          - margin-top: "-6px"
+                          - margin-top: -6px
                           - font-size: 1em
                           - white-space: nowrap
                           - overflow: hidden
@@ -1383,7 +1452,7 @@ sections:
             - padding: 0
             - margin: 0
           grid:
-            - grid-template-areas: "\"volumes\""
+            - grid-template-areas: '"volumes"'
             - grid-template-columns: 1fr
             - grid-template-rows: 1fr
           custom_fields:
@@ -1491,7 +1560,7 @@ sections:
                           - border-radius: 12px
                           - background-color: transparent
                           - background-clip: padding-box
-                          - border-color: "#404040"
+                          - border-color: '#404040'
                           - color: white;
                           - background-image: |
                               [[[[
@@ -1627,7 +1696,7 @@ sections:
             - margin: 0
             - border-radius: 0
           grid:
-            - grid-template-areas: "\"left right\""
+            - grid-template-areas: '"left right"'
             - grid-template-columns: 1fr
             - grid-template-rows: 4.6vh
             - column-gap: 0.4vw
@@ -1739,7 +1808,7 @@ sections:
                 target:
                   entity_id: text.ugreen_nas_lovelace_entity_filter
                 data:
-                  value: ""
+                  value: ''
               styles:
                 card:
                   - background: transparent
@@ -1750,7 +1819,7 @@ sections:
                   - width: 3vh
                   - border-radius: 50%
                 icon:
-                  - color: "#808080"
+                  - color: '#808080'
                   - width: 100%
                   - height: 100%
         grid_options:
