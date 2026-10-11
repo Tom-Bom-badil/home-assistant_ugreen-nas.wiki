@@ -285,20 +285,18 @@ sections:
       - type: heading
         heading: Overview
         heading_style: title
+        grid_options:
+          columns: 6
+          rows: 1
         card_mod:
           style: |
             ha-card {
               background: transparent;
+              --ha-heading-card-title-font-size: 4vh;
+              --ha-heading-card-subtitle-font-size: 4vh;
+              --ha-heading-card-title-color: white;
+              --ha-heading-card-subtitle-color: white;
             }
-            ha-card .content.title p,
-            ha-card .content.subtitle p {
-              margin: 0;
-              font-size: 4vh;
-              color: white;
-            }
-        grid_options:
-          columns: 6
-          rows: 1
       - type: custom:button-card
         entity: none
         tap_action:
@@ -730,12 +728,10 @@ sections:
           style: |
             ha-card {
               background: transparent;
-            }
-            ha-card .content.title p,
-            ha-card .content.subtitle p {
-              margin: 0;
-              font-size: 4vh;
-              color: white;
+              --ha-heading-card-title-font-size: 4vh;
+              --ha-heading-card-subtitle-font-size: 4vh;
+              --ha-heading-card-title-color: white;
+              --ha-heading-card-subtitle-color: white;
             }
       - type: custom:button-card
         entity: none
@@ -1635,7 +1631,7 @@ sections:
             - justify-self: left
             - white-space: nowrap
             - color: lightgrey
-            - font-size: 1.5vh
+            - font-size: 1.6vh
             - line-height: 3
             - padding: 0
             - margin: 0
