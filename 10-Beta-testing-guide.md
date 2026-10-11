@@ -20,11 +20,21 @@ You can revert back to the latest official release version the same way. Just pi
 
 <br/>
 
+## List of changes: v2026.11.1-beta1
+
+## Changed
+- mapped full pool status code set (0-14) and fixed mislabeled codes - see #286, thanks for the Pull Request @jvilhuber,
+- assigned battery device class to 'UPS Power Remaining' - see #289, thanks for the  Feature Request @Grabuck,
+- globally changed temperature entities from float to int,
+- reworked displaying of digits on the example dashboard (e.g. 1.80 TB ➝ 1.8 TB, 64.00 GB ➝ 64 GB etc).
+
+
 ## List of changes: v2026.10.1-beta1
 
 ### Fixed
 - Fixed a bug where sensors wouldn't be created if HA Core version is <2026.8.x (#280).
 - Hiding one-time 404's on startup when the UGOS Backup App is not installed (addendum to #256).
+
 
 ## List of changes: v2026.09.1-beta2
 
