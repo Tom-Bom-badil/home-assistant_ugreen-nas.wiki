@@ -1,3 +1,22 @@
+# Changes in v2026.11.1-beta2
+
+## 👉 Added
+- added five new sensors for GPU, NPU and VPU monitoring: `GPU Usage`, `GPU Temperature`, `NPU Usage`, `VPU Encode` and `VPU Decode` - see #292, thanks for the Pull Request @jvilhuber.
+
+## 👉 Changed
+- mapped the full pool status code set (0–14) and corrected mislabeled status codes - see #286, thanks for the Pull Request @jvilhuber.
+- assigned battery device class to `UPS Power Remaining` - see #289, thanks for the Feature Request @Grabuck.
+- globally changed temperature entities from float to int.
+- changed percentage formatting to integer values (e.g. 25.001% → 25%).
+- reworked the display of numeric values on the example dashboard (e.g. 1.80 TB → 1.8 TB, 64.00 GB → 64 GB).
+- updated the README.
+
+## 👉 Fixed
+- fixed the structure of the external `button_card_templates.yaml` file for compatibility with `button_card_templates_url`.
+
+
+---
+
 
 # Changes in v2026.10: Bug fixes, lower log noise, new 'UGOS update available' entity
 
@@ -16,6 +35,7 @@
 
 
 ---
+
 
 # Changes in v2026.09: 2FA has arrived, several bugs fixed (including disk wakeup), more languages
 
