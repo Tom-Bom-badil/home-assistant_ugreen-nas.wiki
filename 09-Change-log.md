@@ -1,4 +1,4 @@
-# Changes in v2026.11.1-beta2
+# Changes in v2026.11
 
 ## 👉 Added
 - added five new sensors for GPU, NPU and VPU monitoring: `GPU Usage`, `GPU Temperature`, `NPU Usage`, `VPU Encode` and `VPU Decode` - see #292, thanks for the Pull Request @jvilhuber.
@@ -12,7 +12,7 @@
 - updated the README.
 
 ## 👉 Fixed
-- fixed the structure of the external `button_card_templates.yaml` file for compatibility with `button_card_templates_url`.
+- (internal) fixed the structure of the external `button_card_templates.yaml` file for compatibility with `button_card_templates_url`.
 
 
 ---
