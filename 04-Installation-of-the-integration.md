@@ -64,15 +64,13 @@ Just click this button:
 
     - The second step contains optional settings (usually you can leave it to
       default or edit it at a later time again):<br/>
-      <img width=50% alt="image" src="images/install_step_2.png" /><br/>
-      
-      > [!NOTE]
-      > Users with limited database space should increase the polling interval for `state` entities from 5s to 15s or even 30s+. This will drastically reduce recorder writes and database size.<br/>
-      > `State entities` contain rather fast changing items, like CPU / RAM / Network load, temperatures etc, while `configuration entites` contain data that hardly change (NAS serial, firmware version, total RAM etc).
-      
-    <br/>
+      <img width=50% alt="image" src="images/install_step_2.png" /><br/><br/>
 
     - Click **Submit** – done! ✅
+
+> [!NOTE]
+> Users with limited database space should increase the polling interval for `state` entities from 5s to 15s or even 30s+. This will drastically reduce recorder writes and database size.<br/>
+> `State entities` contain rather fast changing items, like CPU / RAM / Network load, temperatures etc, while `configuration entites` contain data that hardly change (NAS serial, firmware version, total RAM etc).
 
 <br/>
 
