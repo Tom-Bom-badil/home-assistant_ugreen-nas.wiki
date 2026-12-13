@@ -39,21 +39,23 @@ The integration is available on HACS as a default repository - just click this b
 
 ## 🛠️ Step 2: Adding your NAS(es)
 
-**Automatic:**
+**At first add the integration to HA:**
 
-Just click this button:
+   - **Automatic:**
 
-[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ugreen)
+     Just click this button:
 
-**Manual:**
+     [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ugreen)
 
-1. In Home Assistant, go to **Settings → Devices & Services → Add Integration**.
-2. Search for **UGREEN NAS** and confirm.
+   - **Manual:**
 
-**Adopt the NAS (for both, automatic and manual installation):**
+     - In Home Assistant, go to **Settings → Devices & Services → Add Integration**.
+     - Search for **UGREEN NAS** and confirm.
 
-1. Your NAS should be auto-detected by the integration's autodiscovery - just add it.
-2. Configuration steps after adding it to HA:
+**Then adopt and configure the NAS (for both, automatic and manual installation):**
+
+  - Your NAS should be auto-detected by the integration's autodiscovery - just add it.
+  - There are two configuration steps after adding it:
 
     - The first step covers important settings to connect to your NAS:<br/>
       <img width=50% alt="image" src="images/install_step_1.png" /><br/>
@@ -64,13 +66,11 @@ Just click this button:
 
     - The second step contains optional settings (usually you can leave it to
       default or edit it at a later time again):<br/>
-      <img width=50% alt="image" src="images/install_step_2.png" /><br/><br/>
+      <img width=50% alt="image" src="images/install_step_2.png" /><br/>
+      Note: Users with limited database space should increase the polling interval for `state` entities from 5s to 15s or even 30s+. This will drastically reduce recorder writes and database size.<br/>
+      `State entities` contain rather fast changing items, like CPU / RAM / Network load, temperatures etc, while `configuration entites` contain data that hardly change (NAS serial, firmware version, total RAM etc).<br/><br/>
 
     - Click **Submit** – done! ✅
-
-> [!NOTE]
-> Users with limited database space should increase the polling interval for `state` entities from 5s to 15s or even 30s+. This will drastically reduce recorder writes and database size.<br/>
-> `State entities` contain rather fast changing items, like CPU / RAM / Network load, temperatures etc, while `configuration entites` contain data that hardly change (NAS serial, firmware version, total RAM etc).
 
 <br/>
 
