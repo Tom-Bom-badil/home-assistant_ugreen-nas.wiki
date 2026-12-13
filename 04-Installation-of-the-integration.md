@@ -25,7 +25,7 @@ The integration is available on HACS as a default repository - just click this b
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=tom-bom-badil&repository=home-assistant_ugreen-nas&category=Integration)
 
-1. Filter for the 'UGreen' integration in HACS (if you didn't use the button above).
+1. Filter for the 'UGreen' integration in Marketplace (if you didn't use the button above).
 2. Install the integration.
 3. Restart Home-Assistant (only if asked to do so).
 
@@ -53,13 +53,26 @@ Just click this button:
 **Adopt the NAS (for both, automatic and manual installation):**
 
 1. Your NAS should be auto-detected by the integration's autodiscovery - just add it.
-2. Configuration:
-   - NAS IP (same as shown in browser for UGOS web GUI)
-   - API port (default: `9999` - same as shown in browser for UGOS web GUI)
-   - Admin username & password (make sure 2FA is disabled for this user)
-   - Optional: Individual NAS name / entities prefix (useful for Multi-NAS environments)
-   - Optional: Enable HTTPS if needed (depends on the port you are using)<br/><img width=50% alt="image" src="images/04/nas_settings.png" /><br/>
-3. Click **Submit** – done! ✅
+2. Configuration steps after adding it to HA:
+
+    - The first step covers important settings to connect to your NAS:<br/>
+      <img width=50% alt="image" src="images/install_step_1.png" /><br/>
+      Note #1: HTTPS and 2FA are optional.<br/>
+      Note #2: The unique device name is used in entity ID's to distinguish between the NASes in Multi-NAS environments.<br/><br/>
+
+    - Click **Submit** to go to step 2<br/><br/>
+
+    - The second step contains optional settings (usually you can leave it to
+      default or edit it at a later time again):<br/>
+      <img width=50% alt="image" src="images/install_step_2.png" /><br/>
+      
+      > [!NOTE]
+      > Users with limited database space should increase the polling interval for `state` entities from 5s to 15s or even 30s+. This will drastically reduce recorder writes and database size.<br/>
+      > `State entities` contain rather fast changing items, like CPU / RAM / Network load, temperatures etc, while `configuration entites` contain data that hardly change (NAS serial, firmware version, total RAM etc).
+      
+    <br/>
+
+    - Click **Submit** – done! ✅
 
 <br/>
 
